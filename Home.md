@@ -12,6 +12,8 @@ Topics covered:
 - Role Management
 - FAQ and common issues
 
+This wiki is up to date as of commit `bc08b91`
+
 ---
 
 If you have any questions or suggestions for the wiki please mention any of the admins on the official D4J help server.
