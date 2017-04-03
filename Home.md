@@ -8,6 +8,7 @@ Topics covered:
 - Basic bot structure with examples
 - Events and listeners
 - RequestBuffer usage and ratelimits
+- EmbedBuilder usage and explanation
 - Audio playing with Lavaplayer
 - Role Management
 - FAQ and common issues
