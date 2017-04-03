@@ -98,4 +98,4 @@ Please note that in the traditional example the method that exposes the built `I
 
 Additionally, since exceptions are unchecked now, they do not need to be explicitly handled unless that's a desired behaviour.
 
-This bot isn't designed to 
+This bot isn't designed to treat you to a three course dinner at a five star hotel or anything, it's purely to demonstrate the "correct" way of logging in and registering listeners.
