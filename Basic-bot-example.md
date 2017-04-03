@@ -6,9 +6,96 @@ This section covers the concepts surrounding the "core" of your bot, namely the 
 
 Most `Event` objects such as the `MessageReceivedEvent` for example will expose a way to access the `IDiscordClient` instance it's dispatched using, it's advised to access it this way rather than using a singleton. The client can be accessed by calling `Event#getClient()`
 
-The code below demonstrates a basic bot implementation registering one listener for `MessageReceivedEvent`. This is written assuming that the D4J version mentioned on the main page is included on the classpath via Maven, Gradle or other. Refer to the readme document on the main page of the github for more details about that.
+The code below demonstrates a basic bot implementation registering one listener for `MessageReceivedEvent` using both the `IListener` interface and the `EventSubscriber` notation. This is written assuming that the D4J version mentioned on the main page is included on the classpath via Maven, Gradle or other. Refer to the readme document on the main page of the github for more details about that. 
 
+When `/test` is typed it'll send a message in that channel.
+
+MainRunner.java:
 ```java
-yeet
+public class MainRunner {
 
+    public static void main(String[] args){
+
+        if(args.length != 1){
+            System.out.println("Please enter the bots token as the first argument e.g java -jar thisjar.jar tokenhere");
+            return;
+        }
+
+        IDiscordClient cli = D4JAccess.getBuiltDiscordClient(args[0]);
+
+        // Register a listener via the IListener interface
+        cli.getDispatcher().registerListener(new IListener<MessageReceivedEvent>() {
+            public void handle(MessageReceivedEvent event) {
+                if(event.getMessage().getContent().startsWith(BotUtils.BOT_PREFIX + "test"))
+                    BotUtils.sendMesasge(event.getChannel(), "I am sending a message from an IListener listener");
+            }
+        });
+
+        // Register a listener via the EventSubscriber annotation which allows for organisation and delegation of events
+        cli.getDispatcher().registerListener(new MyEvents());
+
+        // Only login after all events are registered otherwise some may be missed.
+        cli.login();
+
+    }
+
+}
 ```
+
+D4JAccess.java:
+```java
+class D4JAccess {
+
+    static IDiscordClient getBuiltDiscordClient(String token){
+
+        // The ClientBuilder object is where you will attach your params for configuring the instance of your bot.
+        // Such as withToken, setDaemon etc
+        return new ClientBuilder()
+                .withToken(token)
+                .build();
+
+    }
+}
+```
+
+BotUtils.java:
+```java
+class BotUtils {
+
+    // Constants for use throughout the bot
+    static String BOT_PREFIX = "/";
+
+    // Helper functions to make certain aspects of the bot easier to use.
+    static void sendMesasge(IChannel channel, String message){
+
+        // This might look weird but it'll be explained in another page.
+        RequestBuffer.request(() -> {
+            try{
+                channel.sendMessage(message);
+            } catch (DiscordException e){
+                System.err.println("Message could not be sent with error: ");
+                e.printStackTrace();
+            }
+        });
+
+    }
+}
+```
+
+MyEvents.java:
+```java
+public class MyEvents {
+
+    @EventSubscriber
+    public void onMessageReceived(MessageReceivedEvent event){
+        if(event.getMessage().getContent().startsWith(BotUtils.BOT_PREFIX + "test"))
+            BotUtils.sendMesasge(event.getChannel(), "I am sending a message from an EventSubscriber listener");
+    }
+
+}
+```
+Please note that in the traditional example the method that exposes the built `IDiscordClient` object contains a boolean option for logging in or building the client object, this is omitted due to the assumption that the correct flow is: Build the `IDiscordClient`, register events with the `EventDispatcher`, log in. This correct flow can also be achieved by passing in the listeners to register to the `ClientBuilder` object via `#registerListener/s` and then immediately calling `#login()` or `#build()`
+
+Additionally, since exceptions are unchecked now, they do not need to be explicitly handled unless that's a desired behaviour.
+
+This bot isn't designed to 
