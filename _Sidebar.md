@@ -11,7 +11,7 @@
 
 # More complex topics
 
-[[Playing audio with Lavaplayer]]
+[[Playing audio]]
 
 [[Role management]]
 
