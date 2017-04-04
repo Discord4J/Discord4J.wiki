@@ -151,6 +151,9 @@ public class CommandHandler {
 ```
 (The above example takes advantage of lambdas from Java 8)
 
+The above code will produce the following output:
+![Example of output](http://i.imgur.com/vNIh4rj.png)
+
 As usual, small disclaimer, this is not "the best code" this is purely intended to show some decent practises in handling commands without too much overhead, other solutions may be better for your use case.
 ---
 
