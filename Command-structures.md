@@ -6,9 +6,9 @@ This page is somewhat of a follow on from the [[Basic bot]] page. Full code will
 
 ## Handling input
 
-There are a variety of ways to effectively handle input, the simplest is to "tokenize" the message a user inputs, check it for a prefix, check the "command" associated with it and then pass the args, if any, to a function to handle that input. Note that the rest of the bot is the same as the code examples in [[Bot basics]]
+There are a variety of ways to effectively handle input, the simplest is to "tokenize" the message a user inputs, check it for a prefix, check the "command" associated with it and then pass the args, if any, to a function to handle that input. Note that the rest of the bot is the same as the code examples in [[Basic bot]]
 
-### With string splitting
+### With string splitting and switching
 
 CommandHandler.java (Drop in replacement for the basic one)
 ```java
@@ -61,6 +61,11 @@ public class CommandHandler {
 }
 ```
 
+The above code will produce the following output:
+![Example of output](http://i.imgur.com/SIjDDEm.png)
+
+More commands can be added by adding more switch cases
+
 ### With regex
 
 ---
@@ -72,6 +77,8 @@ This section will use string splitting to get the prefix, command and args as it
 ### Switch or if statement
 
 This is the most basic command structure and whilst it's fast and easy to get going, it's not easily extendable or maintainable. So if you intend to use a system of many (>10) commands it's advised to see another route
+
+See above for a switch example.
 
 
 ### Map of commands using an arbitrary command interface
