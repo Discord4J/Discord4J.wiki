@@ -1,15 +1,25 @@
 # Navigation
 [[Home]]
 
-# Bot basics
+# Getting started
 
 [[Basic bot]]
 
+[[Events and listeners]]
+
 [[Command structures]]
+
+# More complex topics
+
+[[Playing audio with Lavaplayer]]
+
+[[Role management]]
 
 # Components
 
 [[RateLimitExceptions and you]]
+
+[[Making embedded content using EmbedBuilder]]
 
 # Other
 
