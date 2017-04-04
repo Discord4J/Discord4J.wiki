@@ -114,3 +114,5 @@ public class CommandHandler {
 
 }
 ```
+
+The above code produces the following output and plays the songs correctly: [Example output](http://i.imgur.com/6SSvtMR.png)
