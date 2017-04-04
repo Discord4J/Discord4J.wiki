@@ -25,11 +25,11 @@ Please note that if you do intend to catch the `RateLimitException` inside the b
 
 ```java
 RequestBuffer.request(() -> {
-            try{
-                channel.sendMessage(message);
-            } catch (RateLimitException e){
-                System.out.println("Do some logging");
-                throw e;
-            }
-        });
+    try{
+        channel.sendMessage(message);
+     } catch (RateLimitException e){
+        System.out.println("Do some logging");
+        throw e;
+    }
+});
 ``` 
