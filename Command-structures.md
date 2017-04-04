@@ -15,3 +15,7 @@ stuff goes here
 ### Map of commands using an arbitrary command interface
 
 ---
+
+### Dynamic handling of multiple input types using regex
+
+---
