@@ -15,7 +15,7 @@
 
 [[Role management]]
 
-# Components
+[[Sharding]]
 
 [[RateLimitExceptions and you]]
 
