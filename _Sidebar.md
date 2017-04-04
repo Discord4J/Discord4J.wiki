@@ -3,9 +3,9 @@
 
 # Bot basics
 
-[[Basic bot example]]
+[[Basic bot]]
 
-[[Basic bot command structure with examples]]
+[[Command structures]]
 
 # Components
 
