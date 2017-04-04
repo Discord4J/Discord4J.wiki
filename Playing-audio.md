@@ -1,1 +1,1 @@
-This is a short and sweet guide on how to play a simple file using 
+This is a short and sweet guide on how to play a simple file using the built in D4J utilities, which tends to work for most people. If you want a more complex solution but can support a wider range of input sources and can result in better playback on poorer connections, check out https://github.com/sedmelluq/lavaplayer written by sedmelluq.
