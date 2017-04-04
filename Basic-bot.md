@@ -1,6 +1,4 @@
-### Basic bot
-
----
+## Basic bot
 
 This section covers the concepts surrounding the "core" of your bot, namely the `IDiscordClient` interface which represents your way to interact with your bot.
 
