@@ -2,6 +2,8 @@
 
 This is a short and sweet guide on how to play a simple file using the built in D4J utilities, which tends to work for most people. If you want a more complex solution but can support a wider range of input sources (youtube etc) and can result in better playback on poorer connections, check out https://github.com/sedmelluq/lavaplayer written by sedmelluq.
 
+Small disclaimer: As of the current version the built in D4J audio system has an issue where it stutters very slightly as the song is playing. This is not the case at all using lavaplayer so, for flawless playback, it's advised to use that.
+
 ### Code and explanation
 
 As usual, the majority of the other code required for running this code is from the [[Basic bot]] example. (Songs used are kept in a folder called "music" at the root of the project, the songs used in the in the example image are by Kill Evan, https://killevan.bandcamp.com/)
