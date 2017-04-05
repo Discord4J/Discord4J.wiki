@@ -12,6 +12,11 @@ There are a variety of ways to effectively handle input, the simplest is to "tok
 
 CommandHandler.java (Drop in replacement for the basic one)
 ```java
+import sx.blah.discord.api.events.EventSubscriber;
+import sx.blah.discord.handle.impl.events.guild.channel.message.MessageReceivedEvent;
+
+import java.util.*;
+
 public class CommandHandler {
 
     @EventSubscriber
@@ -85,6 +90,10 @@ Using a map allows for a far more modular approach, severely reducing the amount
 
 Command.java
 ```java
+import sx.blah.discord.handle.impl.events.guild.channel.message.MessageReceivedEvent;
+
+import java.util.List;
+
 public interface Command {
 
     // Interface for a command to be implemented in the command map
@@ -95,6 +104,11 @@ public interface Command {
 
 CommandHandler.java
 ```java
+import sx.blah.discord.api.events.EventSubscriber;
+import sx.blah.discord.handle.impl.events.guild.channel.message.MessageReceivedEvent;
+
+import java.util.*;
+
 public class CommandHandler {
 
     // A static map of commands mapping from command string to the functional impl
