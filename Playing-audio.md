@@ -9,6 +9,16 @@ Small disclaimer: As of the current version the built in D4J audio system has an
 As usual, the majority of the other code required for running this code is from the [[Basic bot]] example. (Songs used are kept in a folder called "music" at the root of the project, the songs used in the in the example image are by Kill Evan, https://killevan.bandcamp.com/)
 
 ```java
+import sx.blah.discord.api.events.EventSubscriber;
+import sx.blah.discord.handle.impl.events.guild.channel.message.MessageReceivedEvent;
+import sx.blah.discord.handle.obj.IVoiceChannel;
+import sx.blah.discord.util.audio.AudioPlayer;
+
+import javax.sound.sampled.UnsupportedAudioFileException;
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+
 public class CommandHandler {
 
     // A static map of commands mapping from command string to the functional impl
