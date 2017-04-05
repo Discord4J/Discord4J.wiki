@@ -21,7 +21,7 @@ public class MainRunner {
             return;
         }
 
-        IDiscordClient cli = D4JAccess.getBuiltDiscordClient(args[0]);
+        IDiscordClient cli = BotUtils.getBuiltDiscordClient(args[0]);
 
         // Register a listener via the IListener interface
         cli.getDispatcher().registerListener(new IListener<MessageReceivedEvent>() {
@@ -42,27 +42,10 @@ public class MainRunner {
 }
 ```
 
-D4JAccess.java:
+BotUtils.java:
 ```java
 import sx.blah.discord.api.ClientBuilder;
 import sx.blah.discord.api.IDiscordClient;
-
-class D4JAccess {
-
-    static IDiscordClient getBuiltDiscordClient(String token){
-
-        // The ClientBuilder object is where you will attach your params for configuring the instance of your bot.
-        // Such as withToken, setDaemon etc
-        return new ClientBuilder()
-                .withToken(token)
-                .build();
-
-    }
-}
-```
-
-BotUtils.java:
-```java
 import sx.blah.discord.handle.obj.IChannel;
 import sx.blah.discord.util.DiscordException;
 import sx.blah.discord.util.RateLimitException;
@@ -72,6 +55,17 @@ class BotUtils {
 
     // Constants for use throughout the bot
     static String BOT_PREFIX = "/";
+
+    // Handles the creation and getting of a IDiscordClient object for a token
+    static IDiscordClient getBuiltDiscordClient(String token){
+
+        // The ClientBuilder object is where you will attach your params for configuring the instance of your bot.
+        // Such as withToken, setDaemon etc
+        return new ClientBuilder()
+                .withToken(token)
+                .build();
+
+    }
 
     // Helper functions to make certain aspects of the bot easier to use.
     static void sendMesasge(IChannel channel, String message){
@@ -86,8 +80,18 @@ class BotUtils {
             }
         });
 
+        RequestBuffer.request(() -> {
+            try{
+                channel.sendMessage(message);
+            } catch (RateLimitException e){
+                System.out.println("Do some logging");
+                throw e;
+            }
+        });
+
     }
 }
+
 ```
 
 MyEvents.java:
