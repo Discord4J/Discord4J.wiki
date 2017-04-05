@@ -10,6 +10,8 @@ When `/test` is typed it'll send a message in that channel.
 
 MainRunner.java:
 ```java
+import sx.blah.discord.api.IDiscordClient;
+
 public class MainRunner {
 
     public static void main(String[] args){
@@ -42,6 +44,9 @@ public class MainRunner {
 
 D4JAccess.java:
 ```java
+import sx.blah.discord.api.ClientBuilder;
+import sx.blah.discord.api.IDiscordClient;
+
 class D4JAccess {
 
     static IDiscordClient getBuiltDiscordClient(String token){
@@ -58,6 +63,11 @@ class D4JAccess {
 
 BotUtils.java:
 ```java
+import sx.blah.discord.handle.obj.IChannel;
+import sx.blah.discord.util.DiscordException;
+import sx.blah.discord.util.RateLimitException;
+import sx.blah.discord.util.RequestBuffer;
+
 class BotUtils {
 
     // Constants for use throughout the bot
@@ -82,6 +92,9 @@ class BotUtils {
 
 MyEvents.java:
 ```java
+import sx.blah.discord.api.events.EventSubscriber;
+import sx.blah.discord.handle.impl.events.guild.channel.message.MessageReceivedEvent;
+
 public class MyEvents {
 
     @EventSubscriber
