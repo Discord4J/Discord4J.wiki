@@ -9,7 +9,7 @@ The above example is from the bot "Baristron" developed by chrislo27
 
 ### How do I make them?
 
-Below is a graphical example with the partner code used to represent it. In D4J all embeds are created through the `EmbedBuilder` class. The code should be fairly self explanatory.
+Below is a graphical example with the partner code used to represent it. In D4J all embeds are created through the `EmbedBuilder` class. The code should be fairly self explanatory. For full details about any of the methods used to configure the builder, please check the `EmbedBuilder` javadocs.
 
 Embed:
 
