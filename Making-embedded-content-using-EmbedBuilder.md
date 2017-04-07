@@ -12,7 +12,10 @@ The above example is from the bot "Baristron" developed by chrislo27
 Below is a graphical example with the partner code used to represent it. In D4J all embeds are created through the `EmbedBuilder` class. The code should be fairly self explanatory.
 
 Embed:
+
 ![Embed example](http://i.imgur.com/0zCADHo.png)
+
+Code:
 
 ```java
             EmbedBuilder builder = new EmbedBuilder();
