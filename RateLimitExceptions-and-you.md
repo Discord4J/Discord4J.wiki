@@ -2,7 +2,7 @@
 
 ### What are rate limits and RLEs?
 
-Rate limits are discords way of preventing one user from using up too many resources, it's done to provide a fair and equal service to all users. In terms of technical details for every ratelimited request made to the API, the response includes a header which tells the API when it can make the next call. 
+Rate limits are Discord's way of preventing one user from using up too many resources, it's done to provide a fair and equal service to all users. In terms of technical details, for every rate-limited request made to the API, the response includes a header which tells the API when it can make the next call. 
 
 ### How do I fix them?
 
