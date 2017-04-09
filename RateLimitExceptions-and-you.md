@@ -15,7 +15,7 @@ RequestBuffer.request(() -> {
 It works by catching any `RateLimitException`s that are thrown by the methods inside and then retrying the request when it can. It's generally not advised to put multiple methods that talk to the same endpoint and are ratelimited in the same buffer. For example, this is potentially bad practise:
 ```java
 RequestBuffer.request(() -> {
-    // This is bad
+    // This is bad, if the second message send fails it will retry both!
     channel.sendMessage(message);
     channel.sendMessage(message2);
 });
@@ -29,7 +29,7 @@ RequestBuffer.request(() -> {
         channel.sendMessage(message);
      } catch (RateLimitException e){
         System.out.println("Do some logging");
-        throw e;
+        throw e; // This makes sure that RequestBuffer will do the retry for you
     }
 });
 ``` 
