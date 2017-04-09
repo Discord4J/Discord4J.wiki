@@ -13,7 +13,7 @@ Topics covered:
 - Role Management
 - FAQ and common issues
 
-This wiki is up to date as of commit `bc08b91`
+This wiki is up to date as of commit `bc08b91`.
 
 ---
 
