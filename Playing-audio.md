@@ -1,8 +1,8 @@
 ## Playing audio in D4J
 
-This is a short and sweet guide on how to play a simple file using the built in D4J utilities, which tends to work for most people. If you want a more complex solution but can support a wider range of input sources (youtube etc) and can result in better playback on poorer connections, check out https://github.com/sedmelluq/lavaplayer written by sedmelluq.
+This is a short and sweet guide on how to play a simple file using the built in D4J utilities, which tends to work for most people. If you want a more complex solution but can support a wider range of input sources (YouTube, etc.) and can result in better playback on poorer connections, check out https://github.com/sedmelluq/lavaplayer written by sedmelluq.
 
-Small disclaimer: As of the current version the built in D4J audio system has an issue where it stutters very slightly as the song is playing. This is not the case at all using lavaplayer so, for flawless playback, it's advised to use that.
+Small disclaimer: As of the current version the built in D4J audio system has an issue where it stutters very slightly as the song is playing. This is not the case at all using Lavaplayer, so for flawless playback it's advised to use that.
 
 ### Code and explanation
 
