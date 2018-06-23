@@ -1,6 +1,6 @@
 # Basic Usage
 
-This page covers many of the core concepts that will help you build your Discord bot. This page assumes knowledge of [Reactive Programming](./Reactive Programming.md) and basic familiarity with [Reactor](http://projectreactor.io/docs/core/release/reference/).
+This page covers many of the core concepts that will help you build your Discord bot. This page assumes knowledge of [Reactive Programming](./Reactive%20Programming.md) and basic familiarity with [Reactor](http://projectreactor.io/docs/core/release/reference/).
 
 Recall the example from the readme:
 ```java
@@ -39,7 +39,7 @@ readyEvents.subscribe((ReadyEvent ready) -> System.out.println("Logged in as " +
 ```
 `EventDispatcher` allows us to obtain a `Flux` of any Event received from Discord. For those familiar with Reactor, the power in this should be apparent. Don't worry if it's not, we'll dive in with it in the next example. In this example, we don't need to do anything special, so we just `subscribe` to the flux and log when the event is received.
 
-Note: For users familiar with Discord4J v2.x, this event is *not* the same. See [Migration from 2.x](./Migration from 2.x.md) for more information.
+Note: For users familiar with Discord4J v2.x, this event is *not* the same. See [Migration from 2.x](./Migration%20from%202.x.md) for more information.
 
 ### MessageCreateEvent
 [This event](JAVADOC LINK) is fired when a message is sent in any channel the bot has permissions to read. This is how we handle the `"!ping"` messages. This example is much more involved than the handling of `ReadyEvent`, so let's walk through each step:
