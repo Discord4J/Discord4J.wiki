@@ -4,7 +4,7 @@ This page covers many of the core concepts that will help you build your Discord
 
 Recall the example from the readme:
 ```java
-final DiscordClient client = new ClientBuilder("token").build();
+final DiscordClient client = new DiscordClientBuilder("token").build();
 
 client.getEventDispatcher().on(ReadyEvent.class)
         .subscribe(ready -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
@@ -25,8 +25,8 @@ The `DiscordClient` is one of the most important components of Discord4J. With [
 
 For more advanced users: When logged in, a `DiscordClient` represents a single [Shard](https://discordapp.com/developers/docs/topics/gateway#sharding) connection to Discord.
 
-### ClientBuilder
-To obtain a `DiscordClient` instance, we use a `ClientBuilder` which allows the customization of many properties of the client. In this example, the defaults work well so we just pass in our bot authorization token. We could also customize the bot's initial presence, what shard the client should log in, and a few more [options](JAVADOCS LINK).
+### DiscordClientBuilder
+To obtain a `DiscordClient` instance, we use a `DiscordClientBuilder` which allows the customization of many properties of the client. In this example, the defaults work well so we just pass in our bot authorization token. We could also customize the bot's initial presence, what shard the client should log in, and a few more [options](JAVADOCS LINK).
 
 ## EventDispatcher
 From the `DiscordClient`, we obtain an `EventDispatcher` which allows us to react to many things that happen in Discord. You can read more about events on the [Events](./Events.md) page. `EventDispatcher#on()` is used to filter the type of event we want. In this example we react to two different events: `ReadyEvent` and `MessageCreateEvent`. Let's look at these specifically how we handle each.
