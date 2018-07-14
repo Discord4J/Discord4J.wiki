@@ -7,5 +7,16 @@ Events are the way in which you can detect "things that happen" on Discord. It's
 ## Event Dispatcher
 The main way in which you interact with events in Discord4J is through the `EventDispatcher`. You can use its `on()` method to filter the type of event you want and obtain a `Flux` for it, representing a stream of events as they occur. Because the method returns a `Flux`, you can manipulate this stream in the same powerful ways you could any other flux. 
 
+As an example, let's see how we could send a message when a specific person adds a reaction to a specific message
+```java
+client.getEventDispatcher().on(ReactionAddEvent.class)
+        .filter(event -> event.getMessageId().asLong() == 467538223690678285L)
+        .filter(event -> event.getUserId().asLong() == 84766711735136256L)
+        .flatMap(ReactionAddEvent::getChannel)
+        .flatMap(channel -> channel.createMessage("You reacted!"))
+        .subscribe();
+```
+First, we obtain the `Flux` of `ReactionAddEvent`s. Then, using only flux methods, we can filter out messages and users we don't care about and transform to sending a message in the channel.
+
 ## List of Events
 All events in Discord4J are located in the `discord4j.core.event.domain` package. You can view the [javadocs](JAVADOCS LINK) for a list of events in this package. 
