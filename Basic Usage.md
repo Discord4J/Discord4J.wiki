@@ -1,5 +1,4 @@
 # Basic Usage
-
 This page covers many of the core concepts that will help you build your Discord bot. This page assumes knowledge of [Reactive Programming](./Reactive%20Programming.md) and basic familiarity with [Reactor](http://projectreactor.io/docs/core/release/reference/).
 
 Recall the example from the readme:
@@ -37,7 +36,7 @@ From the `DiscordClient`, we obtain an `EventDispatcher` which allows us to reac
 Flux<ReadyEvent> readyEvents = client.getEventDispatcher().on(ReadyEvent.class);
 readyEvents.subscribe((ReadyEvent ready) -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
 ```
-`EventDispatcher` allows us to obtain a `Flux` of any Event received from Discord. For those familiar with Reactor, the power in this should be apparent. Don't worry if it's not, we'll dive in with it in the next example. In this example, we don't need to do anything special, so we just `subscribe` to the flux and log when the event is received.
+`EventDispatcher` allows us to obtain a `Flux` of any event received from Discord. For those familiar with Reactor, the power in this should be apparent. Don't worry if it's not, we'll dive in with it in the next example. In this example, we don't need to do anything special, so we just `subscribe` to the flux and log when the event is received.
 
 Note: For users familiar with Discord4J v2.x, this event is *not* the same. See [Migration from 2.x](./Migration%20from%202.x.md) for more information.
 
