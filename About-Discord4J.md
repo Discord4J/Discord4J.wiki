@@ -1,5 +1,5 @@
-## What is Discord4J?
+## What are we?
 
-A reactive Java wrapper for the REST and Gateway components of the official [Discord Bot API](https://discordapp.com/developers/docs/intro).
+Discord4J is a blazing fast, modular wrapper over the official Discord API built on Java 8, using reactive principles.
 
-Built with [Reactor](https://projectreactor.io/), [Netty](https://netty.io/), and a focus on flexibility, Discord4J provides an efficient, non-blocking interface for creating Discord bots.
+We utilize Reactor and Netty to give you the flexibility you want to do what you want. The modular design allows you to make your own frontend to make the perfect library for you. 
