@@ -1,10 +1,10 @@
 ## Introduction
-• [About Discord4J]()  
+• [About Discord4J](https://github.com/Discord4J/Discord4J/wiki/About-Discord4J)  
 • [Getting Started]()
 
 ## Setup
 • [Dependencies]()  
-• [Understanding Functional Programming]()  
+• [Understanding Functional Programming](https://github.com/Discord4J/Discord4J/wiki/Understanding-Functional-Programming)  
 
 ## Quickstart
 • [Migration]()  
