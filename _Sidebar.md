@@ -3,7 +3,7 @@
 • [Getting Started]()
 
 ## Setup
-• [Dependencies]()  
+• [Dependencies](https://github.com/Discord4J/Discord4J/wiki/Dependencies)  
 • [Understanding Functional Programming](https://github.com/Discord4J/Discord4J/wiki/Understanding-Functional-Programming)  
 
 ## Quickstart
