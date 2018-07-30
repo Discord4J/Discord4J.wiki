@@ -4,11 +4,10 @@
 
 ## Setup
 • [Dependencies](https://github.com/Discord4J/Discord4J/wiki/Dependencies)  
-• [Understanding Functional Programming](https://github.com/Discord4J/Discord4J/wiki/Understanding-Functional-Programming)  
 
 ## Quickstart
-• [Migration]()  
-• [Learning Reactor in X minutes]()
+• [Migration](https://github.com/Discord4J/Discord4J/wiki/Migration)  
+• [Learning Reactor in Y minutes](https://github.com/Discord4J/Discord4J/wiki/Learning-Reactor-in-Y-Minutes)
 
 ## Making Your First Bot
 • [Beginnings]()  
