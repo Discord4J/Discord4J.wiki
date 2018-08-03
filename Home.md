@@ -6,4 +6,4 @@ For Discord4J version 2.x, documentation can be found at http://discord4j.readth
 
 ## v3
 
-WIP located here.
+Look at the sidebar for what you need!
