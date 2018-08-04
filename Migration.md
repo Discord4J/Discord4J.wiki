@@ -23,4 +23,11 @@ client.getEventDispatcher().on(ReactionAddEvent.class)
 First, we obtain the `Flux` of `ReactionAddEvent`s. Then, using only flux methods, we can filter out messages and users we don't care about and transform to sending a message in the channel.
 
 
+## X isn't working?
+
+You likely forgot to call `.subscribe()`. This is reactor. To do anything you need to call subscribe on it. Sending a message is no longer `channel.sendMessage("hello world");`, it's `channel.sendMessage(builder -> builder.setContent("Hello world")).subscribe();` If you forget the subscribe it won't know to send. But it'll handle all ratelimits for you.
+
+
+
+
  
