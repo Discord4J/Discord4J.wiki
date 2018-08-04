@@ -1,6 +1,6 @@
 ## Quick List
 
-* ReadyEvent
+* [ReadyEvent](#readyevent)
 * GuildCreateEvent
 * PresenceUpdateEvent
 * 
