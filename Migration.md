@@ -22,6 +22,9 @@ client.getEventDispatcher().on(ReactionAddEvent.class)
 ```
 First, we obtain the `Flux` of `ReactionAddEvent`s. Then, using only flux methods, we can filter out messages and users we don't care about and transform to sending a message in the channel.
 
+## ReadyEvent changes
+
+v3 of Discord4J sends events as discord sends them. Meaning `ReadyEvent` is Discord's ReadyEvent, which is sent before any `GuildCreateEvent`s, and only has the bot's user.
 
 ## X isn't working?
 
