@@ -1,6 +1,6 @@
 ## Introduction
 • [About Discord4J](https://github.com/Discord4J/Discord4J/wiki/About-Discord4J)  
-• [Getting Started]()
+• [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 
 ## Setup
 • [Dependencies](https://github.com/Discord4J/Discord4J/wiki/Dependencies)  
@@ -16,7 +16,7 @@
 • [FAQ]()  
 • [Stores]()  
 • [Logging]()  
-• [Event List]()  
+• [Event List](https://github.com/Discord4J/Discord4J/wiki/Event-List)  
 • [Sharding]()  
 • [Lambda Tutorial]()  
 • [Javadocs](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-SNAPSHOT/javadoc/index.html)  
