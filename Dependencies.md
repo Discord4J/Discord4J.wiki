@@ -5,6 +5,7 @@ This is to get the core for ease of use. If you'd like to use another module so 
 ```groovy
 repositories {
   maven { url  "https://jitpack.io" }
+  maven { url "https://repo.spring.io/milestone" }
 }
 
 dependencies {
@@ -17,6 +18,10 @@ dependencies {
   <repository>
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
+  </repository>
+  <repository>
+    <id>Pivotal Milestones</id>
+    <url>https://repo.spring.io/milestone</url>
   </repository>
 </repositories>
 
@@ -34,6 +39,7 @@ dependencies {
 ```sbt
 libraryDependencies += "com.discord4j.discord4j" % "discord4j-core" % "@VERSION@"
 resolvers += "jitpack.io" at "https://jitpack.io"
+resolvers += "repo.spring.io" at "https://repo.spring.io/milestone"
 ```
 
 
