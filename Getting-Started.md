@@ -11,7 +11,7 @@ Making a bot with Discord4J is very easy. To get started you need a `DiscordClie
 ```java
 public class Main {
   public static void main(String[] args) {
-   DiscordClient client = new ClientBuilder(args[0]).build(); // args[0] being the token.
+   DiscordClient client = new DiscordClientBuilder(args[0]).build(); // args[0] being the token.
    // This makes the client to actually login
   }
 }
@@ -21,7 +21,7 @@ Next let's listen for messages and print them out!
 ```java
 public class Main {
   public static void main(String[] args) {
-   DiscordClient client = new ClientBuilder(args[0]).build();
+   DiscordClient client = new DiscordClientBuilder(args[0]).build();
    client.getEventDispatcher().on(MessageCreateEvent.class) // This listens for all events that are of MessageCreateEvent
               .subscribe(event -> event.getMessage().getContent().ifPresent(c -> System.out.println(c))); // "subscribe" is the method you need to call to actually make sure that it's doing something.
   }
@@ -32,7 +32,7 @@ And finally, we login!
 ```java
 public class Main {
   public static void main(String[] args) {
-   DiscordClient client = new ClientBuilder(args[0]).build();
+   DiscordClient client = new DiscordClientBuilder(args[0]).build();
    client.getEventDispatcher().on(MessageCreateEvent.class) // This listens for all events that are of MessageCreateEvent
               .subscribe(event -> event.getMessage().getContent().ifPresent(c -> System.out.println(c))); // "subscribe" is the method you need to call to actually make sure that it's doing something.
 
