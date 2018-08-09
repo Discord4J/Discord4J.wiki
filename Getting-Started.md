@@ -41,3 +41,7 @@ public class Main {
 }
 ```
 
+### (This is currently just a list of what we may want to put here of common questions/problems we answer in the D4J server)
+
+1. Never use the `new` keyword with Discord4J classes unless it has the word `Builder` or `Spec` in it. 
+2. Avoid calling `.block` whenever possible.
