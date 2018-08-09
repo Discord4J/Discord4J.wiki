@@ -28,8 +28,5 @@ v3 of Discord4J sends events as discord sends them. Meaning `ReadyEvent` is Disc
 
 ## X isn't working?
 
-In reactor you need to eventually call `.subscribe()` to do anything. The subscribe method tells it to actually perform the action that you're looking for, for instance `channel.sendMessage("hello world");` would work in v2 but it'd need to be `channel.sendMessage("hello world").subscribe();` in v3. But unlike v2, you do not need `RequestBuffer` as all ratelimits are handled for you.
-
-
-
+In reactor you need to call .`subscribe()` to do the action you defined. This method tells reactor to execute the action and return the result to you asynchronously. In v2 you could say channel.sendMessage("hello world"); but in v3 you only told Reactor HOW to do it, not TO do it. This is how it looks in v3: channel.createMessage("hello world").subscribe();. Another benefit of this is that all calls automatically handle Discord's rate limit for you. 
  
