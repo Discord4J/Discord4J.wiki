@@ -26,7 +26,4 @@ First, we obtain the `Flux` of `ReactionAddEvent`s. Then, using only flux method
 
 v3 of Discord4J sends events as discord sends them. Meaning `ReadyEvent` is Discord's ReadyEvent, which is sent before any `GuildCreateEvent`s, and only has the bot's user. This is different from v2 where we defined our own `ReadyEvent` to mean that the bot was ready and all guilds have been received.
 
-## X isn't working?
-
-In reactor you need to call .`subscribe()` to do the action you defined. This method tells reactor to execute the action and return the result to you asynchronously. In v2 you could say channel.sendMessage("hello world"); but in v3 you only told Reactor HOW to do it, not TO do it. This is how it looks in v3: channel.createMessage("hello world").subscribe();. Another benefit of this is that all calls automatically handle Discord's rate limit for you. 
  
