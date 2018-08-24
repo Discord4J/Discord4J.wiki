@@ -15,7 +15,7 @@
 ## Reference
 • [FAQ](https://github.com/Discord4J/Discord4J/wiki/FAQ)  
 • [Stores](https://github.com/Discord4J/Discord4J/wiki/Stores)  
-• [Logging]()  
+• [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)  
 • [Sharding](https://github.com/Discord4J/Discord4J/wiki/Sharding)  
 • [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)  
 • [Javadocs](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-SNAPSHOT/javadoc/index.html)  
