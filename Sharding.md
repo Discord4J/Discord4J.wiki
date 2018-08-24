@@ -6,7 +6,7 @@ DiscordClient client = DiscordClientBuilder(token).setShardIndex(1).setShardCoun
 ```
 Usually you'd like to do different shards as different processes but you can always do the following code if you'd like to do all shards on one process:
 ```java
-  DiscordClientBuilder builder = new DiscordClientBuilder("").setShardCount(10);
+  DiscordClientBuilder builder = new DiscordClientBuilder(token).setShardCount(count);
   Mono.when(IntStream.range(0, builder.getShardCount())
     .mapToObj(i -> builder.setShardIndex(i).build())
     .map(DiscordClient::login)
