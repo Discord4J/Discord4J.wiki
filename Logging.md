@@ -63,6 +63,5 @@ Discord4J has a logger structure that differs from v2, where you can tweak at th
 
 If you want to reduce Gateway payloads you can use the following in your `logback.xml` file:
 ```xml
-<logger name="discord4j.gateway.inbound" level="INFO"/>
-<logger name="discord4j.gateway.outbound" level="INFO"/>
+<logger name="discord4j.gateway" level="INFO"/>
 ```
