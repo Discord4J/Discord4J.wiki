@@ -61,4 +61,8 @@ You have the ability to log events in a reactive sequence, like those coming fro
 ## Available loggers
 Discord4J has a logger structure that differs from v2, where you can tweak at the logger level which verbosity you would like.
 
-If you want to reduce Gateway payloads you can use:
+If you want to reduce Gateway payloads you can use the following in your `logback.xml` file:
+```xml
+<logger name="discord4j.gateway.inbound" level="INFO"/>
+<logger name="discord4j.gateway.outbound" level="INFO"/>
+```
