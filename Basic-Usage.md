@@ -50,7 +50,7 @@ For the sake of completeness and to aide in understanding, here's the whole thin
 Flux<MessageCreateEvent> messageCreateEvents = client.getEventDispatcher().on(MessageCreateEvent.class);
 Flux<Message> messages = messageCreateEvents.map(MessageCreateEvent::getMessage);
 Flux<Message> pingMessages = messages.filter(msg -> msg.getContent().map(content -> content.equals("!ping")).orElse(false));
-Flux<TextChannel> textChannels = pingMessages.flatMap(Message::getChannel);
+Flux<MessageChannel> textChannels = pingMessages.flatMap(Message::getChannel);
 Flux<Message> sentMessages = textChannels.flatMap(channel -> channel.createMessage("Pong!"));
 sentMessages.subscribe();
 ```
