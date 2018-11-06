@@ -68,3 +68,33 @@ If you want to reduce Gateway payloads you can use the following in your `logbac
 ```xml
 <logger name="discord4j.gateway" level="INFO"/>
 ```
+
+If you're looking to filter out certain gateway event types, you could use this TurboFilter verbatim or as a start point for your own: <script src="https://gist.github.com/quanticc/4dd4ec9f77a7ce36bf41a3335936507f.js"></script>
+
+And apply it to your `logback.xml`:
+```xml
+<configuration>
+    <turboFilter class="discord4j.core.logback.GatewayEventFilter">
+        <EventNames>PRESENCE_UPDATE</EventNames>
+    </turboFilter>
+    ...
+```
+
+For complete control over what you want to filter in a declarative manner, use JaninoEvaluator. First add [janino](https://search.maven.org/artifact/org.codehaus.janino/janino/3.0.10/jar) as a dependency and then apply the following to your `logback.xml`:
+
+```xml
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
+            <evaluator>
+                <expression>return formattedMessage.contains("PresenceUpdate");</expression>
+            </evaluator>
+            <OnMismatch>NEUTRAL</OnMismatch>
+            <OnMatch>DENY</OnMatch>
+        </filter>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+```
+
+For more details of what you can put under the `<expression>` attribute, see [this](https://logback.qos.ch/manual/filters.html#JaninoEventEvaluator) documentation page.
