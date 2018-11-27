@@ -69,7 +69,7 @@ If you want to reduce Gateway payloads you can use the following in your `logbac
 <logger name="discord4j.gateway" level="INFO"/>
 ```
 
-If you're looking to filter out certain gateway event types, you could use [this custom TurboFilter](https://gist.github.com/quanticc/4dd4ec9f77a7ce36bf41a3335936507f) verbatim or as a start point for your own.
+If you're looking to filter out certain gateway event types, you could use [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) verbatim or as a start point for your own.
 
 And apply it to your `logback.xml`:
 ```xml
