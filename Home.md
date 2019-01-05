@@ -1,9 +1,46 @@
-# Home
-Welcome to the Discord4J Wiki!
+# Welcome
 
-## v2
-For Discord4J version 2.x, documentation can be found at http://discord4j.readthedocs.io/en/latest/
+<img align="right" src="https://raw.githubusercontent.com/Discord4J/discord4j-web/master/public/logo.svg?sanitize=true" width=27%>
 
-## v3
+Welcome to the Discord4J wiki! Discord4J is a [reactive](https://www.reactivemanifesto.org/) Java wrapper for the official [Discord Bot API](https://discordapp.com/developers/docs/intro). This wiki will cover all the basics on reactive
+programming, how to utilize the Discord4J library effectively, and common examples in reactive and blocking contexts. Feel free to explore the various topics this wiki covers using the links in the right sidebar.
 
-Look at the sidebar for what you need!
+## Download / Installation
+The recommended way to get Discord4J is to use a build automation tool like [Maven](https://maven.apache.org/) or [Gradle](https://gradle.org/). To setup Maven or Gradle, refer to the documentation for your specific IDE:
+* [IntelliJ / Maven](https://www.jetbrains.com/help/idea/maven-support.html)
+* [IntelliJ / Gradle](https://www.jetbrains.com/help/idea/getting-started-with-gradle.html)
+* [Eclipse / Maven](http://www.vogella.com/tutorials/EclipseMaven/article.html)
+* [Eclipse / Gradle](http://www.vogella.com/tutorials/EclipseGradle/article.html)
+### Maven
+```xml
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
+<dependencies>
+  <dependency>
+    <groupId>com.discord4j.discord4j</groupId>
+    <artifactId>discord4j-core</artifactId>
+    <version>v3-SNAPSHOT</version>
+  </dependency>
+</dependencies>
+```
+### Gradle
+```groovy
+repositories {
+  maven { url 'https://jitpack.io' }
+}
+
+dependencies {
+  implementation 'com.discord4j.discord4j:discord4j-core:v3-SNAPSHOT'
+}
+```
+## Support and Useful Links
+The Discord4J Discord server is an excellent resource for if you have questions about the library (`#d4j-v3-help`) and general (`#programming-help`) programming.
+* [Discord4J](https://discord.gg/NxGAeCY)
+* [Core Javadocs](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-SNAPSHOT/javadoc/index.html)
+* [Full Javadocs](https://jitpack.io/com/discord4j/discord4j/build/v3-SNAPSHOT/javadoc/index.html)
+* [Issues](https://github.com/Discord4J/Discord4J/issues)
