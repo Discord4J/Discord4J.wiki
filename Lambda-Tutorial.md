@@ -35,7 +35,7 @@ interface CanBeALambda {
     }
 }
 ```
-To guarantee that a type can be expressed as a lambda, you may annotate it with [@FunctionalInterface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html). A "functional interface" is an interface that meets the requirements defined and demonstrated earlier. While the annotation provides a guarantee, it is optional. Some built-in functional interfaces in the Java JDK are `Runnable`, `Callable`, `Comparable`, `Comparator`, and any [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) interface.
+To guarantee that a type can be expressed as a lambda, you may annotate it with [@FunctionalInterface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html). A "functional interface" is an interface that meets the requirements defined and demonstrated earlier and while the annotation provides a guarantee, it is optional. Some built-in functional interfaces in the JDK are `Runnable`, `Callable`, `Comparable`, `Comparator`, and any [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) interface.
 ## Syntax and Usage
 Let's assume the following method which uses [Function](https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html):
 ```java
@@ -74,8 +74,8 @@ process(this::processInteger);
 ```
 If our `process` method required multiple parameters, we'd add to the `t` like so: `(t, anotherParameter) ->`. If there were no parameters, we'd use `() ->` instead.
 ## Functional Programming Lite
-Lambdas can be seen as a way to store functions in variables, almost similarly to function pointers in C. For example, the following this valid:
-```
+Lambdas can be seen as a way to easily store functions as variables, almost similarly to function pointers in C. For example, the following this valid:
+```java
 Runnable runnable = () -> System.out.println("Hello World");
 ```
-`runnable` can now be passed then called anywhere. The variable for the function doesn't *do* anything, it just defines *how* to do something. This idea of storing functions and passing them around is the building blocks of [*function*al programming](https://en.wikipedia.org/wiki/Functional_programming) which will be utilized a lot moving forward with Discord4J.
+`runnable` can now be passed then called anywhere. The variable for the function doesn't *do* anything, it just defines *how* to do something. This idea of storing functions and passing them around is the starting block for [*function*al programming](https://en.wikipedia.org/wiki/Functional_programming) which will be utilized a lot moving forward with Discord4J.
