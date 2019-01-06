@@ -62,6 +62,8 @@ The `t` is the input parameter, same as the `t` in the previous example. Since t
 ```java
 process(t -> t.equals(42) ? "The Universe" : "Doesn't matter!");
 ```
+If our `process` method required multiple parameters, we'd add to the `t` like `(t, anotherParameter) ->` and if there were no parameters, we'd use `() ->` instead.
+
 Now, assume we had another method defined somewhere that looked like this:
 ```java
 String processInteger(Integer t) {
@@ -72,7 +74,6 @@ We can now call our `process` method like so:
 ```java
 process(this::processInteger);
 ```
-If our `process` method required multiple parameters, we'd add to the `t` like so: `(t, anotherParameter) ->`. If there were no parameters, we'd use `() ->` instead.
 ## Functional Programming Lite
 Lambdas can be seen as a way to easily store functions as variables, almost similarly to function pointers in C. For example, the following this valid:
 ```java
