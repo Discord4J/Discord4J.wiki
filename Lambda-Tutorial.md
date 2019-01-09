@@ -79,7 +79,7 @@ We can now call our `process` method with a "method reference" like so:
 process(this::processInteger);
 ```
 ## Functional Programming Lite
-As mentioned earlier, lambdas can be seen as a way to store functions in variables. For example, the following this valid:
+As mentioned earlier, lambdas can be seen as a way to store functions in variables. For example, the following is valid:
 ```java
 Runnable runnable = () -> System.out.println("Hello World");
 ```
