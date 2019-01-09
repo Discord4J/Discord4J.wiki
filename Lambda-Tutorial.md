@@ -3,20 +3,20 @@ A [lambda](https://docs.oracle.com/javase/tutorial/java/javaOO/lambdaexpressions
 1. The type must be an [interface](https://docs.oracle.com/javase/tutorial/java/concepts/interface.html).
 2. The interface must have exactly one abstract method.
 
-For example, the following can never be expressed as a lambda.
+For example, the following can never be expressed as a lambda:
 ```java
 class CannotBeALambdaBecauseAClass {
 }
 ```
 ```java
-interface CannotBeALambdaBecauseNoNonDefaultMethods {
+interface CannotBeALambdaBecauseNoAbstractMethod {
     default void printHelloWorld() {
         System.out.println("Hello World");
     }
 }
 ```
 ```java
-interface CannotBeALambdaBecauseTooManyNonDefaultMethods {
+interface CannotBeALambdaBecauseTooManyAbstractMethods {
     void printHelloWorld();
     int returnAnswerToTheUniverse();
 }
@@ -35,7 +35,7 @@ interface CanBeALambda {
     }
 }
 ```
-To guarantee that a type can be expressed as a lambda, you may optionally annotate it with [@FunctionalInterface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html). A "functional interface" is an interface that meets the requirements defined and demonstrated above. Some built-in functional interfaces in the Java JDK are `Runnable`, `Callable`, and `Comparator`. You can find many other useful interfaces in the [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) package.
+To guarantee that a type can be expressed as a lambda, you may optionally annotate it with [@FunctionalInterface](https://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html). A "functional interface" is an interface that meets the requirements defined and demonstrated above. Some built-in functional interfaces in the JDK are `Runnable`, `Callable`, and `Comparator`. You can find many other useful interfaces in the [java.util.function](https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html) package.
 ## Syntax and Usage
 Let's assume the following method which uses [Function](https://docs.oracle.com/javase/8/docs/api/java/util/function/Function.html):
 ```java
@@ -56,13 +56,13 @@ process(new Function<Integer, String>() {
     }
 });
 ```
-However, since Java 8 this method can be called with a statement lambda like so:
+However, since Java 8, this method can be called with a statement lambda like so:
 ```java
 process(t -> {
     return t == 42 ? "The Universe" : "Doesn't matter!"
 });
 ```
-The `t` is the input parameter, same as the `t` in the previous example. Since the `Function` defined in our example allows for a `String` return, we just simply make sure our statement returns a String. Since in our current example our lambda only contains 1 statement, it can be shortened to an expression lambda:
+The `t` is the input parameter, same as the `t` in the previous example. Since the `Function` defined in our example allows for a `String` return, we just simply make sure our statement return a String. Since in our current example our lambda only contains 1 statement, it can be shortened to an expression lambda:
 ```java
 process(t -> t == 42 ? "The Universe" : "Doesn't matter!");
 ```
