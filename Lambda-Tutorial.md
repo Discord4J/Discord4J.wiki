@@ -83,4 +83,4 @@ As mentioned earlier, lambdas can be seen as a way to store functions in variabl
 ```java
 Runnable runnable = () -> System.out.println("Hello World");
 ```
-`runnable` can now be passed then called anywhere. The variable for the function doesn't *do* anything, it just defines *how* to do something. This idea of storing functions and passing them around is the starting block for [*function*al programming](https://en.wikipedia.org/wiki/Functional_programming) which will be utilized a lot moving forward with Discord4J.
+The `runnable` variable can now be passed and then called anywhere. The variable itself doesn't *do* anything, instead it defines *how* to do something. This idea of storing functions and passing them around is the starting block for [*function*al programming](https://en.wikipedia.org/wiki/Functional_programming) which will be utilized a lot in moving forward with Discord4J.
