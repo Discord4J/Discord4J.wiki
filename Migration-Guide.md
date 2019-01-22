@@ -21,7 +21,7 @@ List<Role> roles = guild.getRoles().collectList().block();
 ```
 
 ### JDA Developers
-`Mono` is a significantly more powerful version of `RestAction`. It provides both an analog to `queue` and `complete` (`subscribe` and `block`) while additionally providing *many* more operations for easier and more generic handling of data and actions both synchronously and asynchronously.
+`Mono` is a significantly more powerful version of `RestAction`. It provides both an analog to `queue` and `complete` (`subscribe` and `block`) while additionally providing more operations for easier and more generic handling of data and actions both synchronously and asynchronously.
 
 ### Javacord Developers
 `Mono` is a significantly more powerful version of `CompletableFuture`. It provides a more concise, standard, and easier manipulation of data and actions asynchronously compared to `CompletableFuture`'s copious amounts of `apply` and `handle` methods and still provides an analog to `get` (or `await`) via `Mono#block`.  In fact, a `Mono` can be converted [to](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html#toFuture--) and [from](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/Mono.html#fromFuture-java.util.concurrent.CompletableFuture-) a `CompletableFuture` natively.
@@ -48,7 +48,7 @@ eventDispatcher.on(listener.getEventType()).subscribe(listener::execute);
 ```
 
 ## Specs
-In v2, it was not possible to create or edit entities with multiple properties without sending multiple requests to Discord. In v3, this inefficiency has been completely removed entirely thanks to "Specs", short for "Specification". As the name implies, a `Spec` applies a specification which defines how an entity should be created or edited. `Specs` are generally found in methods prefixed with `create` or `edit`, using a `Consumer` parameter. Utilizing a `Spec` is both natural and simple:
+In v2, it was not possible to create or edit entities with multiple properties without sending multiple requests to Discord. In v3, this inefficiency has been completely removed thanks to "Specs", short for "Specification". As the name implies, a `Spec` applies a specification which defines how an entity should be created or edited. `Specs` are generally found in methods prefixed with `create` or `edit`, using a `Consumer` parameter. Utilizing a `Spec` is both natural and simple:
 
 ```java
 message.edit(messageSpec -> {
@@ -67,7 +67,7 @@ message.edit(spec -> spec.setContent("New Content")).block();
 ```
 
 ### Templates
-It is not uncommon to provide a "template" to reduce duplication of code, especially for actions such as creating a message with an embed. To provide a "template" for a `Spec`, simply define a `Consumer`:
+It is not uncommon to provide a "template" to help reduce code duplication, especially for actions such as creating a message with an embed. To provide a "template" for a `Spec`, simply define a `Consumer`:
 ```java
 Consumer<EmbedCreateSpec> template = spec -> {
     spec.setAuthor("MyBot#42");
@@ -83,7 +83,7 @@ channel.createMessage(messageSpec -> messageSpec.setEmbed(spec -> {
 ```
 
 ## ReadyEvent
-`ReadyEvent` in v3 now represents Discord's [ReadyEvent](https://discordapp.com/developers/docs/topics/gateway#ready), which is sent before any `GuildCreateEvent`. This is different from v2 where `ReadyEvent` was defined when the bot was "ready", meaning all guilds have been received. In exchange, however, v3 does not require the bot to be "ready" to execute any actions (such as sending a message). This, consequently, also means v3 does not require the bot to be *logged in* to perform actions to Discord.
+`ReadyEvent` in v3 now represents Discord's [ReadyEvent](https://discordapp.com/developers/docs/topics/gateway#ready), which is sent before any `GuildCreateEvent`. This is different compared to v2 where `ReadyEvent` was defined when the bot was "ready", meaning all guilds have been received. In exchange, however, v3 does not require the bot to be "ready" to execute any actions (such as sending a message). This, consequently, also means v3 does not require the bot to be *logged in* to perform actions to Discord.
 
 To mimic v2's `ReadyEvent`, i.e. know when all guilds have been received, you may use the following example:
 
@@ -107,4 +107,4 @@ There are many small, but noticeable changes in v3 compared to v2. All of these 
 
 * Voice in v3 has been significantly upgraded to be more modular and allow native implementations of the UDP protocol which can help reduce stutters and increase overall efficiency. For a simple implementation of [LavaPlayer](https://github.com/sedmelluq/lavaplayer) using v3, refer to [ExampleVoicebot](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/ExampleVoiceBot.java).
 
-* `RequestBuffer` and `RequestBuilder` have been completely removed in v3. All requests to Discord will automatically handle rate limits, buffered (queued), and executed in order by default.
+* `RequestBuffer` and `RequestBuilder` have been completely removed in v3. All requests to Discord will automatically handle rate limits and be buffered (queued) then executed in order by default.
