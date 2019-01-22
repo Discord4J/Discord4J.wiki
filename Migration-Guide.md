@@ -1,0 +1,83 @@
+## Introduction
+Discord4J v3 is a completely different programming paradigm compared to v2. Rather than it being focused around synchronous, blocking invocations; everything is handled in an asynchronous, reactive context. The API has also been completely refactored, allowing D4J to provide a much cleaner, richer, consistent, and flexible approach to bot development. Luckily, v3 offers plenty of tools to help migrate users from v2 or other Java libraries quickly.
+
+## Blocking
+The core of Discord4J's design is centered around [reactive programming](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial), using Reactor as its implementation. This is primarily focused around 2 classes, `Mono` and `Flux`. While `Mono` and `Flux` are designed for asynchronous computations they do offer synchronous conversions for more traditional imperative programming that will be familiar to v2 developers.
+
+###### ⚠️ Warning ⚠️
+> Blocking completely eliminates any and all benefits of reactive programming. We highly highly ***highly*** recommend you to learn more about reactive programming and slowly convert your code to be more reactive after the initial migration for better performance and scalability.
+
+Any method that returns a `Mono` or `Flux` must be "subscribed" to in order for an action to be performed. This is vastly different compared to v2, where simply invoking the method *instantly* caused the method to execute. To mimic that behavior, we can simply call `Mono#block`:
+
+```java
+TextChannel channel = (TextChannel) discordClient.getChannelById(Snowflake.of(1234567890L)).block();
+channel.createMessage("Hello World").block();
+```
+
+`Flux` can be converted to a `Mono` using `Flux#collectList`.
+
+```java
+List<Role> roles = guild.getRoles().collectList().block();
+```
+
+### JDA Developers
+`Mono` is a significantly more powerful version of `RestAction`. It provides both an analog to `queue` and `complete` (`subscribe` and `block`) while additionally providing *many* more operations for easier and more generic handling of data and actions.
+
+### Javacord Developers
+`Mono` is a significantly more powerful version of `CompletableFuture`. It provides a more concise, standard, and easier manipulation of data and actions asynchronously then its copious amounts of `apply` and `handle` methods and still provides an analog to `get` (or `await`) via `Mono#block`.  In fact, a `CompletableFuture` can be derived from a `Mono` using `Mono#toFuture`.
+
+## EventDispatcher and IListener
+`EventDispatcher` has been reworked and `IListener` (and consequently `@EventSubscriber`) has been completely removed in v3. To "listen" for an event, simply call `EventDispatcher#on` and *subscribe* for its contents:
+
+```java
+eventDispatcher.on(MessageCreateEvent.class).subscribe(event -> /* do stuff */);
+```
+
+To replicate `IListener`'s functionality you may use the following example:
+
+```java
+interface EventListener<T extends Event> {
+    Class<T> getEventType();
+    void execute(T event);
+}
+
+...
+
+EventListener<MessageCreateEvent> listener = ...
+eventDispatcher.on(listener.getEventType()).subscribe(listener::execute);
+```
+
+## Specs
+In v2, it was not possible to create or edit entities with multiple properties without sending multiple requests to Discord. In v3, this inefficiency is removed entirely thanks to "Specs", short for "Specification". As the name implies, a `Spec` applies a specification which defines how an entity should be created or edited. `Specs` are generally found in methods prefixed with `create` or `edit`, using a `Consumer` parameter. Utilizing a `Spec` is both natural and simple:
+
+```java
+message.edit(messageSpec -> {
+    messageSpec.setContent("New Content");
+    messageSpec.setEmbed(embedSpec -> {
+        embedSpec.setTitle("New Title");
+        embedSpec.setDescription("New Description");
+    });
+}).block();
+```
+
+If you do not require multiple properties to be utilized at once, a `Spec` can be simplified down to an expression lambda:
+
+```java
+message.edit(messageSpec -> messageSpec.setContent("New Content")).block();
+```
+
+### Templates
+It's not uncommon to provide a "template" to reduce duplication of code, especially for actions such as creating a message with an embed. To provide a "template" for a `Spec`, simply define a `Consumer`:
+```java
+Consumer<EmbedCreateSpec> template = spec -> {
+    spec.setAuthor("MyBot#42");
+    spec.setColor(Color.RED);
+};
+
+...
+
+channel.createMessage(messageSpec -> messageSpec.setEmbed(spec -> {
+    spec.setDescription("Unique description");
+    template.accept(spec);
+})).block();
+```
