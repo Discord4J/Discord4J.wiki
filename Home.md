@@ -41,7 +41,7 @@ dependencies {
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.github.discord4j.discord4j" % "discord4j-core" % "v3-SNAPSHOT"
+  "com.discord4j.discord4j" % "discord4j-core" % "v3-SNAPSHOT"
 )
 
 resolvers += "jitpack.io" at "https://jitpack.io"
