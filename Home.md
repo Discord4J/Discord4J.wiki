@@ -38,6 +38,14 @@ dependencies {
   implementation 'com.discord4j.discord4j:discord4j-core:v3-SNAPSHOT'
 }
 ```
+### SBT
+```scala
+libraryDependencies ++= Seq(
+  "com.github.discord4j.discord4j" % "discord4j-core" % "v3-SNAPSHOT"
+)
+
+resolvers += "jitpack.io" at "https://jitpack.io"
+```
 ## Logging
 While optional, we do recommend installing and configuring a logging implementation to aide in debugging and provide useful information for day-to-day operations; plus, it's [good practice](https://softwareengineering.stackexchange.com/questions/37294/logging-why-and-what). Discord4J uses Reactor's [logging implementation](https://projectreactor.io/docs/core/release/reference/#_logging_a_sequence), which is compatible with any [SLF4J](https://www.slf4j.org/) implementation. We recommend using [logback](https://logback.qos.ch/) for maximum flexibility and customization.
 ### Maven
