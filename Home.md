@@ -64,3 +64,9 @@ dependencies {
   implementation 'ch.qos.logback:logback-classic:$logback_version'
 }
 ```
+### SBT
+```scala
+libraryDependencies ++= Seq(
+  "ch.qos.logback" % "logback-classic" % s"$logbackVersion"
+)
+```
