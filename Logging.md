@@ -1,5 +1,5 @@
 ## Implementation
-Discord4J extensively utilizes logging throughout their modules that will be forwarded to your implementation of choice, according to Reactor [``Loggers``](https://projectreactor.io/docs/core/release/api/reactor/util/Loggers.html) class which picks up common logging frameworks at startup and configures logging appropriately.
+Discord4J utilizes logging throughout their modules that will be forwarded to your implementation of choice, according to Reactor [``Loggers``](https://projectreactor.io/docs/core/release/api/reactor/util/Loggers.html) class which picks up common logging frameworks at startup and configures logging appropriately.
 
 - If you have any [SLF4J](https://www.slf4j.org/) implementation available, it will be picked up first.
 - As a fallback, it will log to the console, using `System.err` for the `WARN` and `ERROR` log levels and `System.out` for the rest.
@@ -62,16 +62,16 @@ You have the ability to log events in a reactive sequence, like those coming fro
 ```
 
 ## Available loggers
-Discord4J has a logger structure that differs from v2, where you can tweak at the logger level which verbosity you would like.
+Discord4J has a logger structure that differs from v2, where you can tweak at the logger level the verbosity you prefer.
 
-If you want to reduce Gateway payloads you can use the following in your `logback.xml` file:
+If you want to reduce the logging produced by websocket data you can use the following in your `logback.xml` file:
 ```xml
 <logger name="discord4j.gateway" level="INFO"/>
 ```
 
-If you're looking to filter out certain gateway event types, you could use [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) verbatim or as a start point for your own.
+If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
 
-And apply it to your `logback.xml`:
+And then apply it to your `logback.xml`:
 ```xml
 <configuration>
     <turboFilter class="discord4j.core.logback.GatewayEventFilter">
