@@ -96,15 +96,3 @@ discordClient.getEventDispatcher().on(ReadyEvent.class) // Listen for ReadyEvent
         .collectList()) // Take all received GuildCreateEvents and make it a List
     .subscribe(events -> /* All guilds have been received, client is fully connected */);
 ```
-
-## Miscellaneous
-There are many small, but noticeable changes in v3 compared to v2. All of these changes have been made to make the API more cleaner, richer, consistent, and flexible compared to the dated practices and design decisions in v2. This section will cover some of the larger design changes that will certainly impact migration capabilities:
-
-* `IUser` in v2 has been split into two separate entities, `User` and `Member`. The former represents a generic "user" in Discord, while the latter represents the former, but in context of belonging to a `Guild`. This allows a definitive separation of methods when dealing with users in Discord under varying circumstances. For example, when handling private messages, bots will be interacting with an `User` compared to `Member` if they were handling messages from a `Guild`.
-
-* The channel hierarchy has been completely overhauled to allow far more definitive separation of methods when dealing with channels in Discord under varying circumstances. Below is a diagram of the new channel hierarchy:
-![](https://i.imgur.com/SXSpbby.png)
-
-* Voice in v3 has been significantly upgraded to be more modular and allow native implementations of the UDP protocol which can help reduce stutters and increase overall efficiency. For a simple implementation of [LavaPlayer](https://github.com/sedmelluq/lavaplayer) using v3, refer to [ExampleVoicebot](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/ExampleVoiceBot.java).
-
-* `RequestBuffer` and `RequestBuilder` have been completely removed in v3. All requests to Discord will automatically handle rate limits and be buffered (queued) then executed in order by default.
