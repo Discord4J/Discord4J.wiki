@@ -47,41 +47,6 @@ EventListener<MessageCreateEvent> listener = ...
 eventDispatcher.on(listener.getEventType()).subscribe(listener::execute);
 ```
 
-## Specs
-In v2, it was not possible to create or edit entities with multiple properties without sending multiple requests to Discord. In v3, this inefficiency has been completely removed thanks to "Specs", short for "Specification". As the name implies, a `Spec` applies a specification which defines how an entity should be created or edited. `Specs` are generally found in methods prefixed with `create` or `edit`, using a `Consumer` parameter. Utilizing a `Spec` is both natural and simple:
-
-```java
-message.edit(messageSpec -> {
-    messageSpec.setContent("New Content");
-    messageSpec.setEmbed(embedSpec -> {
-        embedSpec.setTitle("New Title");
-        embedSpec.setDescription("New Description");
-    });
-}).block();
-```
-
-If you do not require multiple properties to be utilized at once, a `Spec` can be simplified down to an expression lambda:
-
-```java
-message.edit(spec -> spec.setContent("New Content")).block();
-```
-
-### Templates
-It is not uncommon to provide a "template" to help reduce code duplication, especially for actions such as creating a message with an embed. To provide a "template" for a `Spec`, simply define a `Consumer`:
-```java
-Consumer<EmbedCreateSpec> template = spec -> {
-    spec.setAuthor("MyBot#42");
-    spec.setColor(Color.RED);
-};
-
-...
-
-channel.createMessage(messageSpec -> messageSpec.setEmbed(spec -> {
-    spec.setDescription("Unique description");
-    template.accept(spec);
-})).block();
-```
-
 ## ReadyEvent
 `ReadyEvent` in v3 now represents Discord's [ReadyEvent](https://discordapp.com/developers/docs/topics/gateway#ready), which is sent before any `GuildCreateEvent`. This is different compared to v2 where `ReadyEvent` was defined when the bot was "ready", meaning all guilds have been received. In exchange, however, v3 does not require the bot to be "ready" to execute any actions (such as sending a message). This, consequently, also means v3 does not require the bot to be *logged in* to perform actions to Discord.
 
@@ -96,3 +61,10 @@ discordClient.getEventDispatcher().on(ReadyEvent.class) // Listen for ReadyEvent
         .collectList()) // Take all received GuildCreateEvents and make it a List
     .subscribe(events -> /* All guilds have been received, client is fully connected */);
 ```
+
+## FAQ
+#### Where is `RequestBuffer`/`RequestBuilder`?
+`RequestBuffer` and `RequestBuilder` have been completely removed in v3. By default, v3 will execute requests in order and handle rate limits.
+
+#### Where is `MessageHistory`?
+`MessageHistory` has been completely removed in v3. A "message history" can be obtained by calling either [MessageChannel#getMessagesBefore](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-SNAPSHOT/javadoc/discord4j/core/object/entity/MessageChannel.html#getMessagesBefore-discord4j.core.object.util.Snowflake-) or [MessageChannel#getMessagesAfter](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-SNAPSHOT/javadoc/discord4j/core/object/entity/MessageChannel.html#getMessagesAfter-discord4j.core.object.util.Snowflake-).
