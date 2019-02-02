@@ -15,6 +15,10 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 ```xml
 <repositories>
   <repository>
+    <id>jcenter</id>
+    <url>https://jcenter.bintray.com/</url>
+  </repository>
+  <repository>
     <id>jitpack.io</id>
     <url>https://jitpack.io</url>
   </repository>
@@ -22,32 +26,38 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 
 <dependencies>
   <dependency>
-    <groupId>com.discord4j.discord4j</groupId>
+    <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>v3-SNAPSHOT</version>
+    <version>3.0.0.M1</version>
   </dependency>
 </dependencies>
 ```
 ### Gradle
 ```groovy
 repositories {
+  jcenter()
   maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-  implementation 'com.discord4j.discord4j:discord4j-core:v3-SNAPSHOT'
+  implementation 'com.discord4j:discord4j-core:3.0.0.M1'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j.discord4j" % "discord4j-core" % "v3-SNAPSHOT"
+  "com.discord4j" % "discord4j-core" % "3.0.0.M1"
 )
 
+resolvers += "jcenter" at "https://jcenter.bintray.com/"
 resolvers += "jitpack.io" at "https://jitpack.io"
 ```
+When using a stable version, make sure you have the latest: [ ![Download](https://api.bintray.com/packages/discord4j/maven/Discord4J/images/download.svg) ](https://bintray.com/discord4j/maven/Discord4J/_latestVersion)
+
+If you prefer to use development builds, refer to our [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack) page.
+
 ## Logging
-While optional, we do recommend installing and configuring a logging implementation to aide in debugging and provide useful information for day-to-day operations; plus, it's [good practice](https://softwareengineering.stackexchange.com/questions/37294/logging-why-and-what). Discord4J uses Reactor's [logging implementation](https://projectreactor.io/docs/core/release/reference/#_logging_a_sequence), which is compatible with any [SLF4J](https://www.slf4j.org/) implementation. We recommend using [logback](https://logback.qos.ch/) for maximum flexibility and customization.
+While optional, we do recommend installing and configuring a logging implementation to aide in debugging and provide useful information for day-to-day operations; plus, it's [good practice](https://softwareengineering.stackexchange.com/questions/37294/logging-why-and-what). Discord4J uses Reactor's [logging implementation](https://projectreactor.io/docs/core/release/reference/#_logging_a_sequence), which is compatible with any [SLF4J](https://www.slf4j.org/) implementation. We recommend using [Logback](https://logback.qos.ch/) for maximum flexibility and customization, check our dedicated [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging) guide for details.
 ### Maven
 ```xml
 <dependencies>
