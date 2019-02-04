@@ -25,7 +25,6 @@ SLF4J Simple is a basic implementation that outputs INFO and higher logging dire
     <!-- This set of preconfigured loggers is good if you want to have a DEBUG level as baseline -->
     <logger name="io.netty" level="INFO"/>
     <logger name="reactor" level="INFO"/>
-    <logger name="discord4j.common.jackson.UnknownPropertyHandler" level="INFO"/>
 
     <!-- Display the logs in your console with the following format -->
     <!-- You can learn more about this here: https://logback.qos.ch/manual/layouts.html#ClassicPatternLayout -->
@@ -78,7 +77,7 @@ And then apply it to your `logback.xml`:
 ```xml
 <configuration>
     <turboFilter class="discord4j.core.logback.GatewayEventFilter">
-        <EventNames>PRESENCE_UPDATE</EventNames>
+        <Include>MESSAGE_CREATE</Include>
     </turboFilter>
     ...
 ```
