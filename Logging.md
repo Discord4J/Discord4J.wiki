@@ -73,11 +73,19 @@ If you want to reduce the logging produced by websocket data you can use the fol
 
 If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
 
-And then apply it to your `logback.xml`:
+And then apply it to your `logback.xml`, for example the following would only show created message events:
 ```xml
 <configuration>
     <turboFilter class="discord4j.core.logback.GatewayEventFilter">
         <Include>MESSAGE_CREATE</Include>
+    </turboFilter>
+    ...
+```
+While this one would show all events except presence updates:
+```xml
+<configuration>
+    <turboFilter class="discord4j.core.logback.GatewayEventFilter">
+        <Include>PRESENCE_UPDATE</Include>
     </turboFilter>
     ...
 ```
