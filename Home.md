@@ -18,17 +18,13 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
     <id>jcenter</id>
     <url>https://jcenter.bintray.com/</url>
   </repository>
-  <repository>
-    <id>jitpack.io</id>
-    <url>https://jitpack.io</url>
-  </repository>
 </repositories>
 
 <dependencies>
   <dependency>
     <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>3.0.0.M1</version>
+    <version>3.0.0.M2</version>
   </dependency>
 </dependencies>
 ```
@@ -36,23 +32,21 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 ```groovy
 repositories {
   jcenter()
-  maven { url 'https://jitpack.io' }
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.0.0.M1'
+  implementation 'com.discord4j:discord4j-core:3.0.0.M2'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.0.0.M1"
+  "com.discord4j" % "discord4j-core" % "3.0.0.M2"
 )
 
 resolvers += "jcenter" at "https://jcenter.bintray.com/"
-resolvers += "jitpack.io" at "https://jitpack.io"
 ```
-When using a stable version, make sure you have the latest: [ ![Download](https://api.bintray.com/packages/discord4j/maven/Discord4J/images/download.svg) ](https://bintray.com/discord4j/maven/Discord4J/_latestVersion)
+When using a stable version, make sure you have the latest: [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://mvnrepository.com/artifact/com.discord4j/discord4j-core)
 
 If you prefer to use development builds, refer to our [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack) page.
 
