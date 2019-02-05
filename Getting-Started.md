@@ -1,4 +1,4 @@
-### Coming from v2? Take a look at [migration](https://github.com/Discord4J/Discord4J/wiki/Migration)
+### Coming from v2? Take a look at [Migration-Guide](https://github.com/Discord4J/Discord4J/wiki/Migration-Guide)
 
 This is your Getting Started guide for Discord4J version 3! If you're not sure what that is, make sure to check out the "About Discord4J"!
 
