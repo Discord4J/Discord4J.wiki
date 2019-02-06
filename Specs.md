@@ -21,7 +21,7 @@ Mono<Message> message = messageChannel.createMessage(messageSpec -> {
 ```
 
 ### Templates
-It is a very common pattern when designing bots, especially when dealing with embedded messages, is to provide a "template" that can later be edited to fit a specific use-case. Using `Consumer#andThen` allows this pattern to be implemented easily:
+It is a very common pattern, especially when dealing with embedded messages, to provide a "template" that can later be edited to fit a specific use-case. Using `Consumer#andThen` allows this pattern to be implemented easily:
 ```java
 Consumer<EmbedCreateSpec> template = spec -> {
     // Edit the spec as you normally would
