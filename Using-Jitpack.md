@@ -1,12 +1,11 @@
 ## Installation
-
-[Jitpack](https://jitpack.io/) is an easy to use package repository that builds directly from GitHub repository contents, allowing faster development cycles.
+[Jitpack](https://jitpack.io/) is an easy to use package repository that builds directly from GitHub repository contents, allowing faster development cycles. We only recommend using Jitpack if you want to test incubating features for Discord4J as the API is more volatile between versions.
 
 If you're looking to install versions from Jitpack, be aware of **groupId** changes:
 
-| Stable  | Jitpack |
+| Stable | Jitpack |
 | ------------- | ------------- |
-| com.discord4j  | com.discord4j.discord4j  |
+| com.discord4j | com.discord4j.discord4j |
 
 ### Maven
 ```xml
@@ -44,9 +43,7 @@ libraryDependencies ++= Seq(
 resolvers += "jitpack.io" at "https://jitpack.io"
 ```
 
-## Using an specific version
-Instead of `v3-SNAPSHOT` you can also use a direct commit hash to pin your dependency, even under development builds.
-
-The commit hash can be obtained from [list of GitHub commits](https://github.com/Discord4J/Discord4J/commits/v3)
+## Using a Specific Version
+Instead of `v3-SNAPSHOT` you can also use a direct commit hash to pin your dependency, even under development builds. The commit hash can be obtained from the [list of GitHub commits](https://github.com/Discord4J/Discord4J/commits/v3):
 
 ![Commit Hash](https://i.imgur.com/wd7XxOd.png)
