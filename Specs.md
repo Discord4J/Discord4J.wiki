@@ -7,7 +7,9 @@ These two characteristics provide Discord4J with tremendous flexibility when it 
 
 ### Example
 All Specs that an end-user interacts with will be provided via a `Consumer`. For example, for `MessageChannel#createMessage`:
-`messageChannel.createMessage(spec -> /* manipulate the spec */)`
+```java
+messageChannel.createMessage(spec -> /* manipulate the spec */)
+```
 
 One may note that all `Spec` instances have an `asRequest` method. This method is an internal behaviorally implementation-specific method and should never be called by the end-user. Once the Spec has been "built", simply leave it alone.
 ```java
