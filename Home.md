@@ -24,7 +24,7 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
   <dependency>
     <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>3.0.0.M2</version>
+    <version>3.0.0.M3-1</version>
   </dependency>
 </dependencies>
 ```
@@ -35,13 +35,13 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.0.0.M2'
+  implementation 'com.discord4j:discord4j-core:3.0.0.M3-1'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.0.0.M2"
+  "com.discord4j" % "discord4j-core" % "3.0.0.M3-1"
 )
 
 resolvers += "jcenter" at "https://jcenter.bintray.com/"
