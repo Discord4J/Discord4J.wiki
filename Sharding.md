@@ -17,7 +17,7 @@ new ShardingClientBuilder(token)
 		.blockLast();
 ```
 
-Notice that no shard count is specified. This is because calling `ShardingClientBuilder` this way will use the recommended amount of shards. If you're looking to set an specific number of shards to connect, look at this example:
+Notice that no shard count is specified. This is because calling `ShardingClientBuilder` this way will use the [recommended amount of shards](https://discordapp.com/developers/docs/topics/gateway#sharding). If you're looking to set an specific number of shards to connect, look at this example:
 
 ```java
 new ShardingClientBuilder(token)
