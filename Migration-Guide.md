@@ -63,6 +63,29 @@ discordClient.getEventDispatcher().on(ReadyEvent.class) // Listen for ReadyEvent
 ```
 
 ## FAQ
+#### What is wrong with v2?
+Everything. Its problems stem from being the oldest of the 3 major libraries (written before a time the bot API existed) and its developer(s) having inadequate knowledge of Java conventions/practices and lacking OOP concepts.
+
+1. v2 is a completely blocking API. This means threads must "wait" for actions to be completed before continuing. This wastes a tremendous amount of resources at scale as threads could be accomplishing various other tasks as they "wait" for previous tasks to finish. As noted by [this chart](https://i.imgur.com/dioE0Fh.png), even wasting a millisecond, in relative terms, is a huge waste of time for a computer and a typical Discord request is about 50 milliseconds. v3, thanks to Reactor, can maximize the usage of this wasted computing power to utilize less resources to accomplish more tasks.
+
+   Of course, you do not have to utilize Reactor's asynchronous features. As previously discussed, blocking with Reactor can be easily accomplished to achieve the previous paradigm.
+
+2. Channel hierarchy is both wrong and inconsistent. `IChannel` can be represented either by a guild's text channel or a privately messaged channel; meaning methods like `IChannel#getGuild` make no fundamental sense if the type of the channel is private. Should the method return null, or throw an exception? This ambiguity is made worse by the fact `IVoiceChannel` *extends* `IChannel`; meaning `IVoiceChannel` conceptually represents a guild's text channel, a privately messaged channel, *and* a guild voice channel! Most methods in `IVoiceChannel` throw an exception as they make no sense in the context of an actual voice channel (you cannot send a message in a voice channel, for instance). Additionally, categories *are* channels, but in v2 they are not represented this way via `ICategory`. v3 fixes all these issues with a much better entity hierarchy structure.
+
+3. `RequestBuilder`/`RequestBuilder` were workarounds for rate limiting when it was introduced (yes, v2 was built before rate limiting was a concept for Discord). This makes their usage cumbersome as they *should* be applied to *every* possible request to Discord, when to use them is entirely unclear (*which* methods, exactly, should either be applied to?), and its existence not balancing its requirement for bot development as a lot of users do not realize these two features exist. v3 fixes this as handle rate limits will be automatically handled and requests will be in order.
+
+4. The MessageHistory API is confusing as its construction is spread out across *15* different methods with unexpected, unorthodox, and/or confusing naming and behaviors. Additionally, since `MessageHistory` is a `List`, *all* messages must be obtained before manipulating them; meaning for very large message histories, it is very likely to reach an OutOfMemoryError when attempting to obtain a history of these channels. v3, in contrast, only has 2 methods to obtain a "message history", with all of the functionality of v2's message history being applicable and more. Additionally, because of Reactor, messages can be retrieved on-demand so not all messages have to be loaded in memory before utilizing them for some purpose (like bulk-delete).
+
+5. v2 is riddled with inconsistencies across its API. Some methods return `null`, others throw an exception, while others return `Optional`. v3 has been heavily focused on staying consistent across its entire API to prevent any unexpected behaviors or lopsided functionality. If something can be "absent", it'll return `Optional`. If it can make a request to Discord, it returns either a `Mono` or `Flux`. There are no surprises on what a method may attempt to accomplish or inconsistencies with handling specific cases.
+
+6. Manipulating entities in v2 is both inefficient and cumbersome. Most entities when being created or edited can set multiple properties at once. For instance, when you create a channel you can set the name, type, position, permission overwrites, etc. all in one request, however, in v2 this is impossible. In order to create/edit with multiple properties you must call individual methods one at a time which makes an entire request to Discord on each and every single invocation. This is tremendously wasteful and quickly makes your bot approach a rate limit. v3 fixes this by utilizing [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs).
+
+7. While it is "possible" to disable the cache in v2, it instantly causes a crash on startup when attempted. v3 was designed with caches being disabled in mind, allowing very lightweight configurations if desired. We have tested v3 running on some of [Tatsumaki](https://tatsumaki.xyz/)'s shards, and v3 was able to stay under 10MB of RAM usage. v3's Store API is also far more flexible, allowing other configurations such as off-heap caching to be possible.
+
+8. v2 is completely mutable which is susceptible to many race conditions that are incredibly hard to replicate, track down, and/or fix. v3 attempts to be as immutable as possible which has [numerous benefits](https://www.ibm.com/developerworks/library/j-ft4/index.html) for us as a library and you as an user.
+
+9. v2 follows some unusual conventions. `I` prefixes for interfaces (which is a C# convention, but not a Java one), as well as a questionable package hierarchy structure (most events are under `impl`, for example). v3's follows proper Java industry conventions and a package hierarchy that makes intuitive sense.
+
 #### Where is `RequestBuffer`/`RequestBuilder`?
 `RequestBuffer` and `RequestBuilder` have been completely removed in v3. By default, v3 will execute requests in order and handle rate limits.
 
