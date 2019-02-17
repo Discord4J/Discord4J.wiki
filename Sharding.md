@@ -1,15 +1,70 @@
 ## What is sharding
 
-Sharding is multiple connections to discord. It's used when you have a lot of guilds. Discord requires you to have a max of 2,500 guilds per shard, but the recommended is 1 shard per thousand guilds. Discord4J's system is that each DiscordClient you have is one shard, the default when creating a client is a total shard count of `1` and the current shard index is `0` (shards are zero based index), if you wanted to make another shard you'd have to make another DiscordClient. For instance:
+Sharding is multiple connections to discord. It's used when you have a lot of guilds. Discord requires you to have a max of 2,500 guilds per shard, but the recommended is 1 shard per thousand guilds. Discord4J's system is that each `DiscordClient` you have is one shard, the default when creating a client is a total shard count of `1` and the current shard index is `0` (shards are zero based index), if you wanted to make another shard you'd have to make another DiscordClient.
+
+## Coordinate multiple shards
+
+### Within the same JVM instance
+
+The following example will allow you to initialize multiple shards from the same place. They will be pre-configured with the necessary components to coordinate their Stores, Rate limits and [Gateway connection restrictions](https://discordapp.com/developers/docs/topics/gateway#identifying).
+
 ```java
-DiscordClient client = DiscordClientBuilder(token).setShardIndex(1).setShardCount(2).build();
+new ShardingClientBuilder(token)
+		.build()
+		.map(builder -> builder.setInitialPresence(Presence.invisible()))
+		.map(DiscordClientBuilder::build)
+		.flatMap(DiscordClient::login)
+		.blockLast();
 ```
-Usually you'd like to do different shards as different processes but you can always do the following code if you'd like to do all shards on one process:
+
+Notice that no shard count is specified. This is because calling `ShardingClientBuilder` this way will use the recommended amount of shards. If you're looking to set an specific number of shards to connect, look at this example:
+
 ```java
-  DiscordClientBuilder builder = new DiscordClientBuilder(token).setShardCount(count);
-  Mono.when(IntStream.range(0, builder.getShardCount())
-    .mapToObj(i -> builder.setShardIndex(i).build())
-    .map(DiscordClient::login)
-    .collect(Collectors.toList())
-  ).block();
+new ShardingClientBuilder(token)
+		.setShardCount(shardCount)
+		.build()
+		.map(DiscordClientBuilder::build)
+		.flatMap(DiscordClient::login)
+		.blockLast();
 ```
+
+Notice the line `.setShardCount(shardCount)`. In both cases you can further configure each individual client within a `map` operator below `.build()`.
+
+To summarize:
+
+```java
+new ShardingClientBuilder(token)
+		.build()
+		// you have access to each individual DiscordClientBuilder for every shard
+		.map(builder -> builder.setInitialPresence(Presence.invisible()))
+		.map(DiscordClientBuilder::build)           // build each shard client
+		.flatMap(DiscordClient::login)              // login each shard
+		.blockLast();                               // wait until they disconnect
+```
+
+### Across multiple processes
+
+This section is a work in progress! 👷 🏗 
+
+⚠️ This is an advanced topic and currently under development. Expect continuous improvements for this use case across the `3.0.x` releases.
+
+Coordinating multiple shards across a JVM instance is possible if you coordinate:
+- API rate limits
+- Gateway login limits
+- Store access, if you're looking to perform operations across all guilds
+
+To achieve this, you must override individual properties in each built `DiscordClient`, for example:
+
+```java
+new DiscordClientBuilder(token)
+		.setShardIndex(0)
+		.setShardCount(10)
+		.setGatewayLimiter(/* Provide a distributed rate limiter for IDENTIFY requests */)
+		.setStoreService(/* Provide a shared store, like stores-redis project */)
+		.setRouterFactory(/* Provide a distributed Router instance */)
+		.build()
+		.login()
+		.block();
+```
+
+More details will follow, along with example implementations. Stay in touch!
