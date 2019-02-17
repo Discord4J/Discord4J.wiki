@@ -53,7 +53,7 @@ Coordinating multiple shards across JVM instances is possible if you are aware o
 - Gateway login limits
 - Store access (if you're looking to perform operations across all guilds)
 
-To achieve this, you must override individual properties in each built `DiscordClient`, for example:
+To achieve this, you must override individual properties when building a `DiscordClient`, for example:
 
 ```java
 new DiscordClientBuilder(token)
