@@ -48,7 +48,7 @@ This section is a work in progress! 👷 🏗
 
 ⚠️ This is an advanced topic and currently under development. Expect continuous improvements for this use case across the `3.0.x` releases.
 
-Coordinating multiple shards across a JVM instance is possible if you are aware of:
+Coordinating multiple shards across JVM instances is possible if you are aware of:
 - API rate limits
 - Gateway login limits
 - Store access (if you're looking to perform operations across all guilds)
