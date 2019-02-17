@@ -7,4 +7,4 @@ Another reason might be that you're nesting your objects. Remember that if somet
 
 ## How can I get an easy to work with object?
 
-You could call Mono#block() if you really wanted to, but that would slow down your code. It's much preferred to use the reactor methods. You'll mostly be using `map`, `flatMap`, `filter`, and `filterWith`. You can look at our quick [reactor tutorial](https://github.com/Discord4J/Discord4J/wiki/Learning-Reactor-in-Y-Minutes) to learn how to use these effectively. 
+You could call Mono#block() if you really wanted to, but that would slow down your code. It's much preferred to use the reactor methods. You'll mostly be using `map`, `flatMap`, `filter`, and `filterWhen`. You can look at our quick [reactor tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial) to learn how to use these effectively. 
