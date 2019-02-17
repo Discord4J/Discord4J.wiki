@@ -105,7 +105,7 @@ While this one would show all events except presence updates:
 ```xml
 <configuration>
     <turboFilter class="discord4j.core.logback.GatewayEventFilter">
-        <Include>PRESENCE_UPDATE</Include>
+        <Exclude>PRESENCE_UPDATE</Exclude>
     </turboFilter>
     ...
 ```
