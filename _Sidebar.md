@@ -17,7 +17,7 @@
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Basic bot](https://github.com/Discord4J/Discord4J/wiki/Making-a-bot)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
-* [Sharding](https://github.com/Discord4J/Discord4J/wiki/Sharding)
 * [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
+* [Sharding](https://github.com/Discord4J/Discord4J/wiki/Sharding)
 * [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 * [FAQ](https://github.com/Discord4J/Discord4J/wiki/FAQ)
