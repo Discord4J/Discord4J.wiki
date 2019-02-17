@@ -71,6 +71,26 @@ If you want to reduce the logging produced by websocket data you can use the fol
 <logger name="discord4j.gateway" level="INFO"/>
 ```
 
+The following table shows the levels you can set each logger to obtain your preferred details. They work on a hierarchy basis therefore setting a level to `discord4j.rest` affects every logger under it like `discord4j.rest.traces`.
+
+| Logger | Level | Description |
+| ------------- | ------------- | ------------- |
+| `discord4j.core` | DEBUG | Details about core internal processes |
+| `discord4j.dispatch` | DEBUG | Event dispatcher emissions |
+| `discord4j.rest.http` | DEBUG | HTTP client usage |
+| `discord4j.rest.traces` | TRACE | HTTP client requests and rate limits |
+| `discord4j.rest.request` | TRACE | HTTP client request details |
+| `discord4j.rest.response` | TRACE | HTTP client response details |
+| `discord4j.gateway.client` | DEBUG | Heartbeat timing details |
+| `discord4j.gateway.client` | INFO | Gateway lifecycle events, like connections and reconnections |
+| `discord4j.gateway.client` | ERROR | Gateway errors, including "expected" ones |
+| `discord4j.gateway.inbound` | DEBUG | Gateway received data |
+| `discord4j.gateway.outbound` | DEBUG | Gateway sent data |
+| `reactor` | DEBUG | Low level details for Reactor operations |
+| `reactor.retry` | DEBUG | Details about Websocket reconnections and API request retrying after errors |
+| `io.netty` | DEBUG | Low level details of underlying Netty implementation |
+
+### Advanced filtering using Logback
 If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
 
 And then apply it to your `logback.xml`, for example the following would only show created message events:
