@@ -13,38 +13,29 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 * [Eclipse / Gradle](http://www.vogella.com/tutorials/EclipseGradle/article.html)
 ### Maven
 ```xml
-<repositories>
-  <repository>
-    <id>jcenter</id>
-    <url>https://jcenter.bintray.com/</url>
-  </repository>
-</repositories>
-
 <dependencies>
   <dependency>
     <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>3.0.0.M3-1</version>
+    <version>3.0.0.M4</version>
   </dependency>
 </dependencies>
 ```
 ### Gradle
 ```groovy
 repositories {
-  jcenter()
+  mavenCentral()
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.0.0.M3-1'
+  implementation 'com.discord4j:discord4j-core:3.0.0.M4'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.0.0.M3-1"
+  "com.discord4j" % "discord4j-core" % "3.0.0.M4"
 )
-
-resolvers += "jcenter" at "https://jcenter.bintray.com/"
 ```
 If you prefer using experimental, "bleeding-edge", unstable builds, refer to [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack). When using a stable version, make sure you have the latest: [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://mvnrepository.com/artifact/com.discord4j/discord4j-core)
 
