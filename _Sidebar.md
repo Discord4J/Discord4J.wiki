@@ -13,7 +13,7 @@
 * [Reactor Reference Guide](https://projectreactor.io/docs/core/release/reference/)
 * [Discord4J All Javadocs](https://jitpack.io/com/discord4j/discord4j/build/v3-SNAPSHOT/javadoc/index.html)
 * [Discord4J Issues](https://github.com/Discord4J/Discord4J/issues)
-## WIP Pages
+## Incubating Pages
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Basic bot](https://github.com/Discord4J/Discord4J/wiki/Making-a-bot)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
