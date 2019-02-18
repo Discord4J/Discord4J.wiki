@@ -1,5 +1,5 @@
 ## Installation
-[Jitpack](https://jitpack.io/) is an easy to use package repository that builds directly from GitHub repository contents, allowing faster development cycles. We only recommend using Jitpack if you want to test incubating features for Discord4J as the API is more volatile between versions.
+[Jitpack](https://jitpack.io/) is an easy to use package repository that builds directly from GitHub repository contents, allowing faster development cycles. We only recommend using Jitpack if you want to keep up with the latest incubating features for Discord4J or wish to test a particular fix.
 
 If you're looking to install versions from Jitpack, be aware of **groupId** changes:
 
