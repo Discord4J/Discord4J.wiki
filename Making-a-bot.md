@@ -1,6 +1,6 @@
 # Beginnings
 
-> This tutorial is updated from commit hash [9026b53](https://github.com/Discord4J/Discord4J/tree/453c5c1766b5671eff0dcbf51e0806cdbaa3042b).
+> This tutorial is up-to-date with version [3.0.0.M4](https://github.com/Discord4J/Discord4J/tree/3d59e81e6333c1232db266680d1f048be06c364e).
 
 Making your first bot is very simple. This tutorial will walk you through how to make a basic bot that responds to a ping command and listens to some other events. The final bot can be found at [the github.](https://github.com/xaanit/D4JExampleBot)
 
@@ -102,7 +102,7 @@ public class Bot {
 
     client.getEventDispatcher().on(MessageCreateEvent.class)
         .map(MessageCreateEvent::getMessage)
-        .filterWhen(message -> message.getAuthor().map(user -> !user.isBot()))
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
         .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
         .flatMap(Message::getChannel)
         .flatMap(channel -> channel.createMessage("Pong!"))
@@ -126,7 +126,7 @@ This listens for all `MessageCreateEvent`s that come in to the bot.
 
 This turns all `MessageCreate` events into the messages that were sent. The `::` syntax is just shorthand for `map(event -> event.getMessage())`.
 
-> `        .filterWhen(message -> message.getAuthor().map(user -> !user.isBot()))
+> `        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
 `
 
 This filters out all members that are bots, so that we only get events from users.
