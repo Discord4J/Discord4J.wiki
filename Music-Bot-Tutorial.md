@@ -20,6 +20,13 @@ It is expected to complete this tutorial in under 15 minutes.
 * This tutorial uses [IntelliJ](https://www.jetbrains.com/idea/) to setup the programming environment and it is assumed to already be installed on your system. Eclipse, Netbeans, and other IDEs have similar, but slightly different, setup processes. Please consult the documentation for your specific IDE as it is necessary.
 
 ### Setting Up IntelliJ
+Before coding, we need to create and setup a project with Discord4J installed. This section will cover what [Maven](https://maven.apache.org/) is, how to create a Maven project using IntelliJ, and how to use Maven to install Discord4J.
+
 ### Creating a Bot
+Now that IntelliJ is configured for Maven with Discord4J installed we can finally start coding! This section will cover how to make your bot appear online once you start the program.
+
 ### Adding Commands
+Now that the bot appears online we should allow it to respond to certain input from users. This section will cover one of the many ways to implement commands, or specifically structured user input, to allow responses from our bot.
+
 ### Adding Music
+Now that we know how to implement commands, let's add a few more with the added ability to playback music. This section will cover how to make our bot join a voice channel and how to playback audio from a YouTube link.
