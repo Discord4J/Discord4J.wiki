@@ -19,7 +19,7 @@ It is expected to complete this tutorial in under 15 minutes.
 * This tutorial assumes you are familiar with Java 8 or above concepts with a special emphasis in lambdas. If you are unfamiliar with lambdas, please visit our [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial).
 * This tutorial uses [IntelliJ](https://www.jetbrains.com/idea/) to setup the programming environment and it is assumed to already be installed on your system. Eclipse, Netbeans, and other IDEs have similar, but slightly different, setup processes. Please consult the documentation for your specific IDE as it is necessary.
 
-### Setting up IntelliJ
+### Setting Up IntelliJ
 ### Creating a Bot
 ### Adding Commands
 ### Adding Music
