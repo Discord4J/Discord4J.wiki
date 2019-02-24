@@ -34,7 +34,7 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 
 ***
 
-⚠️ If *Project SDK* is blank, click **New** and navigate to a directory where a JDK is present and click **OK**. ⚠️
+⚠️ If *Project SDK* is blank, click **New** and navigate to a directory where a JDK is present and click **OK**.
 
 <img src="https://i.imgur.com/4J46jK8.png">
 <img src="https://i.imgur.com/7eoThJM.png">
