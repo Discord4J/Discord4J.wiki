@@ -15,12 +15,12 @@ It is expected to complete this tutorial in under 15 minutes.
 | [Adding Music](#adding-music)               |
 
 ### Requirements:
-* JDK 8 or above should already be downloaded or installed on your system.
+* JDK 8 or above should already be downloaded and/or installed on your system.
 * This tutorial assumes you are familiar with Java 8 or above concepts with a special emphasis in lambdas. If you are unfamiliar with lambdas, please visit our [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial).
 * This tutorial uses [IntelliJ](https://www.jetbrains.com/idea/) to setup the programming environment and it is assumed to already be installed on your system. Eclipse, Netbeans, and other IDEs have similar, but slightly different, setup processes. Please consult the documentation for your specific IDE as it is necessary.
 
 ### Setting Up IntelliJ
-Before coding, we need to create and setup a project with Discord4J installed. This section will cover what [Maven](https://maven.apache.org/) is, how to create a Maven project using IntelliJ, and how to use Maven to install Discord4J.
+Before coding, we need to create and setup a project with Discord4J installed. This section will cover what Maven is, how to create a Maven project using IntelliJ, and how to use Maven to install Discord4J.
 
 ***
 
@@ -29,12 +29,12 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 
 ***
 
-2. Select **Maven**. [Maven](https://maven.apache.org/) is a software project management and comprehension tool. Alongside its main competitor [Gradle](https://gradle.org/), Maven is practically required and essential for all Java development projects both personal and professional. It is what will enable us to "install" Discord4J and its dependencies along with any other dependencies and dependencies of those dependencies easily and with minimal effort.
+2. Select **Maven**. [Maven](https://maven.apache.org/) is a software project management and comprehension tool. Alongside its main competitor [Gradle](https://gradle.org/), Maven is practically required and essential for all Java development projects both personal and professional. It is what will enable us to install Discord4J and its dependencies along with any other dependencies and dependencies of those dependencies easily and with minimal effort.
 <img src="https://i.imgur.com/0tZFxk9.png">
 
 ***
 
-⚠️ If *Project SDK* is blank, click **New** and navigate to a directory where a JDK is present. ⚠️
+⚠️ If *Project SDK* is blank, click **New** and navigate to a directory where a JDK is present and click **OK**. ⚠️
 
 <img src="https://i.imgur.com/4J46jK8.png">
 <img src="https://i.imgur.com/7eoThJM.png">
@@ -53,12 +53,12 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 
 ***
 
-5. Once IntelliJ has created the project, a dialog box will appear in the bottom-right corner. Select **Enable Auto-Import**. This will have IntelliJ automatically "install" dependencies like Discord4J after we request for them, rather than needing to manually refresh the project.
+5. Once IntelliJ has created the project, a dialog box will appear in the bottom-right corner. Select **Enable Auto-Import**. This will have IntelliJ automatically install dependencies like Discord4J after we request for them, rather than needing to manually refresh the project.
 <img src="https://i.imgur.com/cgMEOoq.png">
 
 ***
 
-6. IntelliJ will automatically open the *pom.xml* after it has created the project. Maven uses the *pom.xml* to control the project's structure and how we will be telling Maven to "install" Discord4J. As you can see [here](https://github.com/Discord4J/Discord4J/wiki#maven), we provide a set of "coordinates" that tells Maven how to find Discord4J. You may have noticed these coordinates contain a *GroupId*, *ArtifactId*, and *Version* just like the attributes we have provided earlier! That is how Maven uniquely identifies a project, pick out a specific version, finds it, and eventually "install" it for us.
+6. IntelliJ will automatically open the *pom.xml* after it has created the project. Maven uses the *pom.xml* to control the project's structure and it's how we will be telling Maven to install Discord4J. As you can see [here](https://github.com/Discord4J/Discord4J/wiki#maven), we provide a set of "coordinates" that tells Maven how to find Discord4J. You may have noticed these coordinates contain a *GroupId*, *ArtifactId*, and *Version*; just like the attributes we have provided earlier! That is how Maven uniquely identifies a project, picks out a specific version, finds it, and eventually install it for us.
 
    **Add** the coordinates to the root of the *pom.xml*. If the text is red, that is OK! Give IntelliJ and Maven a few seconds or a minute to download and add Discord4J to our project. The text will eventually turn completely white.
 <img src="https://i.imgur.com/MTqxE35.png">
