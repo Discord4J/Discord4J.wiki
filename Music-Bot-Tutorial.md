@@ -15,6 +15,7 @@ It is expected to complete this tutorial in under 15 minutes.
 | [Adding Music](#adding-music)               |
 
 ### Requirements:
+* You should already have your bot created and its token ready for use. If you do not, go to this [link](https://discordapp.com/developers/applications/), create an application, and obtain the bot token.
 * JDK 8 or above should already be downloaded and/or installed on your system.
 * This tutorial assumes you are familiar with Java 8 or above concepts with a special emphasis in lambdas. If you are unfamiliar with lambdas, please visit our [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial).
 * This tutorial uses [IntelliJ](https://www.jetbrains.com/idea/) to setup the programming environment and it is assumed to already be installed on your system. Eclipse, Netbeans, and other IDEs have similar, but slightly different, setup processes. Please consult the documentation for your specific IDE as it is necessary.
@@ -98,7 +99,7 @@ Now that IntelliJ is configured for Maven with Discord4J installed we can finall
 final DiscordClient client = new DiscordClientBuilder(args[0]).build();
 client.login().block();
 ```
-What is happening here? Well in order to make our bot appear online it has to *login*. The ability to *login* is only applicable to an instance of `DiscordClient` and the only way to obtain a `DiscordClient` instance is to build it using `DiscordClientBuilder`. We first build `DiscordClientBuilder` using `args[0]` which will take the first argument of our program which we will use to pass our bot token (if you haven't obtained one yet acquire one [here](https://discordapp.com/developers/applications/)). Since we are not interested in any other options from `DiscordClientBuilder` we can just simply build a `DiscordClient` by calling `build`.
+What is happening here? Well in order to make our bot appear online it has to *login*. The ability to *login* is only applicable to an instance of `DiscordClient` and the only way to obtain a `DiscordClient` instance is to build it using `DiscordClientBuilder`. We first build `DiscordClientBuilder` using `args[0]` which will take the first argument of our program which we will use to pass our bot token. Since we are not interested in any other options from `DiscordClientBuilder` we can just simply build a `DiscordClient` by calling `build`.
 
 Once we have our `DiscordClient` instance we now call `login`. However, `login` returns a type called a `Mono`, which is an *asynchronous* and *lazy* data type. It doesn't *do* anything until we *request* it to do so and the ability to *request* an action can be accomplished in numerous ways. For now, we will call `block` which essentially means "request this action and wait (*block*ing the current thread) for it to finish". `login` will not "finish" until the bot is completely disconnected, i.e., calling `logout` at some point in the future.
 
@@ -114,7 +115,7 @@ Once we have our `DiscordClient` instance we now call `login`. However, `login` 
 
 ***
 
-14. **Add** your bot token (which can be obtained [here](https://discordapp.com/developers/applications/)) to *Program arguments* and click **Apply** then **OK**.
+14. **Add** your bot token to *Program arguments* and click **Apply** then **OK**.
 <img src="https://i.imgur.com/GQRFTT2.png">
 
 ***
