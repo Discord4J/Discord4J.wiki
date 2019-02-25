@@ -114,7 +114,7 @@ Once we have our `DiscordClient` instance we now call `login`. However, `login` 
 
 ***
 
-14. **Add** your bot token (which can be obtained [here](https://discordapp.com/developers/applications/)) to *Program arguments* and click **OK**.
+14. **Add** your bot token (which can be obtained [here](https://discordapp.com/developers/applications/)) to *Program arguments* and click **Apply** then **OK**.
 <img src="https://i.imgur.com/GQRFTT2.png">
 
 ***
