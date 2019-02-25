@@ -71,6 +71,60 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 ### Creating a Bot
 Now that IntelliJ is configured for Maven with Discord4J installed we can finally start coding! This section will cover how to make your bot appear online once you start the program.
 
+***
+
+7. **Right click** on **src/main/java** in the *Project View* and **select** the **New -> Package** option. This will allow us to create a base package for us to work with and acts as a starting point to help organize our code.
+<img src="https://i.imgur.com/MN6yr15.png">
+
+***
+
+8. You should choose a package structure equal to the *GroupId* that you provided back in Step 3.
+<img src="https://i.imgur.com/TuyeVDq.png">
+
+***
+
+9. **Right click** on the last folder of your package structure and **select** the **New -> Java Class** option. We will now refer to this specific folder as the *root package*. For example, `dmusic` for my project is considered the *root package*.
+<img src="https://i.imgur.com/chCvXjn.png">
+
+***
+
+10. Choose a class name. This class will contain our main method and as a personal preference I like having such classes equal the name of my application.
+<img src="https://i.imgur.com/1L39wRQ.png">
+
+***
+
+11. Create a main method and add the code below. Assume `args` refers to the String array that is standard on all main methods, i.e., `String[] args`.
+```java
+final DiscordClient client = new DiscordClientBuilder(args[0]).build();
+client.login().block();
+```
+What is happening here? Well in order to make our bot appear online it has to *login*. The ability to *login* is only applicable to an instance of `DiscordClient` and the only way to obtain a `DiscordClient` instance is to build it using `DiscordClientBuilder`. We first build `DiscordClientBuilder` using `args[0]` which will take the first argument of our program which we will use to pass our bot token (if you haven't obtained one yet acquire one [here](https://discordapp.com/developers/applications/)). Since we are not interested in any other options from `DiscordClientBuilder` we can just simply build a `DiscordClient` by calling `build`.
+
+Once we have our `DiscordClient` instance we now call `login`. However, `login` returns a type called a `Mono`, which is an *asynchronous* and *lazy* data type. It doesn't *do* anything until we *request* it to do so and the ability to *request* an action can be accomplished in numerous ways. For now, we will call `block` which essentially means "request this action and wait (*block*ing the current thread) for it to finish". `login` will not "finish" until the bot is completely disconnected, i.e., calling `logout` at some point in the future.
+
+***
+
+12. **Click** on the **green arrow** next to the **main** method and **select** the **Run** option.
+<img src="https://i.imgur.com/TvanW7u.png">
+
+***
+
+13. After IntelliJ compiles your program and starts, you'll immediately encounter an `ArrayIndexOutOfBoundsException`. This is because we haven't provided any arguments for our program yet so `args[0]` is invalid! So let's fix that. In the **top right** corner go into the **Edit Configurations...** menu.
+<img src="https://i.imgur.com/zxgSGhQ.png">
+
+***
+
+14. **Add** your bot token (which can be obtained [here](https://discordapp.com/developers/applications/)) to *Program arguments* and click **OK**.
+<img src="https://i.imgur.com/GQRFTT2.png">
+
+***
+
+15. **Rerun** the program, you should now see a bunch of output to the console. Congratulations, your bot is now online! If you invite your bot using the link below, replacing `CLIENTID` with your application's ID, then you will see your bot green and ready.
+`https://discordapp.com/oauth2/authorize?client_id=CLIENTID&scope=bot`
+<img src="https://i.imgur.com/kBu1zoP.png">
+
+***
+
 ### Adding Commands
 Now that the bot appears online we should allow it to respond to certain input from users. This section will cover one of the many ways to implement commands, or specifically structured user input, to allow responses from our bot.
 
