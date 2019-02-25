@@ -119,8 +119,10 @@ Once we have our `DiscordClient` instance we now call `login`. However, `login` 
 
 ***
 
-15. **Rerun** the program, you should now see a bunch of output to the console. Congratulations, your bot is now online! If you invite your bot using the link below, replacing `CLIENTID` with your application's ID, then you will see your bot green and ready.
+15. **Rerun** the program, you should now see a bunch of output to the console. Congratulations, your bot is now online! If you invite your bot using the link below, replacing `CLIENTID` with your application's ID, then you will see your bot green and ready. If you wish to disconnect your bot, **click** on the **Exit** button in the console.
+
 `https://discordapp.com/oauth2/authorize?client_id=CLIENTID&scope=bot`
+
 <img src="https://i.imgur.com/kBu1zoP.png">
 
 ***
