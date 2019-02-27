@@ -161,14 +161,14 @@ interface Command {
 
 17. Next, we need a way to have all our commands in one place so we can choose which one we want to fire for any given `MessageCreateEvent`, if any. The simplest way is to have a `Map`, where the keys represent the *name* of the command, with the values being `Command` instances.
 
-    **Add** the following inside your main class:
+    **Add** the following inside your **main class**:
 ```java
 private static final Map<String, Command> commands = new HashMap<>();
 ```
 
 ***
 
-18. Let's populate this map with a simple "ping pong" command just as a demonstration that the system works. **Add** the following inside your main class:
+18. Let's populate this map with a simple "ping pong" command just as a demonstration that the system works. **Add** the following inside your **main class**:
 ###### Imperative Approach
 ```java
 static {
