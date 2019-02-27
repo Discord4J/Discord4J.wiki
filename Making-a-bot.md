@@ -1,6 +1,6 @@
 # Beginnings
 
-> This tutorial is up-to-date with version [3.0.0.RC1](https://github.com/Discord4J/Discord4J/releases/tag/3.0.0.RC1).
+> This tutorial is up-to-date with version [3.0.0.RC2](https://github.com/Discord4J/Discord4J/releases/tag/3.0.0.RC2).
 
 Making your first bot is very simple. This tutorial will walk you through how to make a basic bot that responds to a ping command and listens to some other events. The final bot can be found at [the github.](https://github.com/xaanit/D4JExampleBot)
 
