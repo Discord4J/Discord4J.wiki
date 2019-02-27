@@ -131,5 +131,102 @@ Once we have our `DiscordClient` instance we now call `login`. However, `login` 
 ### Adding Commands
 Now that the bot appears online we should allow it to respond to certain input from users. This section will cover one of the many ways to implement commands, or specifically structured user input, to allow responses from our bot.
 
+#### Code Notice
+The next two sections will feature a lot more code than visual guidelines as seen from the previous sections. Each step will go in-depth about what the code *does* and *why* the code is written, but it will not step line-by-line to explain every minute detail.
+
+As outlined by the introduction, this tutorial will focus on two paradigms of programming that Discord4J supports, reactively and imperatively. Do **NOT** implement both paradigms; only implement one. Both paradigms are provided by this tutorial to demonstrate how the two can be translated for easier understanding which is especially important when learning reactive programming.
+
+***
+
+16. There are many approaches to implementing a command system that have different trade-offs in abstraction, ease-of-use, ease-of-implementation, etc. In this tutorial we will be implementing a map-based, interface-bound command system. It is not the best solution, but you will have a functioning command system up and running very quickly and it is very simple to understand.
+
+    First, **create** an **interface** named `Command` with a **single method** that accepts a `MessageCreateEvent`. As the name suggest, this event is fired whenever a message is created. We will be using this interface to represent any given "command", i.e., `execute` will only fire if we received the particular command that the implementation represents.
+
+###### Imperative Approach
+```java
+interface Command {
+    void execute(MessageCreateEvent event);
+}
+```
+###### Reactive Approach
+```java
+interface Command {
+    // Since we are expecting to do reactive things in this method, like
+    // send a message, then this method will also return a reactive type.
+    Mono<Void> execute(MessageCreateEvent event);
+}
+```
+
+***
+
+17. Next, we need a way to have all our commands in one place so we can choose which one we want to fire for any given `MessageCreateEvent`, if any. The simplest way is to have a `Map`, where the keys represent the *name* of the command, with the values being `Command` instances.
+
+    **Add** the following inside your main class:
+```java
+private static final Map<String, Command> commands = new HashMap<>();
+```
+
+***
+
+18. Let's populate this map with a simple "ping pong" command just as a demonstration that the system works. **Add** the following inside your main class:
+###### Imperative Approach
+```java
+static {
+    commands.put("ping", event -> event.getMessage()
+        .getChannel().block()
+        .createMessage("Pong!").block());
+}
+```
+###### Reactive Approach
+```java
+static {
+    commands.put("ping", event -> event.getMessage().getChannel()
+        .flatMap(channel -> channel.createMessage("Pong!"))
+        .then());
+}
+```
+
+All this code does is add a mapping to "ping" where the bot will create a new message in the same channel with the text "Pong!".
+
+***
+
+19. Finally, we need a way to hook up our command system to Discord4J's event system. All of Discord4J's events are dispatched through the `EventDispatcher` that is attached to the `DiscordClient` instance. `EventDispatcher` has a single method, `on`, which determines which type of event the dispatcher should provide us.
+
+    After having an event, we need to do some basic filtering to make sure we are executing the right commands for the right messages. To do this, we will simply iterate through all our commands, check if the contents of the message starts with a prefix plus the command we are checking against and, if it does, execute the command.
+
+    **Add** the following code **after** building the `DiscordClient`, but **before** `login`:
+###### Imperative Approach
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+    // subscribe is like block, in that it will *request* for action
+    // to be done, but instead of blocking the thread, waiting for it
+    // to finish, it will just execute the results asynchronously.
+    .subscribe(event -> {
+        final String content = event.getMessage().getContent().orElse("");
+        for (final Map.Entry<String, Command> entry : commands.entrySet()) {
+            // We will be using ! as our "prefix" to any command in the system.
+            if (content.startsWith('!' + entry.getKey())) {
+                entry.getValue().execute(event);
+                break;
+            }
+        }
+    });
+```
+###### Reactive Approach
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+    .flatMap(event -> Mono.justOrEmpty(event.getMessage().getContent())
+        .flatMap(content -> Flux.fromIterable(commands.entrySet())
+            // We will be using ! as our "prefix" to any command in the system.
+            .filter(entry -> content.startsWith('!' + entry.getKey()))
+            .flatMap(entry -> entry.getValue().execute(event))
+            .next()))
+    .subscribe();
+```
+
+***
+
+20. **Rerun** the bot and type "!ping" to any channel the bot can read and it will promptly respond with "Pong!". Congratulations, you have successfully created your first command and expandable command system. If we need to add a new command, we just simply add another mapping to `commands` in the `static` block that we made in step 18.
+
 ### Adding Music
 Now that we know how to implement commands, let's add a few more with the added ability to playback music. This section will cover how to make our bot join a voice channel and how to playback audio from a YouTube link.
