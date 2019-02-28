@@ -361,7 +361,7 @@ public final class TrackScheduler implements AudioLoadResultHandler {
 ```java
 final TrackScheduler scheduler = new TrackScheduler(player);
 commands.put("play", event -> {
-    final String[] content = event.getMessage().getContent().get();
+    final String content = event.getMessage().getContent().get();
     final List<String> command = Arrays.asList(content.split(" "));
     playerManager.loadItem(command.get(1), scheduler);
 });
