@@ -14,7 +14,7 @@ It is expected to complete this tutorial in under 15 minutes.
 | [Adding Commands](#adding-commands)         |
 | [Adding Music](#adding-music)               |
 
-### Requirements:
+### Requirements
 * You should already have your bot created and its token ready for use. If you do not, go to this [link](https://discordapp.com/developers/applications/), create an application, obtain the bot token, and the Client ID.
 * JDK 8 or above should already be downloaded and/or installed on your system.
 * This tutorial assumes you are familiar with Java 8 or above concepts with a special emphasis in lambdas. If you are unfamiliar with lambdas, please visit our [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial).
@@ -230,3 +230,153 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ### Adding Music
 Now that we know how to implement commands, let's add a few more with the added ability to playback music. This section will cover how to make our bot join a voice channel and how to playback audio from a YouTube link.
+
+***
+
+21. In order to playback audio from a YouTube link we need to be able to extract audio from a YouTube link in a format Discord will recognize. One of the easiest solutions for this is by utilizing [LavaPlayer](https://github.com/sedmelluq/lavaplayer). So in your *pom.xml*, **add** the **Maven coordinates** that **LavaPlayer's README** specifies.
+<img src="https://i.imgur.com/xRKl2k9.png">
+
+***
+
+22. **Add** the following code at the start of your main class, **before** building the `DiscordClient`.
+```java
+// Creates AudioPlayer instances and translates URLs to AudioTrack instances
+final AudioPlayerManager playerManager = new DefaultAudioPlayerManager();
+// This is an optimization strategy that Discord4J can utilize. It is not important to understand
+playerManager.getConfiguration().setFrameBufferFactory(NonAllocatingAudioFrameBuffer::new);
+// Allow playerManager to parse remote sources like YouTube links
+AudioSourceManagers.registerRemoteSources(playerManager);
+// Create an AudioPlayer so Discord4J can receive audio data
+final AudioPlayer player = playerManager.createPlayer();
+// We will be creating LavaPlayerAudioProvider in the next step
+AudioProvider provider = new LavaPlayerAudioProvider(player);
+```
+
+***
+
+23. **Create** the following class:
+```java
+public final class LavaPlayerAudioProvider extends AudioProvider {
+
+    private final AudioPlayer player;
+    private final MutableAudioFrame frame = new MutableAudioFrame();
+
+    public LavaPlayerAudioProvider(final AudioPlayer player) {
+        // Allocate a ByteBuffer for Discord4J's AudioProvider to hold audio data for Discord
+        super(ByteBuffer.allocate(StandardAudioDataFormats.DISCORD_OPUS.maximumChunkSize()));
+        // Set LavaPlayer's MutableAudioFrame to use the same buffer as the one we just allocated
+        frame.setBuffer(getBuffer());
+        this.player = player;
+    }
+
+    @Override
+    public boolean provide() {
+        // AudioPlayer writes audio data to its AudioFrame
+        final boolean didProvide = player.provide(frame);
+        // If audio was provided, flip from write-mode to read-mode
+        if (didProvide) {
+            getBuffer().flip();
+        }
+        return didProvide;
+    }
+}
+```
+
+***
+
+24. Now that Discord4J and LavaPlayer are linked together, we need to have our bot be able to join voice channels to playback music. As a very simple demonstration, we will be adding a "join" command where the bot will join the voice channel of the user who made the request.
+
+    **Add** the following code after creating the `AudioProvider` instance from step 22.
+###### Imperative Approach
+```java
+commands.put("join", event -> {
+    final Member member = event.getMember().orElse(null);
+    if (member != null) {
+        final VoiceState voiceState = member.getVoiceState().block();
+        if (voiceState != null) {
+            final VoiceChannel channel = voiceState.getChannel().block();
+            if (channel != null) {
+                // join returns a VoiceConnection which would be required if we were
+                // adding disconnection features, but for now we are just ignoring it.
+                channel.join(spec -> spec.setProvider(provider)).block();
+            }
+        }
+    }
+});
+```
+###### Reactive Approach
+```java
+commands.put("join", event -> Mono.justOrEmpty(event.getMember())
+    .flatMap(Member::getVoiceState)
+    .flatMap(VoiceState::getChannel)
+    // join returns a VoiceConnection which would be required if we were
+    // adding disconnection features, but for now we are just ignoring it.
+    .flatMap(channel -> channel.join(spec -> spec.setProvider(provider)))
+    .then());
+```
+
+***
+
+25. Finally, let's add a command that takes a YouTube link, extracts audio from it, and plays it back to the channel. First, we need to make a class that takes processed `AudioTrack` instances and loads them into an `AudioPlayer`. The class this tutorial will make is the most basic implementation, but it is possible to design a "queue" system rather than an overriding system with a bit more requisite knowledge outside the scope of this tutorial.
+
+    **Create** the following class:
+```java
+public final class TrackScheduler implements AudioLoadResultHandler {
+
+    private final AudioPlayer player;
+
+    public TrackScheduler(final AudioPlayer player) {
+        this.player = player;
+    }
+
+    @Override
+    public void trackLoaded(final AudioTrack track) {
+        // LavaPlayer found an audio source for us to play
+        player.playTrack(track);
+    }
+
+    @Override
+    public void playlistLoaded(final AudioPlaylist playlist) {
+        // LavaPlayer found multiple AudioTracks from some playlist
+    }
+
+    @Override
+    public void noMatches() {
+        // LavaPlayer did not find any audio to extract
+    }
+
+    @Override
+    public void loadFailed(final FriendlyException exception) {
+        // LavaPlayer could not parse an audio source for some reason
+    }
+}
+```
+
+***
+
+26. Now, let's add the command. We are going to add a "play" command, but with an additional technique to extract arguments from it. We will not be doing any sort of validation (i.e., check if the argument exists or if there are more than 1 arguments), but it would likely be a good idea to do so at a later date.
+
+    **Add** the following code right after your "join" command.
+###### Imperative Approach
+```java
+final TrackScheduler scheduler = new TrackScheduler(player);
+commands.put("play", event -> {
+    final String[] content = event.getMessage().getContent().get();
+    final List<String> command = Arrays.asList(content);
+    playerManager.loadItem(command.get(1), scheduler);
+});
+```
+###### Reactive Approach
+```java
+final TrackScheduler scheduler = new TrackScheduler(player);
+commands.put("play", event -> Mono.justOrEmpty(event.getMessage().getContent())
+    .map(content -> Arrays.asList(content.split(" ")))
+    .doOnNext(command -> playerManager.loadItem(command.get(1), scheduler))
+    .then());
+```
+
+***
+
+27. **Rerun** your bot and join a voice channel that the bot can also join. Type `!join` and then type `!play https://www.youtube.com/watch?v=dQw4w9WgXcQ`. Congratulations! You now have a bot that can parse commands, have an expandable command system, can join voice channels, and playback audio from YouTube (and other sources LavaPlayer supports).
+
+    That is the conclusion of this tutorial! If you have any questions or issues, you may ask in the [Discord4J Discord server](https://discord.gg/NxGAeCY). Feedback is also welcomed, and thank you for your interest in learning Discord4J.
