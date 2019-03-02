@@ -6,6 +6,8 @@
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
 ## Advanced
 * [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack)
+* [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
+* [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 ## Links
 * [Discord4J Discord Server](https://discord.gg/NxGAeCY)
 * [Discord4J Core Javadocs](https://javadoc.io/doc/com.discord4j/discord4j-core)
@@ -17,7 +19,5 @@
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Basic bot](https://github.com/Discord4J/Discord4J/wiki/Making-a-bot)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
-* [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
 * [Sharding](https://github.com/Discord4J/Discord4J/wiki/Sharding)
-* [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 * [FAQ](https://github.com/Discord4J/Discord4J/wiki/FAQ)
