@@ -93,7 +93,7 @@ The following table shows the levels you can set each logger to obtain your pref
 | `io.netty` | DEBUG | Low level details of underlying Netty implementation |
 
 ### Advanced filtering using Logback
-If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/v3/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
+If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/master/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
 
 And then apply it to your `logback.xml`, for example the following would only show created message events:
 ```xml
