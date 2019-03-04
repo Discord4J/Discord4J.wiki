@@ -2,6 +2,7 @@
 ## Getting Started
 * [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)
 * [Migration Guide](https://github.com/Discord4J/Discord4J/wiki/Migration-Guide)
+* [Music Bot Tutorial](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
 ## Exploring the API
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
 ## Advanced
