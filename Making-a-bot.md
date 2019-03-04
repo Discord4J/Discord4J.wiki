@@ -20,7 +20,7 @@ public class Bot {
 }
 ```
 ###### 🛈 Important Links 🛈
-> [DiscordClientBuilder Javadocs](https://jitpack.io/com/discord4j/discord4j/discord4j-core/master-3.0.0.RC2-g43847fb-218/javadoc/discord4j/core/DiscordClientBuilder.html)  
+> [DiscordClientBuilder Javadocs](https://static.javadoc.io/com.discord4j/discord4j-core/3.0.0.RC2/discord4j/core/DiscordClientBuilder.html)  
 
 
 
