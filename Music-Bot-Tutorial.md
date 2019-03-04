@@ -69,6 +69,8 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 7. Under **External Libraries** on the navigation pane, `discord4j-core` should be present. This means Discord4J has been properly imported and we are ready to utilize it in our project!
 <img src="https://i.imgur.com/WltBhd1.png">
 
+***
+
 ### Creating a Bot
 Now that IntelliJ is configured for Maven with Discord4J installed we can finally start coding! This section will cover how to make your bot appear online once you start the program.
 
@@ -227,6 +229,8 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 ***
 
 20. **Rerun** the bot and type "!ping" to any channel the bot can read and it will promptly respond with "Pong!". Congratulations, you have successfully created your first command and expandable command system. If we need to add a new command, we just simply add another mapping to `commands` in the `static` block that we made in step 18.
+
+***
 
 ### Adding Music
 Now that we know how to implement commands, let's add a few more with the added ability to playback music. This section will cover how to make our bot join a voice channel and how to playback audio from a YouTube link.
