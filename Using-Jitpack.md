@@ -20,7 +20,7 @@ If you're looking to install versions from Jitpack, be aware of **groupId** chan
   <dependency>
     <groupId>com.discord4j.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>v3-SNAPSHOT</version>
+    <version>master-SNAPSHOT</version>
   </dependency>
 </dependencies>
 ```
@@ -31,19 +31,19 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.discord4j.discord4j:discord4j-core:v3-SNAPSHOT'
+  implementation 'com.discord4j.discord4j:discord4j-core:master-SNAPSHOT'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j.discord4j" % "discord4j-core" % "v3-SNAPSHOT"
+  "com.discord4j.discord4j" % "discord4j-core" % "master-SNAPSHOT"
 )
 
 resolvers += "jitpack.io" at "https://jitpack.io"
 ```
 
 ## Using a Specific Version
-Instead of `v3-SNAPSHOT` you can also use a direct commit hash to pin your dependency, even under development builds. The commit hash can be obtained from the [list of GitHub commits](https://github.com/Discord4J/Discord4J/commits/v3):
+Instead of `master-SNAPSHOT` you can also use a direct commit hash to pin your dependency, even under development builds. The commit hash can be obtained from the [list of GitHub commits](https://github.com/Discord4J/Discord4J/commits/v3):
 
 ![Commit Hash](https://i.imgur.com/wd7XxOd.png)
