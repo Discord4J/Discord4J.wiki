@@ -1,6 +1,6 @@
 # Beginnings
 
-> This tutorial is up-to-date with version [3.0.0.RC2](https://github.com/Discord4J/Discord4J/releases/tag/3.0.0.RC2).
+> This tutorial is up-to-date with version [3.0.0](https://github.com/Discord4J/Discord4J/releases/tag/3.0.0).
 
 Making your first bot is very simple. This tutorial will walk you through how to make a basic bot that responds to a ping command and listens to some other events. The final bot can be found at [the github.](https://github.com/xaanit/D4JExampleBot)
 
@@ -20,7 +20,7 @@ public class Bot {
 }
 ```
 ###### 🛈 Important Links 🛈
-> [DiscordClientBuilder Javadocs](https://static.javadoc.io/com.discord4j/discord4j-core/3.0.0.RC2/discord4j/core/DiscordClientBuilder.html)  
+> [DiscordClientBuilder Javadocs](https://javadoc.jitpack.io/com/discord4j/discord4j/build/3.0.0/javadoc/discord4j/core/DiscordClientBuilder.html)  
 
 
 
@@ -48,7 +48,7 @@ This is the very least that you need to be able to create a bot and login to sho
 > You do not need to call block on login, but if you do not have a non daemon thread running your program will instantly exit. Only call subscribe for login if you know what you're doing.
 
 ###### 🛈 Important Links 🛈
-> [DiscordClient Javadocs](https://jitpack.io/com/discord4j/discord4j/discord4j-core/v3-9026b531af-1/javadoc/discord4j/core/DiscordClient.html)
+> [DiscordClient Javadocs](https://javadoc.jitpack.io/com/discord4j/discord4j/build/3.0.0/javadoc/discord4j/core/DiscordClient.html)
 
 ## Responding to events
 
