@@ -28,23 +28,6 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ⚠️ Taking this approach under `EventDispatcher` sequences will terminate your subscription, missing all further events for that subscriber. In general, this is a poor solution if you wish to perform extra behavior like starting another chain.
 
-### [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
-Error will terminate the original sequence, but `retry()` (and [variants](https://projectreactor.io/docs/core/release/reference/#_retrying)) will **re-subscribe** to the upstream Flux. Be aware that this ultimately means that a new sequence is created.
-```java
-client.getEventDispatcher().on(MessageCreateEvent.class)
-        .map(MessageCreateEvent::getMessage)
-        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
-        .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
-        .flatMap(Message::getChannel)
-        .flatMap(channel -> channel.createMessage("Pong!"))
-        .retry()
-        .subscribe();
-```
-
-⚠️ This approach is generally appropriate for API requests, but there are certain errors you should not retry. By default, Discord4J retries some errors for you, using an exponential backoff with jitter strategy.
-
-✔️ This approach is compatible with `EventDispatcher` sources when using the [default event processor](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/EmitterProcessor.html), due to it only relaying events since the time of subscription. As retrying creates a new subscription, the erroring event will be discarded and the sequence will continue from the next event.
-
 ### [Catch and return a static default value](https://projectreactor.io/docs/core/release/reference/#_static_fallback_value): `onErrorReturn`
 
 ✔️ This approach is good for individual API requests when you want to return a value in case of an error.
@@ -77,6 +60,23 @@ Flux.just("😀", "😬", "😂", "😄")
 ✔️ This approach is good for individual API requests when you want to translate the error, typically `ClientException`, to a type you control for additional behavior downstream.
 
 ✔️ This approach is good when working with `EventDispatcher` for the same reason as above. Be aware that the sequence is still on error and can be handled by a different strategy on following operators.
+
+### [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
+Error will terminate the original sequence, but `retry()` (and [variants](https://projectreactor.io/docs/core/release/reference/#_retrying)) will **re-subscribe** to the upstream Flux. Be aware that this ultimately means that a new sequence is created.
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+        .map(MessageCreateEvent::getMessage)
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
+        .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
+        .flatMap(Message::getChannel)
+        .flatMap(channel -> channel.createMessage("Pong!"))
+        .retry()
+        .subscribe();
+```
+
+⚠️ This approach is generally appropriate for API requests, but there are certain errors you should not retry. By default, Discord4J retries some errors for you, using an exponential backoff with jitter strategy.
+
+✔️ This approach is compatible with `EventDispatcher` sources when using the [default event processor](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/EmitterProcessor.html), due to it only relaying events since the time of subscription. As retrying creates a new subscription, the erroring event will be discarded and the sequence will continue from the next event.
 
 ### Catch and continue mode, and reverting to stop mode
 
