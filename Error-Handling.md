@@ -1,0 +1,146 @@
+ℹ️ _For a more detailed source of information, please refer to [this section](https://projectreactor.io/docs/core/release/reference/#error.handling) of the Reactor reference guide._
+
+According to reactive streams specification, errors are terminal signals. This typically means any running sequence will be **terminated** and the error propagated to all operators down the chain.
+
+# Handling Errors
+The following are some valid strategies for dealing with errors:
+
+## Accept the error
+Error will propagate downstream until the end of the chain and then run the `onError` callback in your subscriber.
+
+You can optionally log and react on the side using `doOnError` operator.
+
+As good practice, we encourage you to **implement the `onError` callback** when subscribing to be properly notified. If you don't override the `onError` callback, you will receive a Reactor `ErrorCallbackNotImplemented` exception wrapping your original exception.
+
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+        .map(MessageCreateEvent::getMessage)
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
+        .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
+        .flatMap(Message::getChannel)
+        .flatMap(channel -> channel.createMessage("Pong!"))
+        .doOnError(error -> { /* You can be notified here as well! */ })
+        .subscribe(null, error -> { 
+            // the error signal will stop here and terminate the sequence
+            System.out.println(e);
+        });
+```
+
+⚠️ Taking this approach under `EventDispatcher` sequences will terminate your subscription, missing all further events for that subscriber. In general, this is a poor solution if you wish to perform extra behavior like starting another chain.
+
+## [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
+Error will terminate the original sequence, but `retry()` (and [variants](https://projectreactor.io/docs/core/release/reference/#_retrying)) will **re-subscribe** to the upstream Flux. Be aware that this ultimately means that a new sequence is created.
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+        .map(MessageCreateEvent::getMessage)
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
+        .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
+        .flatMap(Message::getChannel)
+        .flatMap(channel -> channel.createMessage("Pong!"))
+        .retry()
+        .subscribe();
+```
+
+⚠️ This approach is generally appropriate for API requests, but there are certain errors you should not retry. By default, Discord4J retries some errors for you, using an exponential backoff with jitter strategy.
+
+✔️ This approach is compatible with `EventDispatcher` sources when using the [default event processor](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/EmitterProcessor.html), due to it only relaying events since the time of subscription. As retrying creates a new subscription, the erroring event will be discarded and the sequence will continue from the next event.
+
+## [Catch and return a static default value](https://projectreactor.io/docs/core/release/reference/#_static_fallback_value): `onErrorReturn`
+
+✔️ This approach is good for individual API requests when you want to return a value in case of an error.
+
+⚠️ Taking this approach with `EventDispatcher` will terminate the sequence, and no further events will be received by that subscriber.
+
+## [Catch and execute an alternative path with a fallback method](https://projectreactor.io/docs/core/release/reference/#_fallback_method): `onErrorResume`
+
+✔️ This approach is good for individual API requests when you want to provide alternative behavior.
+
+✔️ This approach is great when working inside a `flatMap` with `EventDispatcher`, as you will replace the sequence with, for example, `Mono.empty()` effectively swallowing the error maintaining the original sequence.
+
+```java
+Flux.just("😀", "😬", "😂", "😄")
+    .flatMap(emoji -> message.addReaction(ReactionEmoji.unicode(emoji))
+            .onErrorResume(e -> Mono.empty()) // error is discarded
+    )
+    .subscribe(); // so it won't get here
+```
+If you were to place `onErrorResume` outside a `flatMap`, you'll replace the sequence, potentially missing some elements being processed:
+```java
+Flux.just("😀", "😬", "😂", "😄")
+    .flatMap(emoji -> message.addReaction(ReactionEmoji.unicode(emoji))) // if this fails on the 3rd emoji
+    .onErrorResume(e -> Mono.empty()) // you'll replace the sequence with an empty one, and miss the last one
+    .subscribe(); // but the error still won't reach here!
+```
+
+## [Catch and Rethrow](https://projectreactor.io/docs/core/release/reference/#_catch_and_rethrow): `onErrorMap`
+
+✔️ This approach is good for individual API requests when you want to translate the error, typically `ClientException`, to a type you control for additional behavior downstream.
+
+✔️ This approach is good when working with `EventDispatcher` for the same reason as above. Be aware that the sequence is still on error and can be handled by a different strategy on following operators.
+
+## Catch and continue mode, and reverting to stop mode
+
+### `onErrorContinue`
+
+⚠️ This only works **on supporting operators**: `flatMap`, `map` and `filter`, among others according to their javadocs.
+
+Applying `onErrorContinue` on a `Flux` will change the default behavior of treating errors as terminal events to discarding erroring elements and keeping the same sequence active.
+
+✔️ Great for API requests if you want drop the erroring value. Be aware this means that a resulting `Mono` will become empty.
+
+✔️ Great for `EventDispatcher` sequences if you don't use other `onError` methods, as you'll apply a catch-all way to keep your sequence alive and not miss events.
+
+If an error occurs, _supporting operators_ will look for the continue strategy flag before reaching other operators.
+
+Around `Mono` sequences, we generally recommend sticking with resuming if you already use it, unless you want a catch-all and don't mind potentially overriding your `onErrorX` operators above.
+
+👷 🏗 TODO: Include examples
+
+### `onErrorStop`
+
+Using `onErrorStop` will revert the behavior to treating errors as terminal events. This can be used to accurately scope the continue strategy and avoid surprises, specially when combining it with `onErrorResume`.
+
+# Error Sources
+Typical Reactor operators will throw errors if you:
+- Throw any `RuntimeException` inside a lambda within an operator (see [4.6.2](https://projectreactor.io/docs/core/release/reference/#_handling_exceptions_in_operators_or_functions) for an in-depth explanation)
+```java
+Flux.just(1, 2, 0)
+        .map(i -> "100 / " + i + " = " + (100 / i)) // this triggers an error with 0
+        .subscribe();
+```
+- Transform a signal into an error one
+```java
+Flux.just("Mega", "Micro", "Nano")
+        .flatMap(s -> {
+            if (s.startsWith("M")) {
+                return Mono.just(s);
+            } else {
+                return Mono.error(new RuntimeException());
+            }
+        })
+        .subscribe();
+```
+- Receive an HTTP error code (400s or 500s)
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+        .map(MessageCreateEvent::getMessage)
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
+        .filter(message -> message.getContent().orElse("").equalsIgnoreCase("!ping"))
+        .flatMap(Message::getChannel)
+        .flatMap(channel -> channel.createMessage("Pong!")) // this can fail with 403, 500, etc...
+        .subscribe();
+```
+- Return `null` (except some documented cases)
+```java
+Flux.just(1, 2, 3)
+        .map(n -> null) // illegal operation
+        .subscribe();
+```
+- Overflow due to not generating enough demand
+```java
+// Generate a tick every 10 ms
+Flux.interval(Duration.ofMillis(10))
+        //.onBackpressureDrop() // uncommenting this avoids the error: drop tick if consumer is choked
+        .flatMap(tick -> Mono.never()) // would "never" consume the upstream ticks, overflows
+        .subscribe();
+```
