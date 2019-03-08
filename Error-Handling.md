@@ -61,7 +61,7 @@ Flux.just("😀", "😬", "😂", "😄")
 
 ✔️ This approach is good when working with `EventDispatcher` for the same reason as above. Be aware that the sequence is still on error and can be handled by a different strategy on following operators.
 
-### [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
+### [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry`, `retryWhen`
 Error will terminate the original sequence, but `retry()` (and [variants](https://projectreactor.io/docs/core/release/reference/#_retrying)) will **re-subscribe** to the upstream Flux. Be aware that this ultimately means that a new sequence is created.
 ```java
 client.getEventDispatcher().on(MessageCreateEvent.class)
