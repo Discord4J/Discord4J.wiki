@@ -2,7 +2,7 @@
 
 According to reactive streams specification, errors are terminal signals. This typically means any running sequence will be **terminated** and the error propagated to all operators down the chain.
 
-# Handling Errors
+## Handling Errors
 The following are some valid strategies for dealing with errors:
 
 ### Accept the error
@@ -100,7 +100,7 @@ Around `Mono` sequences, we generally recommend sticking with resuming if you al
 
 Using `onErrorStop` will revert the behavior to treating errors as terminal events. This can be used to accurately scope the continue strategy and avoid surprises, specially when combining it with `onErrorResume`.
 
-# Error Sources
+## Error Sources
 Typical Reactor operators will throw errors if you:
 - Throw any `RuntimeException` inside a lambda within an operator (see [4.6.2](https://projectreactor.io/docs/core/release/reference/#_handling_exceptions_in_operators_or_functions) for an in-depth explanation)
 ```java
