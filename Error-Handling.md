@@ -5,7 +5,7 @@ According to reactive streams specification, errors are terminal signals. This t
 # Handling Errors
 The following are some valid strategies for dealing with errors:
 
-## Accept the error
+### Accept the error
 Error will propagate downstream until the end of the chain and then run the `onError` callback in your subscriber.
 
 You can optionally log and react on the side using `doOnError` operator.
@@ -28,7 +28,7 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ⚠️ Taking this approach under `EventDispatcher` sequences will terminate your subscription, missing all further events for that subscriber. In general, this is a poor solution if you wish to perform extra behavior like starting another chain.
 
-## [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
+### [Retrying](https://projectreactor.io/docs/core/release/reference/#_retrying): `retry()`, `retryWhen(...)`
 Error will terminate the original sequence, but `retry()` (and [variants](https://projectreactor.io/docs/core/release/reference/#_retrying)) will **re-subscribe** to the upstream Flux. Be aware that this ultimately means that a new sequence is created.
 ```java
 client.getEventDispatcher().on(MessageCreateEvent.class)
@@ -45,13 +45,13 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ✔️ This approach is compatible with `EventDispatcher` sources when using the [default event processor](https://projectreactor.io/docs/core/release/api/reactor/core/publisher/EmitterProcessor.html), due to it only relaying events since the time of subscription. As retrying creates a new subscription, the erroring event will be discarded and the sequence will continue from the next event.
 
-## [Catch and return a static default value](https://projectreactor.io/docs/core/release/reference/#_static_fallback_value): `onErrorReturn`
+### [Catch and return a static default value](https://projectreactor.io/docs/core/release/reference/#_static_fallback_value): `onErrorReturn`
 
 ✔️ This approach is good for individual API requests when you want to return a value in case of an error.
 
 ⚠️ Taking this approach with `EventDispatcher` will terminate the sequence, and no further events will be received by that subscriber.
 
-## [Catch and execute an alternative path with a fallback method](https://projectreactor.io/docs/core/release/reference/#_fallback_method): `onErrorResume`
+### [Catch and execute an alternative path with a fallback method](https://projectreactor.io/docs/core/release/reference/#_fallback_method): `onErrorResume`
 
 ✔️ This approach is good for individual API requests when you want to provide alternative behavior.
 
@@ -72,15 +72,15 @@ Flux.just("😀", "😬", "😂", "😄")
     .subscribe(); // but the error still won't reach here!
 ```
 
-## [Catch and Rethrow](https://projectreactor.io/docs/core/release/reference/#_catch_and_rethrow): `onErrorMap`
+### [Catch and Rethrow](https://projectreactor.io/docs/core/release/reference/#_catch_and_rethrow): `onErrorMap`
 
 ✔️ This approach is good for individual API requests when you want to translate the error, typically `ClientException`, to a type you control for additional behavior downstream.
 
 ✔️ This approach is good when working with `EventDispatcher` for the same reason as above. Be aware that the sequence is still on error and can be handled by a different strategy on following operators.
 
-## Catch and continue mode, and reverting to stop mode
+### Catch and continue mode, and reverting to stop mode
 
-### `onErrorContinue`
+#### `onErrorContinue`
 
 ⚠️ This only works **on supporting operators**: `flatMap`, `map` and `filter`, among others according to their javadocs.
 
@@ -96,7 +96,7 @@ Around `Mono` sequences, we generally recommend sticking with resuming if you al
 
 👷 🏗 TODO: Include examples
 
-### `onErrorStop`
+#### `onErrorStop`
 
 Using `onErrorStop` will revert the behavior to treating errors as terminal events. This can be used to accurately scope the continue strategy and avoid surprises, specially when combining it with `onErrorResume`.
 
