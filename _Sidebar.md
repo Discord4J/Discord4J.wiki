@@ -21,3 +21,4 @@
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
 * [Sharding](https://github.com/Discord4J/Discord4J/wiki/Sharding)
 * [FAQ](https://github.com/Discord4J/Discord4J/wiki/FAQ)
+* [Error Handling](https://github.com/Discord4J/Discord4J/wiki/Error-Handling)
