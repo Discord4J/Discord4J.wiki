@@ -3,12 +3,12 @@ Collection of reactive gems for common use cases
 
 | Recipes |
 | ------- |
-| [Subscribe when all guilds have been received](#1) |
-| [Subscribe when all guilds in a given number of shards have been received](#2) |
+| [1. Subscribe when all guilds have been received](#1) |
+| [2. Subscribe when all guilds in a given number of shards have been received](#2) |
 
 <a name="1"/>
 
-## Subscribe when all guilds have been received
+## 1. Subscribe when all guilds have been received
 ```java
 # client is a DiscordClient (single shard)
 client.getEventDispatcher().on(ReadyEvent.class)
@@ -24,7 +24,7 @@ client.getEventDispatcher().on(ReadyEvent.class)
 
 <a name="2"/>
 
-## Subscribe when all guilds in a given number of shards have been received
+## 2. Subscribe when all guilds in a given number of shards have been received
 ```java
 int shardCount = 3;
 
