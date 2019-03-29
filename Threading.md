@@ -6,7 +6,7 @@ Reactor is a **concurrency agnostic runtime**, there is no set thread affinity f
 ### Discord4J threading model
 Discord4J sets reasonable defaults on the threading aspect, to cover the most possible use cases without compromising performance. First, since our network runtime is the [Reactor Netty](https://github.com/reactor/reactor-netty) project, every HTTP (API and websocket) and UDP interaction occurs on their default scheduling approach which is providing an **event loop** using an amount of threads given by the available processors, with a minimum of 4.
 
-Second, and given that each of the Reactor Netty event loop threads do not allow blocking operations, we define a **work-stealing thread pool** (based on `ForkJoinPool`) default to dispatch every event (through `EventDispatcher` + `publishOn`).
+Second, and given that each of the Reactor Netty event loop threads do not allow blocking operations, we use a [ForkJoinPoolScheduler](https://github.com/reactor/reactor-addons/blob/master/reactor-extra/src/main/java/reactor/scheduler/forkjoin/ForkJoinPoolScheduler.java) to dispatch every event (through `EventDispatcher` + `publishOn`).
 
 Third, and due to the same reason, every HTTP API response is given back to you through the **elastic Scheduler**, that provides an unbounded amount of threads that can perform work-stealing, has a small reuse window, and are evicted after 60 seconds of inactivity. This also applies to scheduling every delayed request to the API caused by rate limits.
 
@@ -18,9 +18,9 @@ Since Reactor gives the control to its users regarding threading, it is our goal
 #### Overriding `EventDispatcher` thread model
 
 Pass a `Scheduler` instance to `DiscordClientBuilder#setEventScheduler(Scheduler)`, these are our recommendations:
-- If you perform a lot of blocking and slow operations, switch to `Schedulers.elastic()`
-- If you **never** call block, try using `Schedulers.immediate()` to skip switching threads.
-- The current default is: `Schedulers.fromExecutor(Executors.newWorkStealingPool(), true)` providing a fair balance between the two options.
+- If you perform a lot of blocking and slow operations, switch to `Schedulers.elastic()`.
+- If you **never** call block, perform operations that park threads like blocking HTTP libraries nor blocking I/O in general, try using `Schedulers.immediate()` to minimize thread switching.
+- The current default is: `ForkJoinPoolScheduler.create("events")` providing a fair balance between the two options.
 
 #### Overriding API requests thread model
 
@@ -33,7 +33,7 @@ DiscordClient client = builder.setRouterFactory(routerFactory)
 ```
 
 The first parameter is to schedule each API response, and the second one is to set Scheduler for rate limits:
-- Use `Schedulers.elastic()` if you do blocking operations.
+- Use `Schedulers.elastic()` or `ForkJoinPoolScheduler` if you do blocking operations.
 - Same as the previous tip, try `Schedulers.immediate()` if you **never** block, as you would get an error if a blocking operation is detected on a network thread.
 - Use `Schedulers.parallel()` as the **second** parameter to go back to the Reactor default for delayed operations.
 
