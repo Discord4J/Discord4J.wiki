@@ -38,7 +38,7 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ✔️ This approach is good for individual API requests when you want to provide alternative behavior.
 
-✔️ This approach is great when working inside a `flatMap` with `EventDispatcher`, as you will replace the sequence with, for example, `Mono.empty()` effectively swallowing the error maintaining the original sequence.
+✔️ This approach is great when working inside a `flatMap` with `EventDispatcher`, as you will replace the sequence with, for example, `Mono.empty()` effectively suppresing the error while maintaining the original sequence.
 
 ```java
 Flux.just("😀", "😬", "😂", "😄")
