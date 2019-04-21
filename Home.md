@@ -20,7 +20,7 @@ Latest stable version: [![Maven Central](https://img.shields.io/maven-central/v/
   <dependency>
     <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>3.0.2</version>
+    <version>3.0.3</version>
   </dependency>
 </dependencies>
 ```
@@ -31,13 +31,13 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.0.2'
+  implementation 'com.discord4j:discord4j-core:3.0.3'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.0.2"
+  "com.discord4j" % "discord4j-core" % "3.0.3"
 )
 ```
 If you prefer using experimental, "bleeding-edge", unstable builds, refer to [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack).
