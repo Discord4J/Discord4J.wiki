@@ -78,7 +78,7 @@ The following table shows the levels you can set each logger to obtain your pref
 | `discord4j.core` | DEBUG | Details about core internal processes |
 | `discord4j.dispatch` | DEBUG | Event dispatcher emissions |
 | `discord4j.rest.http` | DEBUG | HTTP client usage |
-| `discord4j.rest.traces` | TRACE | HTTP client requests and rate limits |
+| `discord4j.rest.traces` | TRACE | HTTP client requests, response times and rate limits |
 | `discord4j.rest.request` | TRACE | HTTP client request details |
 | `discord4j.rest.response` | TRACE | HTTP client response details |
 | `discord4j.gateway.client` | DEBUG | Heartbeat timing details |
