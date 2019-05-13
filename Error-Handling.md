@@ -32,7 +32,28 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 ✔️ This approach is good for individual API requests when you want to return a value in case of an error.
 
-⚠️ Taking this approach with `EventDispatcher` will terminate the sequence, and no further events will be received by that subscriber.
+⚠️ Taking this approach with `EventDispatcher` will terminate the sequence, and no further events will be received by that subscriber, unless you apply this operator to an inner sequence, without affecting the outer one containing all events, like this example:
+
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+        .map(MessageCreateEvent::getMessage)
+        .filter(message -> message.getAuthor().map(user -> !user.isBot()).orElse(false))
+        .filter(message -> message.getContent().orElse("").startsWith("!user "))
+        .flatMap(message -> Mono.justOrEmpty(message.getContent())
+                .map(content -> content.split(" ", 2))
+                .flatMap(tokens -> message.getClient().getUserById(Snowflake.of(tokens[1])))
+                .map(user -> user.getUsername() + "#" + user.getDiscriminator())
+                .onErrorReturn("Could not find that user") // Replace any error with this message
+                .flatMap(name -> message.getChannel()
+                        .flatMap(channel -> channel.createMessage(name))))
+        .subscribe(null, System.out::println);
+```
+
+onErrorReturn has overloads to include a condition so you could for example use the following to only recover from `404` status errors (Not found):
+
+```java
+.onErrorReturn(ClientException.isStatusCode(404), "Could not find that user")
+```
 
 ### [Catch and execute an alternative path with a fallback method](https://projectreactor.io/docs/core/release/reference/#_fallback_method): `onErrorResume`
 
