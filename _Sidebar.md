@@ -7,6 +7,7 @@
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
 ## Advanced
 * [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack)
+* [Using the BOM](https://github.com/Discord4J/Discord4J/wiki/Using-the-BOM)
 * [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
 * [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 ## Links
