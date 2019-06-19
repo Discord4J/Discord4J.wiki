@@ -86,9 +86,10 @@ The following table shows the levels you can set each logger to obtain your pref
 | `discord4j.gateway.client` | INFO | Gateway lifecycle events, like connections and reconnections |
 | `discord4j.gateway.client` | ERROR | Gateway errors, including "expected" ones |
 | `discord4j.gateway.inbound` | DEBUG | Gateway received data |
-| `discord4j.gateway.outbound` | TRACE | Gateway sent data |
+| `discord4j.gateway.outbound` | DEBUG | Gateway sent data |
 | `discord4j.gateway.receiver` | TRACE | Raw JSON received from Gateway |
 | `discord4j.gateway.sender` | TRACE | Raw JSON sent to Gateway |
+| `discord4j.gateway.zip` | TRACE | Gateway reactive signals |
 | `reactor` | DEBUG | Low level details for Reactor operations |
 | `reactor.retry` | DEBUG | Details about Websocket reconnections and API request retrying after errors |
 | `io.netty` | DEBUG | Low level details of underlying Netty implementation |
