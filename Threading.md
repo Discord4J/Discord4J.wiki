@@ -39,4 +39,4 @@ The first parameter is to schedule each API response, and the second one is to s
 
 #### Overriding the Reactor Netty threading model
 
-Currently this is not possible from Discord4J 😢, but if you're interesting in this use case let us know, as we have something planned on the backlog!
+Currently this is not possible from Discord4J 😢, but if you're interested in this use case let us know, as we have something planned on the backlog!
