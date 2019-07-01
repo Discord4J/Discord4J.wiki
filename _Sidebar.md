@@ -7,7 +7,7 @@
 * [Migration Guide](https://github.com/Discord4J/Discord4J/wiki/Migration-Guide)
 * [Making a bot](https://github.com/Discord4J/Discord4J/wiki/Making-a-bot)
 * [Music Bot Tutorial](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
-* [FAQ](https://github.com/Discord4J/Discord4J/wiki/FAQ)
+* [Frequently Asked Questions](https://github.com/Discord4J/Discord4J/wiki/Frequently-Asked-Questions)
 ## Exploring the API
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
 * [Cookbook](https://github.com/Discord4J/Discord4J/wiki/Cookbook)
