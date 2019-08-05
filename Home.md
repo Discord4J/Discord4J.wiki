@@ -12,7 +12,7 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 * [Eclipse / Maven](http://www.vogella.com/tutorials/EclipseMaven/article.html)
 * [Eclipse / Gradle](http://www.vogella.com/tutorials/EclipseGradle/article.html)
 
-Latest stable version: [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+Latest stable version (replace VERSION below with this one): [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
 
 ### Maven
 ```xml
@@ -20,7 +20,7 @@ Latest stable version: [![Maven Central](https://img.shields.io/maven-central/v/
   <dependency>
     <groupId>com.discord4j</groupId>
     <artifactId>discord4j-core</artifactId>
-    <version>3.0.7</version>
+    <version>VERSION</version>
   </dependency>
 </dependencies>
 ```
@@ -31,13 +31,13 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.0.7'
+  implementation 'com.discord4j:discord4j-core:VERSION'
 }
 ```
 ### SBT
 ```scala
 libraryDependencies ++= Seq(
-  "com.discord4j" % "discord4j-core" % "3.0.7"
+  "com.discord4j" % "discord4j-core" % "VERSION"
 )
 ```
 If you prefer using experimental, "bleeding-edge", unstable builds, refer to [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack).
