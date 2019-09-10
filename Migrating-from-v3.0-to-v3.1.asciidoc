@@ -18,7 +18,6 @@ Discord4J is transitioning to a new architecture where users are able to work wi
 | `ShardCoordinator` | A manager in charge of relaying lifecycle events for sharding. It is used to notify clients that shards are identifying, connecting or disconnecting to allow for distributed application scenarios where the notification may be relayed across boundaries.
 | `StateHolder` | The same component as in v3.0, it stores all entity updates from the Gateway. In v3.1 though, it will receive updates from all joining shards.
 | `EventDispatcher` | The same component as in v3.0, it publishes Gateway events to the user. In v3.1 the events are coming from all shards so a single instance is enough for a `Gateway`.
-| `GatewayAggregate` | Wraps a `Gateway` and a list of `GatewayConnection` objects started by it in case you operate with the `connect()` method (instead of `login()`) providing a `Mono` that completes as soon as all shards have connected, providing you an alternative to the `client.login().block()` pattern in case you want to manage the application lifecycle externally from Discord4J.
 |=======================
 
 ## Updating dependencies
@@ -29,7 +28,7 @@ Discord4J v3.1 depends on Reactor Dysprosium release train (reactor-core 3.3, re
 # Discord4J Features
 
 ## Connecting to the Gateway
-We added convenience methods to `DiscordClient`, namely static `DiscordClient.builder(token)` and `DiscordClient.create(token)` since in v3.1 you wouldn't normally customize `DiscordClient`.
+We added convenience methods to `DiscordClient`, namely static `DiscordClient.builder(token)` and `DiscordClient.create(token)` to quickly get started.
 
 TIP: This is an Asciidoc tip.
 
