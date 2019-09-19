@@ -5,7 +5,6 @@
 * [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
 * [Migration Guide](https://github.com/Discord4J/Discord4J/wiki/Migration-Guide)
-* [Making a bot](https://github.com/Discord4J/Discord4J/wiki/Making-a-bot)
 * [Music Bot Tutorial](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
 * [Frequently Asked Questions](https://github.com/Discord4J/Discord4J/wiki/Frequently-Asked-Questions)
 ## Exploring the API
