@@ -2,11 +2,11 @@ Discord4J v3 uses a BOM or Bill of Material as a way to coordinate dependencies 
 
 # Usage
 
-To check available versions make sure you go to the [BOM](https://github.com/Discord4J/BOM) repo and then replace `3.0.x` below with the adequeate version.
+To check available versions make sure you go to the [BOM](https://github.com/Discord4J/BOM) repo and then replace `3.0.x` below with the adequate version.
 
 ## Maven
 
-Maven natively supports BOM through the `dependencyManagement` entry. You should first add this snippet to your **pom.xml** file:
+Maven supports BOM through the `dependencyManagement` entry. You should first add this snippet to your **pom.xml** file:
 
 ```xml
 <dependencyManagement> 
