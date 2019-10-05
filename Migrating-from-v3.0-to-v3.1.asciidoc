@@ -79,12 +79,13 @@ gateway.on(MessageCreateEvent.class,
 
 ## Customizing resources
 
-### Default options
+### Default options in `DiscordClientBuilder`
+| Option | Default provided | Where to configure it
 |=======================
-| `ReactorResources` | Default HttpClient using the default Reactor Netty options and a default Scheduler for timed tasks | DiscordClientBuilder#setReactorResources
-| `JacksonResources` | Jackson 2.10 ObjectMapper configured specifically for Discord4J | DiscordClientBuilder#setJacksonResources
-| `RouterFactory` | Factory to coordinate REST API requests across monolithic and distributed clients | DiscordClientBuilder#setRouterFactory
-| `RouterOptions` | Default options for a `RouterFactory` regarding Scheduler | DiscordClientBuilder#setRouterOptions
+| `ReactorResources` | Default HttpClient using the default Reactor Netty options and a default Scheduler for timed tasks | `setReactorResources`
+| `JacksonResources` | Jackson 2.10 ObjectMapper configured specifically for Discord4J | `setJacksonResources`
+| `RouterFactory` | Factory to coordinate REST API requests across monolithic and distributed clients | `setRouterFactory`
+| `RouterOptions` | Default options for a `RouterFactory` regarding Scheduler | `setRouterOptions`
 |=======================
 
 # List of changes
