@@ -3,20 +3,20 @@ IMPORTANT: This document is a work in progress 🚧
 This document is meant to help you migrate your application to Discord4J 3.1 if you're already on 3.0. If not, please check our link:Migration-Guide[guide] first.
 
 # Before you start
-Discord4J is transitioning to a new architecture where users are able to work with the library REST capabilities separately from real-time Gateway operations. In addition, spawning Gateway connections is treated separately from `DiscordClient`, allowing users to have all joining shards publish events and entities to a single location, removing the need of using separate classes for handling multiple shards in a single process. Concretely this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `Gateway`
+Discord4J is transitioning to a new architecture where users are able to work with the library REST capabilities separately from real-time Gateway operations. In addition, spawning Gateway connections is treated separately from `DiscordClient`, allowing users to have all joining shards publish events and entities to a single location, removing the need of using separate classes for handling multiple shards in a single process. Concretely this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `GatewayDiscordClient`
 
 ## Glossary
 |=======================
 | `DiscordClient` | Main REST API wrapper and an entry point to spawn Gateway connections. Can be obtained by calling `getClient().rest()` from most objects.
 | `CoreResources` | A mediator for resources essential to operate on `DiscordClient`, like the `RestClient`, `JacksonResources` and `ReactorResources`.
-| `GatewayDiscordClient`  | Discord Gateway is the websocket connection receiving real-time updates. In v3.1 we call `Gateway` to the manager of all resources and state regarding all participating shards. Connections are maintained by it and is capable of giving access to cached entities from updates. Can be obtained by calling `getClient()` from most objects.
-| `GatewayBootstrap` | A builder to create a `Gateway`. The place where resources and many configurations are set before connecting to Discord Gateway. Defaults are used to enable built-in sharding and can be customized in many ways.
-| `GatewayClient` | The same component as in v3.0, it keeps all state regarding a single shard lifecycle, providing automatic reconnections and forwarding updates to the parent `Gateway`.
+| `GatewayDiscordClient`  | Discord Gateway is the websocket connection receiving real-time updates. In v3.1 we call `GatewayDiscordClient` to the manager of all resources and state regarding all participating shards. Connections are maintained by it and is capable of giving access to cached entities from updates. Can be obtained by calling `getClient()` from most objects.
+| `GatewayBootstrap` | A builder to create a `GatewayDiscordClient`. The place where resources and many configurations are set before connecting to Discord Gateway. Defaults are used to enable built-in sharding and can be customized in many ways.
+| `GatewayClient` | The same component as in v3.0, it keeps all state regarding a single shard lifecycle, providing automatic reconnections and forwarding updates to the parent `GatewayDiscordClient`.
 | `GatewayResources` | A mediator for most resources required by a `GatewayClient` to operate. The rest are provided during `GatewayBootstrap` setup and are used to build `GatewayOptions`.
 | `GatewayOptions` | The set of configuration passed to a `GatewayClient` in order to be created.
 | `ShardCoordinator` | A manager in charge of relaying lifecycle events for sharding. It is used to notify clients that shards are identifying, connecting or disconnecting to allow for distributed application scenarios where the notification may be relayed across boundaries.
 | `StateHolder` | The same component as in v3.0, it stores all entity updates from the Gateway. In v3.1 though, it will receive updates from all joining shards.
-| `EventDispatcher` | The same component as in v3.0, it publishes Gateway events to the user. In v3.1 the events are coming from all shards so a single instance is enough for a `Gateway`.
+| `EventDispatcher` | The same component as in v3.0, it publishes Gateway events to the user. In v3.1 the events are coming from all shards so a single instance is enough for a `GatewayDiscordClient`.
 |=======================
 
 ## Updating dependencies
@@ -51,7 +51,7 @@ TIP: This is an Asciidoc tip.
 - `JacksonResourceProvider` -> `JacksonResources`
 - Remove `ClientConfig`. No current direct replacement
 - Remove `DiscordClient#getServiceMediator`. You can access `DiscordClient`-specific resources through `#getCoreResources`
-- DiscordClient signature changes due to new model: Use `Gateway` to obtain cached entities
+- DiscordClient signature changes due to new model: Use `GatewayDiscordClient` to obtain cached entities
     - Signature change: `getChannelById` now returns `RestChannel` instead of `Mono<Channel>`
     - Signature change: `getMemberById` now returns `RestMember` instead of `Mono<Member>`
     - Signature change: `getMessageById` now returns `RestMessage` instead of `Mono<Message>`
