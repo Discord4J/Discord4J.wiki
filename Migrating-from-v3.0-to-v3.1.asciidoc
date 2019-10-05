@@ -7,11 +7,10 @@ Discord4J is transitioning to a new architecture where users are able to work wi
 
 ## Glossary
 |=======================
-| `DiscordClient` | Main REST API wrapper and an entry point to spawn Gateway connections. Can be obtained by calling `getClient()` from most objects.
+| `DiscordClient` | Main REST API wrapper and an entry point to spawn Gateway connections. Can be obtained by calling `getClient().rest()` from most objects.
 | `CoreResources` | A mediator for resources essential to operate on `DiscordClient`, like the `RestClient`, `JacksonResources` and `ReactorResources`.
-| `Gateway`  | Discord Gateway is the websocket connection receiving real-time updates. In v3.1 we call `Gateway` to the manager of all resources and state regarding all participating shards. Connections are maintained by it and is capable of giving access to cached entities from updates. Can be obtained by calling `getGateway()` from most objects.
+| `GatewayDiscordClient`  | Discord Gateway is the websocket connection receiving real-time updates. In v3.1 we call `Gateway` to the manager of all resources and state regarding all participating shards. Connections are maintained by it and is capable of giving access to cached entities from updates. Can be obtained by calling `getClient()` from most objects.
 | `GatewayBootstrap` | A builder to create a `Gateway`. The place where resources and many configurations are set before connecting to Discord Gateway. Defaults are used to enable built-in sharding and can be customized in many ways.
-| `GatewayConnection` | Represents a single Gateway websocket connection. Provides access to the underlying `GatewayClient`.
 | `GatewayClient` | The same component as in v3.0, it keeps all state regarding a single shard lifecycle, providing automatic reconnections and forwarding updates to the parent `Gateway`.
 | `GatewayResources` | A mediator for most resources required by a `GatewayClient` to operate. The rest are provided during `GatewayBootstrap` setup and are used to build `GatewayOptions`.
 | `GatewayOptions` | The set of configuration passed to a `GatewayClient` in order to be created.
@@ -66,7 +65,7 @@ TIP: This is an Asciidoc tip.
     - Signature change: `createGuild` now returns `Mono<GuildData>` instead of `Mono<Guild>`
     - Signature change: `getInvite` now returns `Mono<InviteData>` instead of `Mono<Invite>`
     - Signature change: `edit` now returns `Mono<UserData>` instead of `Mono<User>`
-- Remove `DiscordClient#getEventDispatcher`. Now available through `Gateway`
+- Remove `DiscordClient#getEventDispatcher`. Now available through `GatewayDiscordClient`
 - Behavior change: a single `EventDispatcher` publishes events from all shards connected during `login()` call
 - `DiscordClient#login` now returns `Mono<Gateway>` instead of `Mono<Void>`, see behavior change
 - Behavior change: `DiscordClient#login` completes when all shards have connected instead of completing when a shard disconnects
