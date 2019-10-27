@@ -91,7 +91,7 @@ GatewayDiscordClient gateway = client.gateway()
         .setShardFilter(shard -> true) <2>
         .setShardCount(GatewayBootstrap.RECOMMENDED_SHARD_COUNT) <3>
         .setShardCoordinator(new LocalShardCoordinator()) <4>
-        .setAwaitAllShards(false) <5>
+        .setAwaitConnections(true) <5>
         .setStoreService(new JdkStoreService()) <6>
         .setEventDispatcher(EventDispatcher.buffering()) <7>
         .connect()
