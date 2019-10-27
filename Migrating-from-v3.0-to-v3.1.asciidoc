@@ -5,28 +5,14 @@ IMPORTANT: This document is a work in progress 🚧
 This document is meant to help you migrate your application to Discord4J 3.1 if you're already on 3.0. If not, please check our link:Migration-Guide[guide] first.
 
 == Before you start
-Discord4J is transitioning to a new architecture where users are able to work with the library REST capabilities separately from real-time Gateway operations.
+Discord4J is transitioning to a new architecture where users are able to work with the library REST capabilities separately from real-time Gateway operations in an easier way than before.
 
 In addition, spawning Gateway connections is treated separately from `DiscordClient`, allowing users to have all joining shards publish events and entities to a single location, removing the need of using separate classes for handling multiple shards in a single process.
 
-While this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `GatewayDiscordClient`, you are in control of what shards are connected to it. This enables you to setup distributed architectures where certain actions are coordinated even across multiple JVMs.
+While this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `GatewayDiscordClient`, you are in control of what shards are connected to it. This enables you to more easily setup distributed architectures where certain actions are coordinated even across multiple JVMs.
 
 == Glossary
-Here are some terms used throughput this document, describing the core components within Discord4J.
-|=======================
-| Class | Description
-
-| `DiscordClient` | Main REST API wrapper and an entry point to spawn Gateway connections. Can be obtained by calling `getClient().rest()` from most objects.
-| `CoreResources` | A mediator for resources essential to operate on `DiscordClient`, like the `RestClient`, `JacksonResources` and `ReactorResources`.
-| `GatewayDiscordClient`  | Discord Gateway is the websocket connection receiving real-time updates. In v3.1 we call `GatewayDiscordClient` to the manager of all resources and state regarding all participating shards. Connections are maintained by it and is capable of giving access to cached entities from updates. Can be obtained by calling `getClient()` from most objects.
-| `GatewayBootstrap` | A builder to create a `GatewayDiscordClient`. The place where resources and many configurations are set before connecting to Discord Gateway. Defaults are used to enable built-in sharding and can be customized in many ways.
-| `GatewayClient` | The same component as in v3.0, it keeps all state regarding a single shard lifecycle, providing automatic reconnections and forwarding updates to the parent `GatewayDiscordClient`.
-| `GatewayResources` | A mediator for most resources required by a `GatewayClient` to operate. The rest are provided during `GatewayBootstrap` setup and are used to build `GatewayOptions`.
-| `GatewayOptions` | The set of configuration passed to a `GatewayClient` in order to be created.
-| `ShardCoordinator` | A manager in charge of relaying lifecycle events for sharding. It is used to notify clients that shards are identifying, connecting or disconnecting to allow for distributed application scenarios where the notification may be relayed across boundaries.
-| `StateHolder` | The same component as in v3.0, it stores all entity updates from the Gateway. In v3.1 though, it will receive updates from all joining shards.
-| `EventDispatcher` | The same component as in v3.0, it publishes Gateway events to the user. In v3.1 the events are coming from all shards so a single instance is enough for a `GatewayDiscordClient`.
-|=======================
+See https://github.com/Discord4J/Discord4J/wiki/Glossary-(3.1)[glossary].
 
 === Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train. Please refer to their release notes for https://github.com/reactor/reactor-core/releases/tag/v3.3.0.RELEASE[reactor-core] and https://github.com/reactor/reactor-netty/releases/tag/v0.9.0.RELEASE[reactor-netty] as they include a range of improvements.
@@ -62,6 +48,9 @@ gateway.onDisconnect().block(); <4>
 ====
 
 === Adding event listeners
+
+Access to the `EventDispatcher` is through `GatewayDiscordClient`. Calling `#getEventDispatcher()` is optional as a couple of `.on(...)` methods have been added to `GatewayDiscordClient`.
+
 ====
 [source,java]
 ----
@@ -85,19 +74,42 @@ gateway.on(MessageCreateEvent.class,
 <2> Error handling provided for you within the `event -> { ... }` block
 ====
 
-=== Configuring initial presence (bot status)
+=== Customizing bot features
 
-=== Requesting cached and REST entities
-Starting from v3.1, Discord4J allows you to access **REST entities**, which encapsulate a given Discord entity in terms of their identifiers, without querying the REST API until you require access to the data they represent. This is express across two kinds of classes:
+Most of the options you would previously set a the `DiscordClient` level in v3.0, are now located at `GatewayDiscordClient`. The following code displays the common options and its defaults:
 
-- `RestEntity` provides a way to query the REST API for an specific entity.
-- `EntityData` represents the JSON response from the REST API, it is obtained from `getData()` method in a given `RestEntity`.
+==== Gateway options
 
-To retrieve these objects you should call methods in `DiscordClient`, obtained from calling `getClient().rest()` from most library objects, like `Event` and `Entity` instances.
+Gateway options are set in `GatewayBootstrap`. You can obtain one by calling `gateway()` from `DiscordClient`.
 
-=== Customizing resources
+====
+[source,java]
+----
+DiscordClient client = DiscordClient.create(token);
+GatewayDiscordClient gateway = client.gateway()
+        .setInitialPresence(shard -> Presence.online()) <1>
+        .setShardFilter(shard -> true) <2>
+        .setShardCount(GatewayBootstrap.RECOMMENDED_SHARD_COUNT) <3>
+        .setShardCoordinator(new LocalShardCoordinator()) <4>
+        .setAwaitAllShards(false) <5>
+        .setStoreService(new JdkStoreService()) <6>
+        .setEventDispatcher(EventDispatcher.buffering()) <7>
+        .connect()
+        .block();
+----
+<1> Set the initial presence depending on the shard.
+<2> Determine whether a given shard should connect under this `GatewayDiscordClient`.
+<3> Shard count to be used while identifying, or `RECOMMENDED_SHARD_COUNT` to use a value recommended by the Discord API.
+<4> Allows coordinating shard login across multiple instances.
+<5> Configures whether you want to obtain `GatewayDiscordClient` once the connection process begins or await until all shards have connected.
+<6> Configure the backing store.
+<7> Configure the event dispatcher model.
+====
 
-==== Default options in `DiscordClientBuilder`
+==== Core options
+
+Core options for REST operations are set at `DiscordClientBuilder`, similar to v3.0.
+
 |=======================
 | Option | Default provided
 
@@ -107,20 +119,47 @@ To retrieve these objects you should call methods in `DiscordClient`, obtained f
 | `RouterOptions` | Default options for a `RouterFactory` regarding Scheduler
 |=======================
 
+
+=== Requesting cached and REST entities
+
+IMPORTANT: This feature is a work in progress during v3.1 Milestone stage
+
+Starting from v3.1, Discord4J allows you to access **REST entities**, which encapsulate a given Discord entity in terms of their identifiers, without querying the REST API until you require access to the data they represent. This is express across two kinds of classes:
+
+- `RestEntity` provides a way to query the REST API for an specific entity.
+- `EntityData` represents the JSON response from the REST API, it is obtained from `getData()` method in a given `RestEntity`.
+
+To retrieve these objects you should call methods in `DiscordClient`, obtained from calling `getClient().rest()` from most library objects, like `Event` and `Entity` instances.
+
+=== Logging
+
+Logger structure has changed for v3.1, reducing the amount of loggers used and adding contextual information regarding gateway ID, shard ID, request bucket and request ID.
+
 == List of changes
 
-=== Additions
-- [core] `ReactorResources` to group `HttpClient` and `Scheduler` setup
-- [core] `CoreResources` to group all resources used by `DiscordClient`
-- [build] rsocket to test dependency (`RSocketShardCoordinator`)
+=== Additions to the `core` module
+- `ReactorResources` to group `HttpClient` and `Scheduler` setup
+- `CoreResources` to group all resources used by `DiscordClient`
 
-=== API changes in `discord4j-core`
+=== Changes to build files
+- Add RSocket as test dependency (example `RSocketShardCoordinator`)
+
+=== Changes to `discord4j-core`
+- `DiscordClient#login` now returns `Mono<GatewayDiscordClient>` instead of `Mono<Void>`, see behavior changes
+- *Behavior change*: `DiscordClient#login` completes on connection instead of completing on disconnection. It can be further configured through `DiscordClient#gateway().setAwaitAllShards(true)` to complete after all shards have connected.
+- *Behavior change*: a single `EventDispatcher` publishes events from all shards connected during `login()` call
 - `JacksonResourceProvider` -> `JacksonResources`
 - Remove `ClientConfig`. No current direct replacement
 - Remove `DiscordClient#getServiceMediator`. You can access `DiscordClient`-specific resources through `#getCoreResources`
-- Calling `getClient()` now returns `GatewayDiscordClient` to obtain cached entities
+- Calling `getClient()` from most places now returns `GatewayDiscordClient`
 - REST only `DiscordClient` is returned from `getClient().rest()`
-- `DiscordClient` signature changes due to new model:
+- Remove `DiscordClient#getEventDispatcher`. Now available through `GatewayDiscordClient`
+- Store contents are now safely exposed through `StateView` offering read-only version of each cache
+- `EventDispatcher` made an interface and implement few static factories
+- Use the Reactor `Context` to pass logging details to improve log tracing and debugging
+- New API: `Event#getShardInfo()` to retrieve the shard details for an event
+
+- `DiscordClient` changes due to new model:
 ** Signature change: `getChannelById` now returns `RestChannel` instead of `Mono<Channel>`
 ** Signature change: `getMemberById` now returns `RestMember` instead of `Mono<Member>`
 ** Signature change: `getMessageById` now returns `RestMessage` instead of `Mono<Message>`
@@ -134,9 +173,54 @@ To retrieve these objects you should call methods in `DiscordClient`, obtained f
 ** Signature change: `createGuild` now returns `Mono<GuildData>` instead of `Mono<Guild>`
 ** Signature change: `getInvite` now returns `Mono<InviteData>` instead of `Mono<Invite>`
 ** Signature change: `edit` now returns `Mono<UserData>` instead of `Mono<User>`
-- Remove `DiscordClient#getEventDispatcher`. Now available through `GatewayDiscordClient`
-- *Behavior change*: a single `EventDispatcher` publishes events from all shards connected during `login()` call
-- `DiscordClient#login` now returns `Mono<Gateway>` instead of `Mono<Void>`, see behavior change
-- Behavior change: `DiscordClient#login` completes when all shards have connected instead of completing when a shard disconnects
-- Many methods removed from `DiscordClientBuilder`
-- `setJacksonResourceProvider` -> `setJacksonResources`
+
+- `DiscordClientBuilder` changes:
+** Many methods removed from `DiscordClientBuilder` and placed under `GatewayBootstrap`, obtained by calling `DiscordClient#gateway()`
+** `setJacksonResourceProvider` -> `setJacksonResources`
+** Add `setDebugMode` to configure Reactor debug stacktraces (`true` by default)
+
+- `GatewayBootstrap`
+** New API targeted to build `GatewayDiscordClient` instances
+** Start by calling `DiscordClient#gateway()`
+** All shards created under it will share state and event dispatching location
+** To keep them separate, just instance a new `GatewayDiscordClient`
+** Configure joining shards by using `setShardCount` and `setShardFilter`
+** Begin the connecting process by calling `connect()` to get a `Mono<GatewayDiscordClient>`. It will be sent to you after Discord4J is able to connect to the Gateway (if `setAwaitAllShards` is false, default behavior), or after all joining shards connect (if `setAwaitAllShards` is true)
+** There is also `withConnection` and similar methods to obtained a transactional scoped `GatewayDiscordClient` that will release all resources on completion of the given `Function` (see javadocs for more details)
+** Coordinate login attempts across multiple JVMs by using `setShardCoordinator` (a sample `RSocketShardCoordinator` exists for a brokerless solution)
+** `setStoreService` was moved here and by default will wrap the detected `StoreService` with a shard-aware flavor that will cleanup entries by shard on invalidation
+** `setIdentifyOptions` was removed and split across `setInitialPresence` and `setResumeOptions`
+** `setInitialPresence` now takes a `Function<ShardInfo, Presence>`
+** `setResumeOptions` now takes a `Function<ShardInfo, SessionInfo>`
+** `setGatewayReactorResources` can be used to override the Reactor resources dedicated to the Gateway operations
+** `setVoiceReactorResources` does the same for Voice Gateway operations
+** `setPayloadReader`, `setPayloadWriter`, `setGatewayObserver` were moved here
+** `setReconnectOptions` (previously `RetryOptions`) was changed to be stateless  and can now be reused across multiple clients
+** Add `setDestroyHandler` to manage cleanup in case you want to reuse `EventDispatcher` or `StoreService` after `GatewayDiscordClient` disconnects.
+** `GatewayClientFactory` was removed as it can be now be used in a functional way within `connect(Function)`
+
+=== Changes to `discord4j-gateway`
+- New gateway implementation aligned with Reactor Netty 0.9 changes
+- Simplify close and reconnect procedures
+- Add more context to close and reconnect actions
+- Grouped all options used to commonly create a `GatewayClient` into a `GatewayOptions` object
+- `IdentifyOptions` made immutable, removed session-related fields and moved those to `SessionInfo` value class
+- New `ShardInfo` value class to group `(shardIndex, shardCount)` pair
+- `PayloadTransformer` signature change: now a `Flux<ByteBuf>` operator
+- `RateLimiterTransformer` deprecated, for removal
+- `GatewayException` to hold context information about a gateway error
+- Add resume states to `GatewayStateChange`
+- `ReconnectOptions` (formerly `RetryOptions`) is now immutable, split from the stateful `RetryContext`
+- `RetryContext` -> `ReconnectContext`
+
+=== Changes to `discord4j-rest`
+- Work in progress: `Rest*` classes that are facades to a given entity by ID
+- Very useful to avoid performing network requests while referencing a single entity by ID
+- Data can be queried by calling `getData()` on them
+- Add request ID to Context for `DiscordWebClient`
+- Migrate `GlobalRateLimiter` to reactive API
+
+=== Logger structure changes
+- Remove all loggers with shard id appended: tracing details like shard id, request id, are prepended to every log message, where possible
+- `discord4j.gateway.receiver` -> `discord4j.gateway.payload.inbound`
+- `discord4j.gateway.sender` -> `discord4j.gateway.payload.outbound`
