@@ -11,8 +11,7 @@ In addition, spawning Gateway connections is treated separately from `DiscordCli
 
 While this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `GatewayDiscordClient`, you are in control of what shards are connected to it. This enables you to more easily setup distributed architectures where certain actions are coordinated even across multiple JVMs.
 
-== Glossary
-See https://github.com/Discord4J/Discord4J/wiki/Glossary-(3.1)[glossary].
+For a more in-depth explanation of the classes introduced in v3.1 check the https://github.com/Discord4J/Discord4J/wiki/Glossary-(3.1)[glossary].
 
 === Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train. Please refer to their release notes for https://github.com/reactor/reactor-core/releases/tag/v3.3.0.RELEASE[reactor-core] and https://github.com/reactor/reactor-netty/releases/tag/v0.9.0.RELEASE[reactor-netty] as they include a range of improvements.
@@ -45,6 +44,53 @@ gateway.onDisconnect().block(); <4>
 <2> Acquire a synchronous handle on gateway connections, can be used to register events, get cached entities, etc.
 <3> Shortcut to `gateway.getEventDispatcher().on(ReadyEvent.class)`
 <4> To keep the `main` thread alive, await until disconnection occurs
+====
+
+You can also connect using a traditional `flatMap` or equivalent way:
+====
+[source,java]
+----
+DiscordClient client = DiscordClient.create(token);
+GatewayDiscordClient gateway = client.login().block();
+
+client.login()
+        .flatMap(gateway -> {
+            Flux<ReadyEvent> hello = gateway.on(ReadyEvent.class)
+                    .doOnNext(ready -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
+            
+            Flux<MessageCreateEvent> messages = gateway.on(MessageCreateEvent.class)
+                    .doOnNext(event -> System.out.println("> " + event.getMessage().getContent().orElse("")));
+            
+            return Mono.when(hello, messages); <1>
+        })
+        .block();
+
+gateway.onDisconnect().block(); <2>
+----
+<1> Can use `Mono.when` to await for the completion of multiple sequences
+<2> To keep the `main` thread alive, await until disconnection occurs
+====
+
+Although we have new API for that use case: `withGateway`
+====
+[source,java]
+----
+DiscordClient client = DiscordClient.create(token);
+GatewayDiscordClient gateway = client.login().block();
+
+client.withGateway(gateway -> {
+    Flux<ReadyEvent> hello = gateway.on(ReadyEvent.class)
+            .doOnNext(ready -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
+
+    Flux<MessageCreateEvent> messages = gateway.on(MessageCreateEvent.class)
+            .doOnNext(event -> System.out.println("> " + event.getMessage().getContent().orElse("")));
+
+    return Mono.when(hello, messages);
+}).block();
+
+gateway.onDisconnect().block(); <1>
+----
+<1> This call is still needed to avoid early termination of the main thread
 ====
 
 === Adding event listeners
