@@ -224,3 +224,6 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 - Remove all loggers with shard id appended: tracing details like shard id, request id, are prepended to every log message, where possible
 - `discord4j.gateway.receiver` -> `discord4j.gateway.payload.inbound`
 - `discord4j.gateway.sender` -> `discord4j.gateway.payload.outbound`
+
+=== Other changes
+- Remove `discord4j-command` module. We expect to provide an alternative once we're able to support it.
