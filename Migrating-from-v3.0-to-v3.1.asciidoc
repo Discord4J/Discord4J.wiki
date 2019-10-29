@@ -181,9 +181,9 @@ Core options for REST operations are set at `DiscordClientBuilder`, similar to v
 
 IMPORTANT: This feature is a work in progress during v3.1 Milestone stage
 
-Starting from v3.1, Discord4J allows you to access **REST entities**, which encapsulate a given Discord entity in terms of their identifiers, without querying the REST API until you require access to the data they represent. This is express across two kinds of classes:
+Starting from v3.1, Discord4J allows you to access **REST entities**, which encapsulate a given Discord entity in terms of their identifiers, without querying the REST API until you require access to the data they represent. This is expressed across two kinds of classes:
 
-- `RestEntity` provides a way to query the REST API for an specific entity.
+- `RestEntity` provides a way to query the REST API for a specific entity.
 - `EntityData` represents the JSON response from the REST API, it is obtained from `getData()` method in a given `RestEntity`.
 
 To retrieve these objects you should call methods in `DiscordClient`, obtained from calling `getClient().rest()` from most library objects, like `Event` and `Entity` instances.
@@ -207,7 +207,7 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 - *Behavior change*: a single `EventDispatcher` publishes events from all shards connected during `login()` call
 - `JacksonResourceProvider` -> `JacksonResources`
 - Remove `ClientConfig`. No current direct replacement
-- Remove `DiscordClient#getServiceMediator`. You can access `DiscordClient`-specific resources through `#getCoreResources`
+- Remove `DiscordClient#getServiceMediator`. You can access `DiscordClient`-related resources through `#getCoreResources`
 - Calling `getClient()` from most places now returns `GatewayDiscordClient`
 - REST only `DiscordClient` is returned from `getClient().rest()`
 - Remove `DiscordClient#getEventDispatcher`. Now available through `GatewayDiscordClient`
