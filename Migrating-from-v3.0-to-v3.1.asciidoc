@@ -113,9 +113,11 @@ Get a builder with `client.gateway()` and then call `setStoreService(service)`. 
 
 ==== Migrating from `setEventProcessor` and `setEventScheduler`
 A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
-- `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed.
-- `EventDispatcher.replayingWithTimeout(Duration)` that buffers and replays all events up to `Duration` maximum age.
-- `EventDispatcher.replayingWithSize(int)` that buffers and replays the latest events.
+
+* `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed.
+* `EventDispatcher.replayingWithTimeout(Duration)` that buffers and replays all events up to `Duration` maximum age.
+* `EventDispatcher.replayingWithSize(int)` that buffers and replays the latest events.
+
 To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
 
 ==== Migrating from `setGatewayClientFactory`
