@@ -109,7 +109,7 @@ Get a builder with `client.gateway()` and then call `setShardCount(n)` or `setSh
 Similar to above, call `setInitialPresence` which now takes a `Function<ShardInfo, Presence>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setShardCount`, `setShardFilter` and `setResumeOptions` depending on your use case.
 
 ==== Migrating from `setStoreService(service)`
-Get a builder with `client.gateway()` and then call `setStoreService(service)`. If you use `ShardingClientBuilder` before, Discord4J will automatically prepare your `StoreService` with shard invalidation capabilities.
+Get a builder with `client.gateway()` and then call `setStoreService(service)`. If you used `ShardingClientBuilder` before, Discord4J will automatically prepare your `StoreService` with shard invalidation capabilities.
 
 ==== Migrating from `setEventProcessor` and `setEventScheduler`
 A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
