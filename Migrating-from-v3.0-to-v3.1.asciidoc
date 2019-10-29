@@ -46,32 +46,7 @@ gateway.onDisconnect().block(); <4>
 <4> To keep the `main` thread alive, await until disconnection occurs
 ====
 
-You can also connect using a traditional `flatMap` or equivalent way:
-====
-[source,java]
-----
-DiscordClient client = DiscordClient.create(token);
-GatewayDiscordClient gateway = client.login().block();
-
-client.login()
-        .flatMap(gateway -> {
-            Flux<ReadyEvent> hello = gateway.on(ReadyEvent.class)
-                    .doOnNext(ready -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
-            
-            Flux<MessageCreateEvent> messages = gateway.on(MessageCreateEvent.class)
-                    .doOnNext(event -> System.out.println("> " + event.getMessage().getContent().orElse("")));
-            
-            return Mono.when(hello, messages); <1>
-        })
-        .block();
-
-gateway.onDisconnect().block(); <2>
-----
-<1> Can use `Mono.when` to await for the completion of multiple sequences
-<2> To keep the `main` thread alive, await until disconnection occurs
-====
-
-Although we have new API for that use case: `withGateway`
+You can also connect using a traditional `flatMap`, but if you're going this route we recommend the new `withGateway` API:
 ====
 [source,java]
 ----
@@ -85,12 +60,13 @@ client.withGateway(gateway -> {
     Flux<MessageCreateEvent> messages = gateway.on(MessageCreateEvent.class)
             .doOnNext(event -> System.out.println("> " + event.getMessage().getContent().orElse("")));
 
-    return Mono.when(hello, messages);
+    return Mono.when(hello, messages); <1>
 }).block();
 
-gateway.onDisconnect().block(); <1>
+gateway.onDisconnect().block(); <2>
 ----
-<1> This call is still needed to avoid early termination of the main thread
+<1> Can use `Mono.when` to await for the completion of multiple sequences
+<2> To keep the `main` thread alive, await until disconnection occurs
 ====
 
 === Adding event listeners
@@ -122,7 +98,40 @@ gateway.on(MessageCreateEvent.class,
 
 === Customizing bot features
 
-Most of the options you would previously set a the `DiscordClient` level in v3.0, are now located at `GatewayDiscordClient`. The following code displays the common options and its defaults:
+Discord4J v3.1 introduces a new architecture where a `GatewayBootstrap` creates a **shard group** that will share events and caches.
+
+Most of the options you would previously set at the `DiscordClientBuilder` or `ShardingClientBuilder` level in v3.0, are now located at `GatewayBootstrap`. This is a builder to establish gateway connections from a `DiscordClient` by calling `gateway()`.
+
+==== Migrating from `setShardCount(n)` or `setShardIndex(i)`
+Get a builder with `client.gateway()` and then call `setShardCount(n)` or `setShardFilter(shard -> shard.getIndex() == i)`
+
+==== Migrating from `setInitialPresence` or `setIdentifyOptions`
+Similar to above, call `setInitialPresence` which now takes a `Function<ShardInfo, Presence>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setShardCount`, `setShardFilter` and `setResumeOptions` depending on your use case.
+
+==== Migrating from `setStoreService(service)`
+Get a builder with `client.gateway()` and then call `setStoreService(service)`. If you use `ShardingClientBuilder` before, Discord4J will automatically prepare your `StoreService` with shard invalidation capabilities.
+
+==== Migrating from `setEventProcessor` and `setEventScheduler`
+A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
+- `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed.
+- `EventDispatcher.replayingWithTimeout(Duration)` that buffers and replays all events up to `Duration` maximum age.
+- `EventDispatcher.replayingWithSize(int)` that buffers and replays the latest events.
+To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
+
+==== Migrating from `setGatewayClientFactory`
+Use `connect(Function)` overload after calling `client.gateway()`.
+
+==== Migrating from `setRetryOptions`
+Use `setReconnectOptions` after calling `client.gateway()`.
+
+==== Migrating from `setGatewayObserver`
+Use `setGatewayObserver` after calling `client.gateway()`.
+
+==== Migrating from `setIdentifyLimiter`
+Discord4J v3.1 introduced a new API called `ShardCoordinator` which groups all options related to coordinating multiple shard identification. We supply `LocalShardCoordinator` by default and can be replaced by one that is capable of working with a distributed bot architecture.
+
+==== Migrating from `setVoiceConnectionScheduler`
+Use `setVoiceReactorResources` after calling `client.gateway()`. It takes a `ReactorResource` object that will replace the one set at the `DiscordClientBuilder` level only for voice. A similar override exists for gateway in `setGatewayReactorResources`.
 
 ==== Gateway options
 
