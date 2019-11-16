@@ -46,25 +46,6 @@ new ShardingClientBuilder(token)
 
 This section is a work in progress! 👷 🏗 
 
-⚠️ This is an advanced topic and currently under development. Expect continuous improvements for this use case across the `3.0.x` releases.
+This capability will target Discord4J v3.1 to consolidate all coordination components require to operate an architecture like the following:
 
-Coordinating multiple shards across JVM instances is possible if you are aware of:
-- API rate limits
-- Gateway login limits
-- Store access (if you're looking to perform operations across all guilds)
-
-To achieve this, you must override individual properties when building a `DiscordClient`, for example:
-
-```java
-new DiscordClientBuilder(token)
-		.setShardIndex(0)
-		.setShardCount(10)
-		.setGatewayLimiter(/* Provide a distributed rate limiter for IDENTIFY requests */)
-		.setStoreService(/* Provide a shared store, like stores-redis project */)
-		.setRouterFactory(/* Provide a distributed Router instance */)
-		.build()
-		.login()
-		.block();
-```
-
-More details will follow, along with example implementations. Stay in touch!
+![](https://github.com/Discord4J/meta/blob/master/distributed-discord4j-bot.svg)
