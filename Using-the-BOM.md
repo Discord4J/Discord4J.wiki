@@ -1,4 +1,4 @@
-Discord4J v3 uses a BOM or Bill of Material as a way to coordinate dependencies that work well together, therefore providing faster and safer ways to migrate across versions.
+Discord4J v3 uses a BOM or Bill of Materials as a way to coordinate dependencies that work well together, therefore providing faster and safer ways to migrate across versions.
 
 # Usage
 
@@ -39,21 +39,11 @@ Then you are able to add dependencies just like normal ones, but without specify
 
 ## Gradle
 
-Gradle has no support for BOM models natively, so we recommend you use the [gradle-dependency-management](https://github.com/spring-gradle-plugins/dependency-management-plugin) plugin. Check the link to grab the latest version of the plugin. Add it to your **build.gradle** file:
+Add the following to your **build.gradle** file to import the BOM, making sure replacing the version with the one you wish to use:
 
 ```groovy
-plugins {
-    id "io.spring.dependency-management" version "1.0.7.RELEASE" 
-}
-```
-
-Then import the BOM, make sure replacing the version with the one you wish to use:
-
-```groovy
-dependencyManagement {
-    imports {
-        mavenBom "com.discord4j:bom:3.x.x"
-    }
+dependencies {
+    implementation platform("com.discord4j:bom:3.x.x")
 }
 ```
 
@@ -83,10 +73,6 @@ You can also use SNAPSHOT and development builds from Jitpack with this BOM. You
         <id>jitpack.io</id>
         <url>https://jitpack.io</url>
     </repository>
-    <repository>
-        <id>staging</id>
-        <url>https://oss.sonatype.org/content/repositories/staging</url>
-    </repository>
 </repositories>
 ```
 
@@ -95,7 +81,7 @@ You can also use SNAPSHOT and development builds from Jitpack with this BOM. You
 ```groovy
 repositories {
     // This repository is for SNAPSHOTs
-    maven { url 'https://oss.sonatype.org/content/repositories/staging' }
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
     // This repository is for pulling dependencies from Jitpack
     maven { url 'https://jitpack.io' }
     // This repository is for releases
