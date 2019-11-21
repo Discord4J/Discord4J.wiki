@@ -129,7 +129,7 @@ GatewayDiscordClient client = DiscordClient.create(bot.getToken())
 
 ### Event dispatching
 1. Use `GatewayDiscordClient::on` to attach a subscriber to receive all events for that type.
-1. If you heavily relied upon `@EventSubscriber` from v2 you can use `[EventSubscriberAdapter](https://gist.github.com/quanticc/57ca056ace9c557dc2303ef1e6549253)` in the following way:
+1. If you heavily relied upon `@EventSubscriber` from v2 you can use [`EventSubscriberAdapter`](https://gist.github.com/quanticc/57ca056ace9c557dc2303ef1e6549253) in the following way:
 ```java
 GatewayDiscordClient client = DiscordClient.create(token).login().block();
 EventSubscriberAdapter adapter = new EventSubscriberAdapter() {
@@ -145,7 +145,7 @@ client.on(Event.class)
     
 gateway.onDisconnect().block(); // we should block until it disconnects
 ```
-Since `@EventSubscriber` was removed you can use that pattern, overriding the methods you wish to get notified. There is also a reactive alternative `[ReactiveEventAdapter](https://gist.github.com/quanticc/b9c04f16ffdd925b845e3d4851fb10bd)` you can use in a similar fashion.
+Since `@EventSubscriber` was removed you can use that pattern, overriding the methods you wish to get notified. There is also a reactive alternative [`ReactiveEventAdapter`](https://gist.github.com/quanticc/b9c04f16ffdd925b845e3d4851fb10bd) you can use in a similar fashion.
 1. If you previously used `IListener<E>` you can also migrate it to `EventSubscriberAdapter`
 1. Events now live under the `discord4j.core.event` package.
 1. `ReconnectSuccessEvent` -> `ReconnectEvent`
