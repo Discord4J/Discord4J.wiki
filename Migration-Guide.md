@@ -129,7 +129,7 @@ GatewayDiscordClient client = DiscordClient.create(bot.getToken())
 
 ### Event dispatching
 1. Use `GatewayDiscordClient::on` to attach a subscriber to receive all events for that type.
-1. If you heavily relied upon `@EventSubscriber` from v2 you can use [`EventSubscriberAdapter`](https://gist.github.com/quanticc/57ca056ace9c557dc2303ef1e6549253) in the following way:
+1. If you heavily relied upon `@EventSubscriber` from v2 you can create an [`EventSubscriberAdapter`](https://gist.github.com/quanticc/57ca056ace9c557dc2303ef1e6549253) class yourself and use it in the following way:
 ```java
 GatewayDiscordClient client = DiscordClient.create(token).login().block();
 EventSubscriberAdapter adapter = new EventSubscriberAdapter() {
