@@ -16,7 +16,7 @@ For a more in-depth explanation of the classes introduced in v3.1 check the http
 === Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train. Please refer to their release notes for https://github.com/reactor/reactor-core/releases/tag/v3.3.0.RELEASE[reactor-core] and https://github.com/reactor/reactor-netty/releases/tag/v0.9.0.RELEASE[reactor-netty] as they include a range of improvements.
 
-==== Snapshots
+==== Using latest snapshots in Gradle
 ====
 [source,groovy]
 ----
@@ -28,6 +28,30 @@ repositories {
 dependencies {
   implementation 'com.discord4j:discord4j-core:3.1.0-SNAPSHOT'
 }
+----
+====
+
+==== Using latest snapshots in Maven
+====
+[source,xml]
+----
+<repositories>
+    <repository>
+        <id>oss.sonatype.org-snapshot</id>
+        <url>http://oss.sonatype.org/content/repositories/snapshots</url>
+        <snapshots>
+            <enabled>true</enabled>
+        </snapshots>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.discord4j</groupId>
+        <artifactId>discord4j-core</artifactId>
+        <version>3.1.0-SNAPSHOT</version>
+    </dependency>
+</dependencies>
 ----
 ====
 
