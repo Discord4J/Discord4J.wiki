@@ -58,10 +58,10 @@ gateway.onDisconnect().block(); <4>
 <1> Shortcut to `new DiscordClientBuilder(token).build()`
 <2> Acquire a synchronous handle on gateway connections, can be used to register events, get cached entities, etc.
 <3> Shortcut to `gateway.getEventDispatcher().on(ReadyEvent.class)`
-<4> To keep the `main` thread alive, await until disconnection occurs
+<4> To keep the `main` thread alive, await until bot disconnects through `logout()`
 ====
 
-You can also connect using a traditional `flatMap`, but if you're going this route we recommend the new `withGateway` API:
+You can also connect using a traditional `flatMap` style, but if you're going this route we recommend the new `withGateway` API:
 ====
 [source,java]
 ----
@@ -81,12 +81,12 @@ client.withGateway(gateway -> {
 gateway.onDisconnect().block(); <2>
 ----
 <1> Can use `Mono.when` to await for the completion of multiple sequences
-<2> To keep the `main` thread alive, await until disconnection occurs
+<2> To keep the `main` thread alive, await until bot disconnects through `logout()`
 ====
 
 === Adding event listeners
 
-Access to the `EventDispatcher` is through `GatewayDiscordClient`. Calling `#getEventDispatcher()` is optional as a couple of `.on(...)` methods have been added to `GatewayDiscordClient`.
+Access to the `EventDispatcher` is through `GatewayDiscordClient`. Calling `#getEventDispatcher()` is optional as shortcut `.on(...)` methods have been added to it.
 
 ====
 [source,java]
@@ -118,7 +118,14 @@ Discord4J v3.1 introduces a new architecture where a `GatewayBootstrap` creates 
 Most of the options you would previously set at the `DiscordClientBuilder` or `ShardingClientBuilder` level in v3.0, are now located at `GatewayBootstrap`. This is a builder to establish gateway connections from a `DiscordClient` by calling `gateway()`.
 
 ==== Migrating from `setShardCount(n)` or `setShardIndex(i)`
-Get a builder with `client.gateway()` and then call `setShardCount(n)` or `setShardFilter(shard -> shard.getIndex() == i)`
+Get a builder with `client.gateway()` and then call `setSharding(ShardingStrategy)`. Creating a `ShardingStrategy` can be done using the following factories:
+* `ShardingStrategy.recommended()` will provide the recommended amount of shards and include all of them in the group
+* `ShardingStrategy.fixed(n)` will use the given `shardCount` and include all shards `0..N` in the group
+* `ShardingStrategy.single()` will use a simple `[0,1]` configuration, useful for starting and for more advanced distributed bot architectures
+You can also customize the strategy using `ShardingStrategy.builder()` allowing you to configure:
+* Total count of shards parameter through `count`
+* Shards identified to the Gateway using `indexes`
+* Can be also combined with `filter` to connect a subset of shards
 
 ==== Migrating from `setInitialPresence` or `setIdentifyOptions`
 Similar to above, call `setInitialPresence` which now takes a `Function<ShardInfo, Presence>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setShardCount`, `setShardFilter` and `setResumeOptions` depending on your use case.
@@ -129,17 +136,17 @@ Get a builder with `client.gateway()` and then call `setStoreService(service)`. 
 ==== Migrating from `setEventProcessor` and `setEventScheduler`
 A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
 
-* `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed.
+* `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed. This is the recommended approach and identical to the one used in v3.0.
 * `EventDispatcher.replayingWithTimeout(Duration)` that buffers and replays all events up to `Duration` maximum age.
 * `EventDispatcher.replayingWithSize(int)` that buffers and replays the latest events.
 
 To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
 
 ==== Migrating from `setGatewayClientFactory`
-Use `connect(Function)` overload after calling `client.gateway()`.
+Use `connect(Function)` overload after calling `client.gateway()`. Used to build distributed bot architectures.
 
 ==== Migrating from `setRetryOptions`
-Use `setReconnectOptions` after calling `client.gateway()`.
+Use `setReconnectOptions` after calling `client.gateway()`. By default D4J will always attempt to reconnect using an exponential backoff with jitter strategy.
 
 ==== Migrating from `setGatewayObserver`
 Use `setGatewayObserver` after calling `client.gateway()`.
@@ -160,22 +167,20 @@ Gateway options are set in `GatewayBootstrap`. You can obtain one by calling `ga
 DiscordClient client = DiscordClient.create(token);
 GatewayDiscordClient gateway = client.gateway()
         .setInitialPresence(shard -> Presence.online()) <1>
-        .setShardFilter(shard -> true) <2>
-        .setShardCount(GatewayBootstrap.RECOMMENDED_SHARD_COUNT) <3>
-        .setShardCoordinator(new LocalShardCoordinator()) <4>
-        .setAwaitConnections(true) <5>
-        .setStoreService(new JdkStoreService()) <6>
-        .setEventDispatcher(EventDispatcher.buffering()) <7>
+        .setSharding(ShardingStrategy.recommended()) <2>
+        .setShardCoordinator(new LocalShardCoordinator()) <3>
+        .setAwaitConnections(true) <4>
+        .setStoreService(new JdkStoreService()) <5>
+        .setEventDispatcher(EventDispatcher.buffering()) <6>
         .connect()
         .block();
 ----
 <1> Set the initial presence depending on the shard.
-<2> Determine whether a given shard should connect under this `GatewayDiscordClient`.
-<3> Shard count to be used while identifying, or `RECOMMENDED_SHARD_COUNT` to use a value recommended by the Discord API.
-<4> Allows coordinating shard login across multiple instances.
-<5> Configures whether you want to obtain `GatewayDiscordClient` once the connection process begins or await until all shards have connected.
-<6> Configure the backing store.
-<7> Configure the event dispatcher model.
+<2> Sharding policy used by this shard group builder.
+<3> Allows coordinating shard login across multiple instances.
+<4> Configures whether you want to obtain `GatewayDiscordClient` once the connection process begins or await until all shards have connected.
+<5> Configure the backing store.
+<6> Configure the event dispatcher model.
 ====
 
 ==== Core options
@@ -212,9 +217,6 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 === Additions to the `core` module
 - `ReactorResources` to group `HttpClient` and `Scheduler` setup
 - `CoreResources` to group all resources used by `DiscordClient`
-
-=== Changes to build files
-- Add RSocket as test dependency (example `RSocketShardCoordinator`)
 
 === Changes to `discord4j-core`
 - `DiscordClient#login` now returns `Mono<GatewayDiscordClient>` instead of `Mono<Void>`, see behavior changes
@@ -256,7 +258,7 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 ** Start by calling `DiscordClient#gateway()`
 ** All shards created under it will share state and event dispatching location
 ** To keep them separate, just instance a new `GatewayDiscordClient`
-** Configure joining shards by using `setShardCount` and `setShardFilter`
+** Configure joining shards by using `setSharding`
 ** Begin the connecting process by calling `connect()` to get a `Mono<GatewayDiscordClient>`. It will be sent to you after Discord4J is able to connect to the Gateway (if `setAwaitAllShards` is false, default behavior), or after all joining shards connect (if `setAwaitAllShards` is true)
 ** There is also `withConnection` and similar methods to obtained a transactional scoped `GatewayDiscordClient` that will release all resources on completion of the given `Function` (see javadocs for more details)
 ** Coordinate login attempts across multiple JVMs by using `setShardCoordinator` (a sample `RSocketShardCoordinator` exists for a brokerless solution)
