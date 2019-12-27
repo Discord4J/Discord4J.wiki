@@ -16,6 +16,21 @@ For a more in-depth explanation of the classes introduced in v3.1 check the http
 === Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train. Please refer to their release notes for https://github.com/reactor/reactor-core/releases/tag/v3.3.0.RELEASE[reactor-core] and https://github.com/reactor/reactor-netty/releases/tag/v0.9.0.RELEASE[reactor-netty] as they include a range of improvements.
 
+==== Snapshots
+====
+[source,groovy]
+----
+repositories {
+  maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
+  mavenCentral()
+}
+
+dependencies {
+  implementation 'com.discord4j:discord4j-core:3.1.0-SNAPSHOT'
+}
+----
+====
+
 Notable changes for a Discord4J environment:
 
 - Reactor now includes a `boundedElastic` Scheduler that caps the number of threads. It should help for cases when you do blocking operations whilst keeping a limit on the amount of threads created.
