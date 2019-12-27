@@ -143,10 +143,13 @@ Most of the options you would previously set at the `DiscordClientBuilder` or `S
 
 ==== Migrating from `setShardCount(n)` or `setShardIndex(i)`
 Get a builder with `client.gateway()` and then call `setSharding(ShardingStrategy)`. Creating a `ShardingStrategy` can be done using the following factories:
+
 * `ShardingStrategy.recommended()` will provide the recommended amount of shards and include all of them in the group
 * `ShardingStrategy.fixed(n)` will use the given `shardCount` and include all shards `0..N` in the group
 * `ShardingStrategy.single()` will use a simple `[0,1]` configuration, useful for starting and for more advanced distributed bot architectures
+
 You can also customize the strategy using `ShardingStrategy.builder()` allowing you to configure:
+
 * Total count of shards parameter through `count`
 * Shards identified to the Gateway using `indexes`
 * Can be also combined with `filter` to connect a subset of shards
