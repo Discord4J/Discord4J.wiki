@@ -146,7 +146,7 @@ Get a builder with `client.gateway()` and then call `setSharding(ShardingStrateg
 
 * `ShardingStrategy.recommended()` will provide the recommended amount of shards and include all of them in the group
 * `ShardingStrategy.fixed(n)` will use the given `shardCount` and include all shards `0..N` in the group
-* `ShardingStrategy.single()` will use a simple `[0,1]` configuration, useful for starting and for more advanced distributed bot architectures
+* `ShardingStrategy.single()` will use a simple `[0,1]` configuration, for small bots and also https://github.com/Discord4J/connect[distributed bot architectures]
 
 You can also customize the strategy using `ShardingStrategy.builder()` allowing you to configure:
 
