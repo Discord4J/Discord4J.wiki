@@ -63,6 +63,10 @@ SLF4J Simple is a basic implementation that outputs INFO and higher logging dire
 </configuration>
 ```
 
+### Log4J2
+
+[Log4J2](https://logging.apache.org/log4j/2.x/) can also work with Discord4J using a SLF4J adapter. To use it please add [log4j-slf4j18-impl](https://search.maven.org/artifact/org.apache.logging.log4j/log4j-slf4j18-impl/2.13.0/jar) as dependency.
+
 ## Available loggers
 Discord4J has a logger structure that differs from v2, where you can tweak at the logger level the verbosity you prefer.
 
