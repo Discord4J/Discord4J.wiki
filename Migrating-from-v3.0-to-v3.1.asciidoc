@@ -286,7 +286,7 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 ** All shards created under it will share state and event dispatching location
 ** To keep them separate, just instance a new `GatewayDiscordClient`
 ** Configure joining shards by using `setSharding`
-** Begin the connecting process by calling `connect()` to get a `Mono<GatewayDiscordClient>`. It will be sent to you after Discord4J is able to connect to the Gateway (if `setAwaitAllShards` is false, default behavior), or after all joining shards connect (if `setAwaitAllShards` is true)
+** Begin the connecting process by calling `connect()` to get a `Mono<GatewayDiscordClient>`. It will be sent to you after Discord4J is able to connect to the Gateway (if `setAwaitConnections` is false, default behavior), or after all joining shards connect (if `setAwaitConnections` is true)
 ** There is also `withConnection` and similar methods to obtained a transactional scoped `GatewayDiscordClient` that will release all resources on completion of the given `Function` (see javadocs for more details)
 ** Coordinate login attempts across multiple JVMs by using `setShardCoordinator` (a sample `RSocketShardCoordinator` exists for a brokerless solution)
 ** `setStoreService` was moved here and by default will wrap the detected `StoreService` with a shard-aware flavor that will cleanup entries by shard on invalidation
