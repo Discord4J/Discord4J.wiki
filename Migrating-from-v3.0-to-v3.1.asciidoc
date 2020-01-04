@@ -247,7 +247,7 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 
 === Changes to `discord4j-core`
 - `DiscordClient#login` now returns `Mono<GatewayDiscordClient>` instead of `Mono<Void>`, see behavior changes
-- *Behavior change*: `DiscordClient#login` completes on connection instead of completing on disconnection. It can be further configured through `DiscordClient#gateway().setAwaitAllShards(true)` to complete after all shards have connected.
+- *Behavior change*: `DiscordClient#login` completes on connection instead of completing on disconnection. It can be further configured through `DiscordClient#gateway().setAwaitConnections(true)` to complete after all shards have connected.
 - *Behavior change*: a single `EventDispatcher` publishes events from all shards connected during `login()` call
 - `JacksonResourceProvider` -> `JacksonResources`
 - Remove `ClientConfig`. No current direct replacement
