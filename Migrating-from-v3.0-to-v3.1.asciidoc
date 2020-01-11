@@ -90,8 +90,6 @@ You can also connect using a traditional `flatMap` style, but if you're going th
 [source,java]
 ----
 DiscordClient client = DiscordClient.create(token);
-GatewayDiscordClient gateway = client.login().block();
-
 client.withGateway(gateway -> {
     Flux<ReadyEvent> hello = gateway.on(ReadyEvent.class)
             .doOnNext(ready -> System.out.println("Logged in as " + ready.getSelf().getUsername()));
