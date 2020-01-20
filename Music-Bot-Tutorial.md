@@ -1,3 +1,6 @@
+## About this document
+This tutorial is up to date with **Discord4J v3.0.x**. Feel free to provide feedback on it in our [Discord Server](https://discord.gg/NxGAeCY) or through a [GitHub issue](https://github.com/Discord4J/Discord4J/issues/new/choose).
+
 ## Introduction
 One of the most common, and almost necessary, features for any Discord bot is the ability to playback music. This tutorial will provide an in-depth guide on how to create a music bot from scratch using Discord4J (and [LavaPlayer](https://github.com/sedmelluq/lavaplayer)).
 
