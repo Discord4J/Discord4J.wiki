@@ -98,12 +98,10 @@ client.withGateway(gateway -> {
             .doOnNext(event -> System.out.println("> " + event.getMessage().getContent().orElse("")));
 
     return Mono.when(hello, messages); <1>
-}).block();
-
-gateway.onDisconnect().block(); <2>
+}).block(); <2>
 ----
 <1> Can use `Mono.when` to await for the completion of multiple sequences
-<2> To keep the `main` thread alive, await until bot disconnects through `logout()`
+<2> Blocking here establishes the connections and waits until the bot logs out.
 ====
 
 === Adding event listeners
