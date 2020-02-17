@@ -111,6 +111,7 @@ Access to the `EventDispatcher` is through `GatewayDiscordClient`. Calling `#get
 ====
 [source,java]
 ----
+// Alternative 1
 gateway.on(MessageCreateEvent.class)
         .map(MessageCreateEvent::getMessage)
         .filter(msg -> msg.getContent().map("!ping"::equals).orElse(false))
@@ -119,6 +120,7 @@ gateway.on(MessageCreateEvent.class)
                 .onErrorResume(t -> Mono.empty())) <1>
         .subscribe();
 
+// Alternative 2
 gateway.on(MessageCreateEvent.class,
         event -> Mono.just(event.getMessage())
                 .filter(message -> message.getContent().map("!ping"::equals).orElse(false))
@@ -151,7 +153,7 @@ You can also customize the strategy using `ShardingStrategy.builder()` allowing 
 * Can be also combined with `filter` to connect a subset of shards
 
 ==== Migrating from `setInitialPresence` or `setIdentifyOptions`
-Similar to above, call `setInitialPresence` which now takes a `Function<ShardInfo, Presence>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setShardCount`, `setShardFilter` and `setResumeOptions` depending on your use case.
+Similar to above, call `setInitialPresence` which now takes a `Function<ShardInfo, Presence>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setSharding` and `setResumeOptions` depending on your use case.
 
 ==== Migrating from `setStoreService(service)`
 Get a builder with `client.gateway()` and then call `setStoreService(service)`. If you used `ShardingClientBuilder` before, Discord4J will automatically prepare your `StoreService` with shard invalidation capabilities.
