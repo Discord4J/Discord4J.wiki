@@ -103,17 +103,13 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 
 #### `onErrorContinue`
 
-⚠️ This only works **on supporting operators**: `flatMap`, `map` and `filter`, among others according to their javadocs.
+⚠️ This only works **on supporting operators**: `flatMap`, `map` and `filter`, among others according to their javadocs. This operator goes beyond the Reactive Streams spec and uses the Reactor Context to work, therefore it is prone to issues when combining it with unsupporting operators. Only use this operator if you understand the consequences or you're familiar with how Reactor Context works.
 
 Applying `onErrorContinue` on a `Flux` will change the default behavior of treating errors as terminal events to discarding erroring elements and keeping the same sequence active.
 
-✔️ Great for API requests if you want drop the erroring value. Be aware this means that a resulting `Mono` will become empty.
-
-✔️ Great for `EventDispatcher` sequences if you don't use other `onError*` methods, as you'll apply a catch-all way to keep your sequence alive and not miss events.
-
 If an error occurs, _supporting operators_ will look for the continue strategy flag before reaching other operators.
 
-Around `Mono` sequences, we generally recommend sticking with resuming if you already use it, unless you want a catch-all behavior that can override other `onError*` calls.
+Around `Mono` sequences, **we generally recommend sticking with resuming if you already use it**, unless you want a catch-all behavior that can override other `onError*` calls.
 
 👷 🏗 TODO: Include examples
 
