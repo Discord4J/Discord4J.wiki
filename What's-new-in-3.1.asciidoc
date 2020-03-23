@@ -1,0 +1,105 @@
+:toc:
+:toclevels: 1
+
+---
+
+IMPORTANT: This document is a work in progress 🚧 
+
+= Introduction
+
+Welcome to this next major release in Discord4J, a reactive wrapper library for the Discord REST API and real-time Bot Gateway with voice capabilities.
+
+After a year of feedback from users since releasing v3.0, we derived a series of changes to provide and support more use cases and bot architectures. While some of its changes could make their way into following v3.0 minor releases, some involved deeper design work that ultimately affected the present releases in terms of binary and behavior changes.
+
+In addition, since Discord is an evolving platform, some of its changes also have impact in the type structure that makes it difficult to implement every change in minor releases. As such, a new major release is the opportunity to include all of these changes and prepare the library structure for future additions more rapidly.
+
+== Maintenance mode for v3.0
+
+After v3.1.0 releases, only bugfixes will be accepted in the 3.0.x branch.
+
+= Architectural changes
+
+== DiscordClient is split from Gateway actions
+
+== Shard group creates a GatewayDiscordClient
+
+== One EventDispatcher publishes for a shard group
+
+== Caches are shared across a shard group
+
+= Behavior changes
+
+== Login completes on connect instead of disconnect
+
+== Improve handling of Gateway disconnections
+
+= API changes
+
+== Signature changes
+
+=== Login returns `Mono<GatewayDiscordClient>`
+
+=== PayloadTransformer
+It is now a `Flux<ByteBuf>` operator.
+
+=== IdentifyOptions
+It is made immutable, removed session-related fields and moved those to `SessionInfo` value class.
+
+=== GlobalRateLimiter
+Migrate to reactive API.
+
+== New types
+
+=== ReactorResources
+
+=== StateView
+
+=== ShardCoordinator
+
+=== ShardInfo
+New `ShardInfo` value class to group `(shardIndex, shardCount)` pair
+
+=== SessionInfo
+
+=== REST-only entities
+
+=== GatewayOptions
+
+== Moved types
+
+=== Permission and PermissionSet
+
+== Renamed types
+
+=== JacksonResources
+
+=== CoreResources
+
+=== ReconnectOptions
+Formerly `RetryOptions`, it is now immutable, split from the stateful `RetryContext`
+
+=== ReconnectContext
+Formerly `RetryContext`.
+
+== Removed types
+
+=== ClientConfig
+
+=== ServiceMediator
+
+=== GatewayClientFactory
+`GatewayClientFactory` was removed as it can be now be used in a functional way within `GatewayBootstrap::connect(Function)`.
+
+=== RateLimiterTransformer
+
+== Additions
+
+=== Event::getShardInfo
+
+=== GatewayStateChange
+Add resume states to `GatewayStateChange`.
+
+== Renames
+
+== Removals
+
