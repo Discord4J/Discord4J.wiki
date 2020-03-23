@@ -9,7 +9,7 @@ IMPORTANT: This document is a work in progress 🚧
 
 Welcome to this next major release in Discord4J, a reactive wrapper library for the Discord REST API and real-time Bot Gateway with voice capabilities.
 
-After a year of feedback from users since releasing v3.0, we derived a series of changes to provide and support more use cases and bot architectures. While some of these changes could make their way into following v3.0 minor releases, some involved deeper design work that ultimately affected the present releases in terms of binary and behavior changes.
+After a year of feedback from users since releasing v3.0, we derived a series of changes to provide and support more use cases and bot architectures. While some of these changes could make their way into following v3.0 minor releases, some involved deeper design work that would have an impact on present releases in terms of binary and behavior changes.
 
 In addition, since Discord is an evolving platform, some of its changes also have impact in the type structure that makes it difficult to implement every change in minor releases. As such, a new major release is the opportunity to include all of these changes and prepare the library structure for future additions more rapidly.
 
