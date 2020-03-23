@@ -1,12 +1,11 @@
 :toc:
 
-= Migration Guide
+= Before you start
 
 IMPORTANT: This document is a work in progress 🚧 
 
 This document is meant to help you migrate your application to Discord4J 3.1 if you're already on 3.0. If not, please check our link:Migration-Guide[guide] first.
 
-== Before you start
 Discord4J is transitioning to a new architecture where users are able to work with the library REST capabilities separately from real-time Gateway operations in an easier way than before.
 
 In addition, spawning Gateway connections is treated separately from `DiscordClient`, allowing users to have all joining shards publish events and entities to a single location, removing the need of using separate classes for handling multiple shards in a single process.
@@ -15,12 +14,12 @@ While this means that a single `EventDispatcher` and `StateHolder` are shared ac
 
 For a more in-depth explanation of the classes introduced in v3.1 check the https://github.com/Discord4J/Discord4J/wiki/Glossary-(3.1)[glossary].
 
-=== Updating dependencies
+== Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train (https://github.com/reactor/reactor-core[Reactor Core] 3.3.x and https://github.com/reactor/reactor-netty[Reactor Netty] 0.9.x).
 
 One important change in Reactor is the addition of the `Schedulers.boundedElastic()` scheduler that caps the number of threads. It should help for cases when you do blocking operations whilst keeping a limit on the amount of threads created.
 
-==== Using latest snapshots in Gradle
+=== Using latest snapshots in Gradle
 ====
 [source,groovy]
 ----
@@ -35,7 +34,7 @@ dependencies {
 ----
 ====
 
-==== Using latest snapshots in Maven
+=== Using latest snapshots in Maven
 ====
 [source,xml]
 ----
@@ -59,7 +58,7 @@ dependencies {
 ----
 ====
 
-== Quick migration
+= Quick migration
 
 Most notable change from v3.0 to v3.1 is the behavior of the `login()` method. We feel that the method makes most sense if it returns a `Mono` that completes as login is completed, and to return a handle for the underlying gateway connections.
 
@@ -89,9 +88,9 @@ DiscordClientBuilder.create(System.getenv("token"))
 ----
 ====
 
-== Discord4J Features
+= Discord4J Features
 
-=== Connecting to the Gateway
+== Connecting to the Gateway
 We added convenience methods to `DiscordClient`, namely static `DiscordClient.builder(token)` and `DiscordClient.create(token)` to quickly get started.
 
 To connect using the default options:
@@ -131,7 +130,7 @@ client.withGateway(gateway -> {
 <2> Blocking here establishes the connections and waits until the bot logs out.
 ====
 
-=== Adding event listeners
+== Adding event listeners
 
 Access to the `EventDispatcher` is through `GatewayDiscordClient`. Calling `#getEventDispatcher()` is optional as shortcut `.on(...)` methods have been added to it.
 
@@ -160,13 +159,13 @@ gateway.on(MessageCreateEvent.class,
 <2> Error handling provided for you within the `event -> { ... }` block
 ====
 
-=== Customizing Gateway features
+== Customizing Gateway features
 
 Discord4J v3.1 introduces a new architecture where a `GatewayBootstrap` creates a **shard group** that will share events and caches.
 
 Most of the options you would previously set at the `DiscordClientBuilder` or `ShardingClientBuilder` level in v3.0, are now located at `GatewayBootstrap`. This is a builder to establish gateway connections from a `DiscordClient` by calling `gateway()`.
 
-==== Migrating from `setShardCount(n)` or `setShardIndex(i)`
+=== Migrating from `setShardCount(n)` or `setShardIndex(i)`
 Get a builder with `client.gateway()` and then call `setSharding(ShardingStrategy)`. Creating a `ShardingStrategy` can be done using the following factories:
 
 * `ShardingStrategy.recommended()` will provide the recommended amount of shards and include all of them in the group
@@ -179,13 +178,13 @@ You can also customize the strategy using `ShardingStrategy.builder()` allowing 
 * Shards identified to the Gateway using `indexes`
 * Can be also combined with `filter` to connect a subset of shards
 
-==== Migrating from `setInitialPresence` or `setIdentifyOptions`
+=== Migrating from `setInitialPresence` or `setIdentifyOptions`
 Similar to above, call `setInitialStatus` which now takes a `Function<ShardInfo, StatusUpdate>`. `IdentifyOptions` cannot be set directly now and you'll have to use a mix of `setSharding` and `setResumeOptions` depending on your use case.
 
-==== Migrating from `setStoreService(service)`
+=== Migrating from `setStoreService(service)`
 Get a builder with `client.gateway()` and then call `setStoreService(service)`. If you used `ShardingClientBuilder` before, Discord4J will automatically prepare your `StoreService` with shard invalidation capabilities.
 
-==== Migrating from `setEventProcessor` and `setEventScheduler`
+=== Migrating from `setEventProcessor` and `setEventScheduler`
 A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
 
 * `EventDispatcher.buffering()` that keeps a buffer of all events until the first subscriber has subscribed. This is the recommended approach and identical to the one used in v3.0.
@@ -194,22 +193,22 @@ A new interface `EventDispatcher` is added to more easily customize both options
 
 To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
 
-==== Migrating from `setGatewayClientFactory`
+=== Migrating from `setGatewayClientFactory`
 Use `connect(Function)` overload after calling `client.gateway()`. Used to build distributed bot architectures.
 
-==== Migrating from `setRetryOptions`
+=== Migrating from `setRetryOptions`
 Use `setReconnectOptions` after calling `client.gateway()`. By default D4J will always attempt to reconnect using an exponential backoff with jitter strategy.
 
-==== Migrating from `setGatewayObserver`
+=== Migrating from `setGatewayObserver`
 Use `setGatewayObserver` after calling `client.gateway()`.
 
-==== Migrating from `setIdentifyLimiter`
+=== Migrating from `setIdentifyLimiter`
 Discord4J v3.1 introduced a new API called `ShardCoordinator` which groups all options related to coordinating multiple shard identification. We supply `LocalShardCoordinator` by default and can be replaced by one that is capable of working with a distributed bot architecture.
 
-==== Migrating from `setVoiceConnectionScheduler`
+=== Migrating from `setVoiceConnectionScheduler`
 Use `setVoiceReactorResources` after calling `client.gateway()`. It takes a `ReactorResource` object that will replace the one set at the `DiscordClientBuilder` level only for voice. A similar override exists for gateway in `setGatewayReactorResources`.
 
-==== Gateway options
+=== Gateway options
 
 Gateway options are set in `GatewayBootstrap`. You can obtain one by calling `gateway()` from `DiscordClient`.
 
@@ -235,7 +234,7 @@ GatewayDiscordClient gateway = client.gateway()
 <6> Configure the event dispatcher model.
 ====
 
-=== Customizing REST features
+== Customizing REST features
 
 Core options for REST operations are set at `DiscordClientBuilder` before building a `DiscordClient`, similar to v3.0. These core resources can later by retrieved through `DiscordClient::getCoreResources()` or `GatewayDiscordClient::getCoreResources()` methods.
 
@@ -263,7 +262,7 @@ DiscordClient.builder(System.getenv("token")) <1>
 <6> Can customize how the REST client handles response codes under given scenarios.
 ====
 
-=== Requesting Discord entities
+== Requesting Discord entities
 
 Starting from v3.1, Discord4J allows you to access **REST entities**, which identifies a given Discord entity in terms of their key parameters, without querying the REST API until you require access to the data they represent. This is expressed across two kinds of classes:
 
@@ -282,10 +281,10 @@ To retrieve these objects you should call methods in `DiscordClient`, obtained f
 
 Once you acquire one of these objects, you can perform API methods without querying the contents. Alternative, you can perform an API request to get its content through `getData()` and will return a `Mono<XYZData>`.
 
-==== Get cached entities
+=== Get cached entities
 
 To obtain cached entities you can use the same methods as in v3.0: `getXYZById(Snowflake)` from within `GatewayDiscordClient`. These methods will fallback to a REST API request if they are not found in cache. If this is not desired you can use the alternative methods `getXYZ(Snowflake)` which return an empty `Mono` if they are not present in cache.
 
-=== Logging
+== Logging
 
 Logger structure has changed for v3.1, reducing the amount of loggers used and adding contextual information regarding gateway ID, shard ID, request bucket and request ID.
