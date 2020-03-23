@@ -32,3 +32,12 @@ StateHolder::
 
 EventDispatcher::
     The same component as in v3.0, it publishes Gateway events to the user. In v3.1 the events are coming from all shards so a single instance is enough for a `GatewayDiscordClient`.
+
+ReactorResources::
+    Encapsulates Reactor Netty HttpClient and Scheduler for blocking and timed tasks, can be customized.
+
+JacksonResources::
+    Jackson ObjectMapper configured specifically for Discord4J, can be customized.
+
+RouterFactory::
+    Factory to create a `Router` which performs REST API requests. Can be customized to coordinate multiple instances.
