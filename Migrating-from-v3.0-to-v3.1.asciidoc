@@ -1,3 +1,5 @@
+:toc:
+
 = Migration Guide
 
 IMPORTANT: This document is a work in progress 🚧 
