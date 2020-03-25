@@ -92,7 +92,7 @@ DiscordClientBuilder.create(System.getenv("token"))
 
 As you could have noticed, another important change is the return type of the `Message::getContent()` method. Starting from v3.1 this method will return `String` instead of `Optional<String>`. This means that to directly migrate you now have to wrap `message.getContent()` like this: `Optional.of(message.getContent())`
 
-If the IDE warns you after using the above model, is because we can convert it to a more idiomatic reactive sequence, where all signals and errors are wired together instead of calling `.subscribe()` within a reactive pipeline. This can be transformed into:
+If the IDE warns you when calling `subscribe`, it's because the sequences could be wired together instead of calling `.subscribe()` within a reactive pipeline. To remove them you can transform the code into:
 
 ====
 [source,java]
