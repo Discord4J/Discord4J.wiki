@@ -225,7 +225,7 @@ A new interface `EventDispatcher` is added to more easily customize both options
 To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
 
 === Migrating from `setGatewayClientFactory`
-Use `connect(Function)` overload after calling `client.gateway()`. Used to build distributed bot architectures.
+Use `login(Function)` overload after calling `client.gateway()`. Used to build distributed bot architectures.
 
 === Migrating from `setRetryOptions`
 Use `setReconnectOptions` after calling `client.gateway()`. By default D4J will always attempt to reconnect using an exponential backoff with jitter strategy.
@@ -254,7 +254,7 @@ GatewayDiscordClient gateway = client.gateway()
         .setAwaitConnections(true) <4>
         .setStoreService(new JdkStoreService()) <5>
         .setEventDispatcher(EventDispatcher.buffering()) <6>
-        .connect()
+        .login()
         .block();
 ----
 <1> Set the initial presence depending on the shard.
@@ -281,7 +281,7 @@ DiscordClient.builder(System.getenv("token")) <1>
     .onClientResponse(ResponseFunction.emptyIfNotFound()) <6>
     .build()
     .gateway()
-    .connect()
+    .login()
     .onDisconnect()
     .block();
 ----
@@ -300,22 +300,42 @@ Starting from v3.1, Discord4J allows you to access **REST entities**, which iden
 * `RestEntity` classes provide a way to query the REST API for a specific entity. They are located in the `discord4j.rest.entity` package.
 * `EntityData` classes represent a JSON response encapsulated in an immutable object. They are located in the `discord4j.discordjson.json` package.
 
-==== Get or create REST entities
+==== Creating REST entities
 
 Here are the multiple locations you can get a REST entity from:
 
-* Any of the `getXYZById()` methods in `DiscordClient` or `GatewayDiscordClient::rest()` and you'll get a `RestXYZ` class
-* Create them directly by ID: `RestXYZ.create(123456789012345L)`
+* Replace "Entity" in the following examples with the one you're looking for: Channel, Emoji, Guild, Invite, Member, Message, Role, User, Webhook.
+* Any of the `getEntityById()` methods in `DiscordClient` or `GatewayDiscordClient::rest()` and you'll get a `RestEntity` class
+* Create them directly by ID: `RestEntity.create(123456789012345L)`
 
 The classes available are: `RestChannel`, `RestEmoji`, `RestGuild`, `RestInvite`, `RestMember`, `RestMessage`, `RestRole`, `RestUser` and `RestWebhook`
 
 To retrieve these objects you should call methods in `DiscordClient`, obtained from calling `getClient().rest()` from most library objects, like `Event` and `Entity` instances.
 
-Once you acquire one of these objects, you can perform API methods without querying the contents. Alternative, you can perform an API request to get its content through `getData()` and will return a `Mono<XYZData>`.
+Once you acquire one of these objects, you can perform API methods without querying the contents. Alternative, you can perform an API request to get its content through `getData()` and will return a `Mono<EntityData>`.
 
-=== Get cached entities
+=== Fetching entities
 
-To obtain cached entities you can use the same methods as in v3.0: `getXYZById(Snowflake)` from within `GatewayDiscordClient`. These methods will fallback to a REST API request if they are not found in cache. If this is not desired you can use the alternative methods `getXYZ(Snowflake)` which return an empty `Mono` if they are not present in cache.
+To obtain cached entities you can use the same methods as in v3.0: `getEntityById(Snowflake)` from within `GatewayDiscordClient`. These methods will fallback to a REST API request if they are not found in cache.
+
+Starting from v3.1 you can customize how these entities are fetched, using the **EntityRetrievalStrategy**. This is configured when bootstrapping a Gateway group:
+
+====
+[source,java]
+----
+GatewayDiscordClient gateway = discordClient.gateway()
+        .setEntityRetrievalStrategy(EntityRetrievalStrategy.STORE) // <1>
+        .login()
+        .block();
+----
+<1> Only retrieve entities from store by default
+====
+
+The following strategies are available:
+
+* `EntityRetrievalStrategy.STORE` to only fetch from the Store (cache) and therefore return empty if a request entity is missing.
+* `EntityRetrievalStrategy.REST` to fetch from REST directly, without attempting to hit the Store.
+* `EntityRetrievalStrategy.STORE_FALLBACK_REST` to use the default setting from v3.0, which is attempting to hit the Store and if it's missed, fall back to a REST API call.
 
 == Logging
 
