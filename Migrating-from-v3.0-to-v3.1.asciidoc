@@ -206,7 +206,7 @@ Get a builder with `client.gateway()` and then call `setSharding(ShardingStrateg
 You can also customize the strategy using `ShardingStrategy.builder()` allowing you to configure:
 
 * Total count of shards parameter through `count`
-* Shards identified to the Gateway using `indexes`
+* Shards identified to the Gateway using `indices`
 * Can be also combined with `filter` to connect a subset of shards
 
 === Migrating from `setInitialPresence` or `setIdentifyOptions`
