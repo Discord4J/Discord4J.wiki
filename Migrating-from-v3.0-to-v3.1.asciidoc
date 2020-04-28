@@ -255,7 +255,7 @@ DiscordClient client = DiscordClient.create(token);
 GatewayDiscordClient gateway = client.gateway()
         .setInitialStatus(shard -> Presence.online()) <1>
         .setSharding(ShardingStrategy.recommended()) <2>
-        .setShardCoordinator(new LocalShardCoordinator()) <3>
+        .setShardCoordinator(LocalShardCoordinator.create()) <3>
         .setAwaitConnections(true) <4>
         .setStoreService(new JdkStoreService()) <5>
         .setEventDispatcher(EventDispatcher.buffering()) <6>
