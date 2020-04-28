@@ -71,7 +71,7 @@ All Reactor resources used by Discord4J can be configured, across REST, Gateway 
 
 == Guild member request behavior
 
-Allow providing a custom `MemberRequestFilter` to control more explicitly which and when member requests should be automatically issued. Check `GatewayBootstrap::setMemberRequestFilter`.
+Allow providing a custom `MemberRequestFilter` to more explicitly control member requests should be automatically issued. Check `GatewayBootstrap::setMemberRequestFilter`.
 
 == On-demand guild member request (lazy loading)
 
