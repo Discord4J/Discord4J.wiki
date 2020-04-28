@@ -3,8 +3,6 @@
 
 ---
 
-IMPORTANT: This document is a work in progress 🚧 
-
 = Introduction
 
 Welcome to this next major release in Discord4J, a reactive wrapper library for the Discord REST API and real-time Bot Gateway with voice capabilities.
@@ -37,7 +35,7 @@ Since an array of configurations exist, we decided to orient the creating of `Ga
 
 Building a shard group creates a context that aggregates payloads from joining Gateway connections, publishing `Event` instances to a single `EventDispatcher`, simplifying managing a sharded bot within a process.
 
-`Event` instances are now aware of the shard they were created for this reason.
+For this reason, `Event` instances are now aware of the shard they were created by.
 
 == Caches are shared across a shard group
 
@@ -49,7 +47,89 @@ Since Gateway updates are processed within a shard group, Stores, our entity cac
 
 An important change in this major update is the change of the `login()` method existing in `DiscordClient`. We feel that the method makes most sense if it returns a `Mono` that *completes as login succeeds*, instead of logout, and to return a `GatewayDiscordClient` handle for the underlying gateway connections.
 
+= New features
+
+== Gateway intents support
+
+Add support to establish Gateway connections using the Intent system, reducing the inbound event load on your bot. See `GatewayBootstrap::setEnabledIntents` or `GatewayBootstrap::setDisabledIntents`
+
+== Wait until Gateway connections are ready
+
+Allow customizing the behavior whether a `GatewayDiscordClient` should be obtained immediately (similar to v3.0 behavior) or to wait until all shards in the group have connected (Discord "READY" status). Check `GatewayBootstrap::setAwaitConnections`
+
+== Custom EventDispatcher
+
+Allow changing the `EventDispatcher` implementation for event handling. Check the class for builders and factories.
+
+== Entity retrieval strategy
+
+Allow modifying the behavior of the `getXById` methods in `GatewayDiscordClient`. By default, like in v3.0, if a requested entity is not present in the `Store`, a REST API request is made. Since this might not be desired, you can globally change the behavior at `GatewayBootstrap::setEntityRetrievalStrategy` or per-call through `GatewayDiscordClient::withRetrievalStrategy`.
+
+== Custom Reactor resources used by REST, Gateway and Voice
+
+All Reactor resources used by Discord4J can be configured, across REST, Gateway and Voice operations. You can now control almost every aspect of Discord4J threading model.
+
+== Guild member request behavior
+
+Allow providing a custom `MemberRequestFilter` to control more explicitly which and when member requests should be automatically issued. Check `GatewayBootstrap::setMemberRequestFilter`.
+
+== On-demand guild member request (lazy loading)
+
+Add methods to directly request for guild members, such as `GatewayDiscordClient::requestMembers`.
+
+== REST-only entities
+
+Allow working with Discord4J without an active Gateway connection. Just create a `DiscordClient` and perform calls through the `getXById` methods to use REST API directly.
+
+You can also obtain a "REST entity" which wraps a particular entity with its ID (no actual data) and can be used to perform actions without unneeded API requests. These are available directly through one of the entity types supported: `RestChannel`, `RestEmoji`, `RestGuild`, `RestInvite`, `RestMember`, `RestMessage`, `RestRole`, `RestUser`, `RestWebhook`. 
+
+Obtaining a `RestClient` can be done through `GatewayDiscordClient::rest` or any `DiscordClient` instance, capable of directly querying the API or creating such REST entities.
+
+== Normalized internal data representation
+
+A large effort was made into converging our many internal data structures into a more maintainable approach. We decided to use Immutables library to model the Discord domain through `Data` classes. All are created with a `Builder` that can simplify their usage when interacting with some API, particularly through REST-only entities.
+
+== ShardCoordinator abstraction
+
+A new abstraction was created to support coordination of Gateway IDENTIFY requests across multiple processes.
+
+== More sharding configurations supported
+
+A builder to configure how a shard group creates shards is available through `ShardingStrategy` and can be set at `GatewayBootstrap`. The total shard count can be fixed or used as recommended by Discord, connect specific shards by index and also support a sharding factor value or "very large bot sharding system".
+
+== Improved rate limiting implementations
+
+Provide a new approach to rate limit which increases throughput without locking structures. This is used across all of Discord4J: REST request queue, REST global rate limiter, Gateway identify limit and Gateway outbound limit.
+
+== Custom Max missed heartbeat ACK
+
+Re-add a setting from v2 to help dealing with connection instability by avoiding detecting zombie connections too early.
+
+== Custom Voice Gateway connection factory
+
+IMPORTANT: This item is a work in progress 🚧 
+
+Provide new API to customize Voice operations and tasks, in an effort to help integrating it with other tools and frameworks.
+
+== Custom Gateway invalidation strategy
+
+Allow customizing the actions that should occur on the entity cache on shard invalidation (non-resumable disconnections)
+
+== Custom Gateway destroy handler
+
+Allow customizing the actions that should occur when logging out a shard group from the Gateway.
+
+== Custom Gateway to Event mapping
+
+Allow customizing how are `Event` instances created from the Gateway updates, potentially enriching or disabling some of the original handling.
+
+== Custom or extend Gateway configuration
+
+Provide access to the low-level `GatewayClient` configuration, allowing extension for custom `GatewayClient` factories. This is particularly useful to create distributed bot architectures.
+
 = API changes
+
+IMPORTANT: This section is a work in progress 🚧 
 
 == Signature changes
 
@@ -104,7 +184,7 @@ Formerly `RetryContext`.
 === ServiceMediator
 
 === GatewayClientFactory
-`GatewayClientFactory` was removed as it can be now be used in a functional way within `GatewayBootstrap::connect(Function)`.
+`GatewayClientFactory` was removed as it can be now be used in a functional way within `GatewayBootstrap::login(Function)`.
 
 === RateLimiterTransformer
 
