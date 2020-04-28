@@ -101,7 +101,7 @@ A builder to configure how a shard group creates shards is available through `Sh
 
 Provide a new approach to rate limit which increases throughput without locking structures. This is used across all of Discord4J: REST request queue, REST global rate limiter, Gateway identify limit and Gateway outbound limit.
 
-== Custom Max missed heartbeat ACK
+== Custom max missed heartbeat ACK
 
 Re-add a setting from v2 to help dealing with connection instability by avoiding detecting zombie connections too early.
 
