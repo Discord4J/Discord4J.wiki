@@ -12,9 +12,9 @@ The recommended way to get Discord4J is to use a build automation tool like [Mav
 * [Eclipse / Maven](http://www.vogella.com/tutorials/EclipseMaven/article.html)
 * [Eclipse / Gradle](http://www.vogella.com/tutorials/EclipseGradle/article.html)
 
-Latest version (replace VERSION below with this one)
-* v3.0.x line (latest stable): [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.0.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
-* v3.1.x line (latest pre-release): [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+#### Replace VERSION below with one of these
+* Latest stable (v3.0.x) [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.0.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+* Latest pre-release (v3.1.x) [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
 
 ### Maven
 ```xml
