@@ -103,7 +103,7 @@ Provide a new approach to rate limit which increases throughput without locking 
 
 == Custom max missed heartbeat ACK
 
-Re-add a setting from v2 to help dealing with connection instability by avoiding detecting zombie connections too early.
+Bring back a setting from v2 to help dealing with connection instability by avoiding detecting zombie connections too early.
 
 == Custom Voice Gateway connection factory
 
