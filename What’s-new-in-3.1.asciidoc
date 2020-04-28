@@ -21,17 +21,33 @@ After v3.1.0 releases, only bugfixes will be accepted in the 3.0.x branch.
 
 == DiscordClient is split from Gateway actions
 
+In order to support more use cases, such as bots that don't use the Gateway to perform some actions, components related to REST API operations are now structurally separated from the Gateway operations.
+
+This means a `DiscordClient` no longer gives you access to the Store abstraction for cached entities from the Gateway and is now used to spawn Gateway connections and operating the REST API directly.
+
+Moving forward, the new `GatewayDiscordClient` represents the place to fetch and work with Gateway-based entities.
+
 == Shard group creates a GatewayDiscordClient
+
+One of the main goals for this release is to lay the groundwork to build distributed bot architectures, a model where bot components are split across multiple processes.
+
+Since an array of configurations exist, we decided to orient the creating of `GatewayDiscordClient` towards "shard groups" that encapsulate caches and events around an arbitrary number of shards. A brand new `GatewayBootstrap` API provides creating simple, sharded, monolithic or distributed bots from a single place.
 
 == One EventDispatcher publishes for a shard group
 
+Building a shard group creates a context that aggregates payloads from joining Gateway connections, publishing `Event` instances to a single `EventDispatcher`, simplifying managing a sharded bot within a process.
+
+`Event` instances are now aware of the shard they were created for this reason.
+
 == Caches are shared across a shard group
+
+Since Gateway updates are processed within a shard group, Stores, our entity cache abstraction, are created once per group. This eases management for single-process sharded bots.
 
 = Behavior changes
 
 == Login completes on connect instead of disconnect
 
-== Improve handling of Gateway disconnections
+An important change in this major update is the change of the `login()` method existing in `DiscordClient`. We feel that the method makes most sense if it returns a `Mono` that *completes as login succeeds*, instead of logout, and to return a `GatewayDiscordClient` handle for the underlying gateway connections.
 
 = API changes
 
