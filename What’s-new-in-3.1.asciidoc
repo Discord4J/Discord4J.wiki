@@ -87,11 +87,11 @@ Obtaining a `RestClient` can be done through `GatewayDiscordClient::rest` or any
 
 == Normalized internal data representation
 
-A large effort was made into converging our many internal data structures into a more maintainable approach. We decided to use Immutables library to model the Discord domain through `Data` classes. All are created with a `Builder` that can simplify their usage when interacting with some API, particularly through REST-only entities.
+A large effort is made into converging our many internal data structures into a more maintainable approach. We decide to use Immutables library to model the Discord domain through `Data` classes. All are created with a `Builder` that can simplify their usage when interacting with some API, particularly through REST-only entities.
 
 == ShardCoordinator abstraction
 
-A new abstraction was created to support coordination of Gateway IDENTIFY requests across multiple processes.
+A new abstraction is created to support coordination of Gateway IDENTIFY requests across multiple processes.
 
 == More sharding configurations supported
 
