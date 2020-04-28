@@ -29,7 +29,7 @@ Moving forward, the new `GatewayDiscordClient` represents the place to fetch and
 
 One of the main goals for this release is to lay the groundwork to build distributed bot architectures, a model where bot components are split across multiple processes.
 
-Since an array of configurations exist, we decided to orient the creating of `GatewayDiscordClient` towards "shard groups" that encapsulate caches and events around an arbitrary number of shards. A brand new `GatewayBootstrap` API provides creating simple, sharded, monolithic or distributed bots from a single place.
+Since an array of configurations exist, we decided to orient the creation of `GatewayDiscordClient` towards "shard groups" that encapsulate caches and events around an arbitrary number of shards. A brand new `GatewayBootstrap` API provides creating simple, sharded, monolithic or distributed bots from a single place.
 
 == One EventDispatcher publishes for a shard group
 
