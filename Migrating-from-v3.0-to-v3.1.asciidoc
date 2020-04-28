@@ -348,4 +348,4 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 
 == Advanced features
 
-For more detailed list of changes and migration notes, please check link:What`'`s-new-in-v3.1[What's new in v3.1].
+For more detailed list of changes and migration notes, please check link:What\'s-new-in-v3.1[What's new in v3.1].
