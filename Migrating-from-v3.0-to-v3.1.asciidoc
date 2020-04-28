@@ -14,7 +14,7 @@ In addition, spawning Gateway connections is treated separately from `DiscordCli
 
 While this means that a single `EventDispatcher` and `StateHolder` are shared across all shards controlled by a single `GatewayDiscordClient`, you are in control of what shards are connected to it (`DiscordClient` + Gateway capabilities = `GatewayDiscordClient`). This enables you to more easily setup distributed architectures where certain actions are coordinated even across multiple JVMs.
 
-For a more in-depth explanation of the classes introduced in v3.1 check the https://github.com/Discord4J/Discord4J/wiki/Glossary-(3.1)[glossary].
+For a more in-depth explanation of the classes introduced in v3.1 check the link:Glossary-(v3.1)[glossary].
 
 == Updating dependencies
 Discord4J v3.1 depends on Reactor Dysprosium release train (https://github.com/reactor/reactor-core[Reactor Core] 3.3.x and https://github.com/reactor/reactor-netty[Reactor Netty] 0.9.x).
@@ -348,4 +348,4 @@ Logger structure has changed for v3.1, reducing the amount of loggers used and a
 
 == Advanced features
 
-For more detailed list of changes and migration notes, please check link:What's-new-in-3.1[What's new in 3.1]
+For more detailed list of changes and migration notes, please check link:What`'`s-new-in-v3.1[What's new in v3.1].
