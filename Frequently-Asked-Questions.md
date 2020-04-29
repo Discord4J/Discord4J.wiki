@@ -29,3 +29,59 @@ In general, Discord4J uses the least specific type of channel it can. For exampl
 "What the heck is a Mono?"
 
 Discord4J uses a library called Reactor to facilitate reactive programming in Java. Both the concepts and the library itself can be intimidating at first. As this is a very broad topic, we have split off this documentation into other pages and defer to Reactor docs. Please see our [Reactive (Reactor) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial) and the awesome [Reactor Reference Guide](https://projectreactor.io/docs/core/release/reference/).
+
+# I'm getting java.lang.NoSuchMethodError: io.netty...
+
+If you're trying to build a Minecraft plugin with Discord4J, you'll have a conflict with the netty version Minecraft server and Discord4J provide. Discord4J uses newer netty methods that don't exist in Minecraft's version, therefore you must use a technique called "Shading" to make your plugin ship the latest netty.
+
+This can be achieved through Maven or Gradle
+
+## Maven
+
+Use [maven-shade-plugin](https://rmannibucau.metawerx.net/post/mavens-shade-plugin-source-relocation).
+
+```xml
+<!-- pom.xml -->
+<plugin>
+  <groupId>org.apache.maven.plugins</groupId>
+  <artifactId>maven-shade-plugin</artifactId>
+  <version>3.2.3</version>
+  <executions>
+    <execution>
+      <phase>package</phase>
+      <goals>
+        <goal>shade</goal>
+      </goals>
+      <configuration>
+        <relocations>
+          <relocation>
+            <pattern>io.netty</pattern>
+            <shadedPattern>shaded.io.netty</shadedPattern>
+          </relocation>
+        </relocations>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
+```
+
+## Gradle
+
+Use [gradle-shadow-plugin](https://imperceptiblethoughts.com/shadow/getting-started/).
+
+```groovy
+// build.gradle
+plugins {
+  id 'com.github.johnrengelman.shadow' version '5.2.0'
+  id 'java'
+}
+
+// ...
+
+// Relocating a Package
+shadowJar {
+   relocate 'io.netty', 'shaded.io.netty'
+}
+```
+
+If you have any issues regarding this process, feel free to get in touch with us in our [![Support Server Invite](https://img.shields.io/discord/208023865127862272.svg?color=7289da&label=Discord4J&logo=discord&style=flat-square)](https://discord.gg/NxGAeCY)
