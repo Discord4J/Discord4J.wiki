@@ -32,7 +32,7 @@ Discord4J uses a library called Reactor to facilitate reactive programming in Ja
 
 # I'm getting java.lang.NoSuchMethodError: io.netty...
 
-If you're trying to build a Minecraft plugin with Discord4J, you'll have a conflict with the netty version Minecraft server and Discord4J provide. Discord4J uses newer netty methods that don't exist in Minecraft's version, therefore you must use a technique called "Shading" to make your plugin ship the latest netty.
+If you're trying to build a Minecraft plugin with Discord4J, you'll have a conflict with the netty version both provide. Discord4J uses newer netty methods that don't exist in Minecraft's version, therefore you must use a technique called "Shading" to make your plugin ship the latest netty.
 
 This can be achieved through Maven or Gradle
 
