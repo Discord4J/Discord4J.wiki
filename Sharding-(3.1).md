@@ -57,7 +57,7 @@ DiscordClient.create(System.getenv("token"))
 ```java
 DiscordClient.create(System.getenv("token"))
         .gateway()
-        .setEnabledIntents(...)
+        .setStoreService(...)
         .setSharding(shardingStrategy)
         .withGateway(client -> { ... })
         .block();
@@ -89,12 +89,14 @@ ShardCoordinator coordinator = LocalShardCoordinator.create();
 
 GatewayDiscordClient firstGroup = sharedClient.gateway()
         .setSharding(first)
+        .setEnabledIntents(...)
         .setShardCoordinator(coordinator)
         .login()
         .block();
 
 GatewayDiscordClient secondGroup = sharedClient.gateway()
         .setSharding(second)
+        .setEnabledIntents(...)
         .setShardCoordinator(coordinator)
         .login()
         .block();
