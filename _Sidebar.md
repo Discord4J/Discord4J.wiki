@@ -25,5 +25,5 @@
 * [Reactor Javadocs](https://projectreactor.io/docs/core/release/api/)
 * [Reactor Reference Guide](https://projectreactor.io/docs/core/release/reference/)
 ## Incubating 🚧
-* [What's new in 3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
-* [Migrating from 3.0 to 3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
+* [What's new in v3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
+* [Migrating from v3.0 to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
