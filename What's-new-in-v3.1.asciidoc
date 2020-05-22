@@ -161,12 +161,17 @@ getChannel now returns a Mono<TextChannel> instead of Mono<MessageChannel>.
 
 == New types
 
+=== Color
+Our own color class to avoid a java.desktop module dependency.
+
 === ReactorResources
 A place to customize many Reactor related options.
 
 === StateView
+A read-only view for the entity cache (store) contents.
 
 === ShardCoordinator
+New class to group shard operations across JVM boundaries.
 
 === ShardInfo
 New class to group shard index and count.
@@ -178,6 +183,7 @@ New class to group sessionId and sequence.
 Introduce types related to rest module operations.
 
 === GatewayOptions
+Refactored all parameters used by DefaultGatewayClient and extracted them to this new class.
 
 === DispatchEventMapper
 Allow customizing the process in which Gateway payloads are processed and converted into Events.
@@ -191,6 +197,9 @@ Allow customizing the process in which Gateway payloads are processed and conver
 Moved from `discord4j.core.object.util` to `discord4j.common.util`
 
 === Permission and PermissionSet
+Moved from `discord4j.core.object.util` to `discord4j.rest.util`
+
+=== Image
 Moved from `discord4j.core.object.util` to `discord4j.rest.util`
 
 === Possible
@@ -214,7 +223,8 @@ Shard information can now be obtained from each `Event`.
 
 === ServiceMediator
 State and resources held by this class were relocated to appropriate components:
-* GatewayClients are now located in GatewayClientGroup which is accessible from a GatewayDiscordClient
+
+* GatewayClient are now located in GatewayClientGroup which is accessible from a GatewayDiscordClient
 * RestClient is now the parent class of DiscordClient so methods can be called directly from it
 * StateHolder is now available at GatewayResources, accessible from GatewayDiscordClient
 * EventDispatcher is accessible from GatewayDiscordClient
