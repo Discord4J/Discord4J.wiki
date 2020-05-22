@@ -133,46 +133,76 @@ IMPORTANT: This section is a work in progress 🚧
 
 == Signature changes
 
-=== Login returns `Mono<GatewayDiscordClient>`
+=== DiscordClient
+* Login returns `Mono<GatewayDiscordClient>` and emits on Gateway connection instead of disconnection.
+* Can only be created from factory methods.
+* Methods that retrieved entities like `getGuildById` now return REST-only entities. If you want to keep the old behavior, create a `GatewayDiscordClient` through one of the login methods.
+
+=== DiscordClientBuilder
+* Methods that configured Gateway-specific options were moved to `GatewayBootstrap`.
 
 === PayloadTransformer
 It is now a `Flux<ByteBuf>` operator.
 
 === IdentifyOptions
-It is made immutable, removed session-related fields and moved those to `SessionInfo` value class.
+Constructor made private. This class was also made immutable with a rich set of methods to customize more options.
 
 === GlobalRateLimiter
 Migrate to reactive API.
 
+=== CloseException
+Method `getReason` now returns Optional. In addition, improved `toString()` method and added `getContext()`. A related class `CloseStatus` also had its `getReason` method changed in the same way.
+
+=== ReadyEvent
+getTrace now returns a List<String>.
+
+=== MessageBulkDeleteEvent
+getChannel now returns a Mono<TextChannel> instead of Mono<MessageChannel>.
+
 == New types
 
 === ReactorResources
+A place to customize many Reactor related options.
 
 === StateView
 
 === ShardCoordinator
 
 === ShardInfo
-New `ShardInfo` value class to group `(shardIndex, shardCount)` pair
+New class to group shard index and count.
 
 === SessionInfo
+New class to group sessionId and sequence.
 
 === REST-only entities
+Introduce types related to rest module operations.
 
 === GatewayOptions
 
+=== DispatchEventMapper
+Allow customizing the process in which Gateway payloads are processed and converted into Events.
+
+=== Events
+* New event: ReactionRemoveEmojiEvent
+
 == Moved types
 
+=== Snowflake
+Moved from `discord4j.core.object.util` to `discord4j.common.util`
+
 === Permission and PermissionSet
+Moved from `discord4j.core.object.util` to `discord4j.rest.util`
+
+=== Possible
+Moved to the discord-json project which is now a dependency of discord4j-common.
 
 == Renamed types
 
 === JacksonResources
-
-=== CoreResources
+Formerly JacksonResourceProvider.
 
 === ReconnectOptions
-Formerly `RetryOptions`, it is now immutable, split from the stateful `RetryContext`
+Formerly `RetryOptions`, it is now immutable, split from the stateful `ReconnectContext`
 
 === ReconnectContext
 Formerly `RetryContext`.
@@ -180,22 +210,39 @@ Formerly `RetryContext`.
 == Removed types
 
 === ClientConfig
+Shard information can now be obtained from each `Event`.
 
 === ServiceMediator
+State and resources held by this class were relocated to appropriate components:
+* GatewayClients are now located in GatewayClientGroup which is accessible from a GatewayDiscordClient
+* RestClient is now the parent class of DiscordClient so methods can be called directly from it
+* StateHolder is now available at GatewayResources, accessible from GatewayDiscordClient
+* EventDispatcher is accessible from GatewayDiscordClient
+* VoiceClient was replaced by a VoiceConnectionRegistry, a far more powerful alternative, accessible from GatewayDiscordClient
 
 === GatewayClientFactory
 `GatewayClientFactory` was removed as it can be now be used in a functional way within `GatewayBootstrap::login(Function)`.
 
 === RateLimiterTransformer
 
+=== RateLimiter
+Removed interface, along with SimpleBucket, as part of the rate limiting implementations rework.
+
 == Additions
 
-=== Event::getShardInfo
+=== Event
+Add getShardInfo.
 
 === GatewayStateChange
 Add resume states to `GatewayStateChange`.
 
+=== MemberChunkEvent
+Add new methods related to chunk index, count, etc.
+
 == Renames
 
 == Removals
+
+=== DiscordClientBuilder
+* No longer possible to set debug mode. Use the reactor-debug-agent or `Hooks.onOperatorDebug()` at the start of your application if you wish to retain this capability.
 
