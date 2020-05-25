@@ -49,6 +49,8 @@ For a more exhaustive list, please look at <<API changes>>.
 
 We moved the `discord4j.core.object.util.Snowflake` type to `discord4j.common.util.Snowflake` in order to support all modules across the Discord4J project using it. We feel it is a great abstraction to handle IDs and the primary token of addressing particular Discord entities across the lifetime of your application.
 
+Other types affected by module promotion: `Image`, `Permission`, `PermissionSet`. See <<Moved types>>.
+
 = Behavior changes
 
 == Login completes on connect instead of disconnect
