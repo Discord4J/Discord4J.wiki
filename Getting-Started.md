@@ -4,7 +4,7 @@ This is your Getting Started guide for Discord4J version 3!
 
 Take a look at our [Migration Guide for v2.x](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v2.x-to-v3.1)
 
-## Planning to upgrade from 3.0 to 3.1?
+## Planning to upgrade from v3.0 to v3.1?
 
 Take a look at our [Migration Guide for v3.0](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1).
 
