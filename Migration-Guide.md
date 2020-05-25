@@ -1,3 +1,6 @@
+# ⚠️ Deprecated since 2020-05-24
+Further updates to this migration guide are here: https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v2.x-to-v3.1
+
 ## Introduction
 Discord4J v3 is a completely different programming paradigm compared to v2. Rather than it being focused around synchronous, blocking invocations; everything is handled in an asynchronous, reactive context. The API has also been completely refactored, allowing D4J to provide a much cleaner, richer, consistent, and flexible approach to bot development.
 
