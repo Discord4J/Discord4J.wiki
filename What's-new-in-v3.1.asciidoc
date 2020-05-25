@@ -23,7 +23,7 @@ In order to support more use cases, such as bots that don't use the Gateway to p
 
 This means a `DiscordClient` no longer gives you access to the Store abstraction for cached entities from the Gateway and is now used to spawn Gateway connections and operating the REST API directly.
 
-Moving forward, the new `GatewayDiscordClient` represents the place to fetch and work with Gateway-based entities.
+Moving forward, the new `GatewayDiscordClient` represents the place to fetch and work with Gateway-based entities. You now acquire this instance every time to subscribe to `DiscordClient::login` or `GatewayBootstrap::login` after creating it with `DiscordClient::gateway`.
 
 == Shard group creates a GatewayDiscordClient
 
@@ -40,6 +40,14 @@ For this reason, `Event` instances are now aware of the shard they were created 
 == Caches are shared across a shard group
 
 Since Gateway updates are processed within a shard group, Stores, our entity cache abstraction, are created once per group. This eases management for single-process sharded bots.
+
+= Important API changes
+
+For a more exhaustive list, please look at <<API changes>>.
+
+== Promote `Snowflake` class to common module
+
+We moved the `discord4j.core.object.util.Snowflake` type to `discord4j.common.util.Snowflake` in order to support all modules across the Discord4J project using it. We feel it is a great abstraction to handle IDs and the primary token of addressing particular Discord entities across the lifetime of your application.
 
 = Behavior changes
 
@@ -95,7 +103,7 @@ A new abstraction is created to support coordination of Gateway IDENTIFY request
 
 == More sharding configurations supported
 
-A builder to configure how a shard group creates shards is available through `ShardingStrategy` and can be set at `GatewayBootstrap`. The total shard count can be fixed or used as recommended by Discord, connect specific shards by index and also support a sharding factor value or "very large bot sharding system".
+A builder to configure how a shard group creates shards is available through `ShardingStrategy` and can be set at `GatewayBootstrap`. The total shard count can be fixed or used as recommended by Discord, connect specific shards by index and also support a sharding concurrency value or "very large bot sharding system".
 
 == Improved rate limiting implementations
 
@@ -106,8 +114,6 @@ Provide a new approach to rate limit which increases throughput without locking 
 Bring back a setting from v2 to help dealing with connection instability by avoiding detecting zombie connections too early.
 
 == Custom Voice Gateway connection factory
-
-IMPORTANT: This item is a work in progress 🚧 
 
 Provide new API to customize Voice operations and tasks, in an effort to help integrating it with other tools and frameworks.
 
@@ -128,8 +134,6 @@ Allow customizing how are `Event` instances created from the Gateway updates, po
 Provide access to the low-level `GatewayClient` configuration, allowing extension for custom `GatewayClient` factories. This is particularly useful to create distributed bot architectures.
 
 = API changes
-
-IMPORTANT: This section is a work in progress 🚧 
 
 == Signature changes
 
