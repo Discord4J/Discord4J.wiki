@@ -101,7 +101,7 @@ Now that IntelliJ is configured for Maven with Discord4J installed we can finall
 
 11. Create a main method and add the code below. Assume `args` refers to the String array that is standard on all main methods, i.e., `String[] args`.
 
-##### Using Discord4J v3.0.x
+###### Using Discord4J v3.0.x
 ```java
 final DiscordClient client = new DiscordClientBuilder(args[0]).build();
 client.login().block();
@@ -113,7 +113,7 @@ Once we have our `DiscordClient` instance we now call `login`. However, `login` 
 
 **v3.0 behavior:** `login` will not "finish" until the bot is completely disconnected, i.e., calling `logout` at some point in the future.
 
-##### Using Discord4J v3.1.x
+###### Using Discord4J v3.1.x
 ```java
 final GatewayDiscordClient client = DiscordClientBuilder.create(args[0]).build()
     .login()
@@ -214,8 +214,8 @@ All this code does is add a mapping to "ping" where the bot will create a new me
 
     After having an event, we need to do some basic filtering to make sure we are executing the right commands for the right messages. To do this, we will simply iterate through all our commands, check if the contents of the message starts with a prefix plus the command we are checking against and, if it does, execute the command.
 
-*Discord4J v3.0.x**: **Add** the following code **after** building the `DiscordClient`, but **before** `login`:
-*Discord4J v3.1.x**: **Add** the following code **after** building the `GatewayDiscordClient`, but **before** `onDisconnect`:
+**Discord4J v3.0.x**: **Add** the following code **after** building the `DiscordClient`, but **before** `login`:
+**Discord4J v3.1.x**: **Add** the following code **after** building the `GatewayDiscordClient`, but **before** `onDisconnect`:
 
 ###### Discord4J 3.0.x - Imperative Approach
 ```java
