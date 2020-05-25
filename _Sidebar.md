@@ -1,18 +1,20 @@
 # Wiki
 [Home](https://github.com/Discord4J/Discord4J/wiki)
-## Getting Started (3.0)
+## Getting Started
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
-* [Migration Guide](https://github.com/Discord4J/Discord4J/wiki/Migration-Guide)
-* [Music Bot Tutorial](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
+* [Migrating from v2.x to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v2.x-to-v3.1)
+* [Migrating from v3.0 to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
+* [Music Bot Tutorial (v3.0+)](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
 * [Frequently Asked Questions](https://github.com/Discord4J/Discord4J/wiki/Frequently-Asked-Questions)
 ## Exploring the API
+* [What's new in v3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
 * [Cookbook](https://github.com/Discord4J/Discord4J/wiki/Cookbook)
 ## Advanced
-* [Sharding (3.0)](https://github.com/Discord4J/Discord4J/wiki/Sharding)
-* [Sharding (3.1)](https://github.com/Discord4J/Discord4J/wiki/Sharding-(3.1))
+* [Sharding (v3.0)](https://github.com/Discord4J/Discord4J/wiki/Sharding)
+* [Sharding (v3.1)](https://github.com/Discord4J/Discord4J/wiki/Sharding-(3.1))
 * [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
 * [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 * [Error Handling](https://github.com/Discord4J/Discord4J/wiki/Error-Handling)
@@ -24,6 +26,3 @@
 * [Discord4J Issues](https://github.com/Discord4J/Discord4J/issues)
 * [Reactor Javadocs](https://projectreactor.io/docs/core/release/api/)
 * [Reactor Reference Guide](https://projectreactor.io/docs/core/release/reference/)
-## Incubating 🚧
-* [What's new in v3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
-* [Migrating from v3.0 to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
