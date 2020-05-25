@@ -3,7 +3,7 @@ A non-comprehensive collection of common pitfalls/questions we see a lot when us
 # Snowflakes
 "What is a snowflake? How do I create one from an ID I got from Discord?"
 
-Snowflakes are the format Discord [uses](https://discordapp.com/developers/docs/reference#snowflakes) for their IDs. Discord4J encodes this in the `discord4j.core.object.util.Snowflake` type which you will see all over the library. This provides a way to convert back and forth between different representations of snowflakes and some utilities around them. 
+Snowflakes are the format Discord [uses](https://discord.com/developers/docs/reference#snowflakes) for their IDs. Discord4J encodes this in the type located at `discord4j.common.util.Snowflake` in v3.1 or `discord4j.core.object.util.Snowflake` in v3.0 which you will see all over the library. This provides a way to convert back and forth between different representations of snowflakes and some utilities around them. 
 
 To obtain a `Snowflake` from an ID you got from the Discord client, you can use one of its several static factory (`of()`) methods. The most convenient for this case is either `of(long)` or `of(String)`. There is no difference between these methods. For example, if my ID is `84766711735136256` I can do: `Snowflake.of("84766711735136256")` or `Snowflake.of(84766711735136256L)`. *Take note of the `L` at the end of the latter example.* This is a [long literal](https://docs.oracle.com/javase/tutorial/java/nutsandbolts/datatypes.html) and could be required to tell Java that the number is a `long`. 
 
