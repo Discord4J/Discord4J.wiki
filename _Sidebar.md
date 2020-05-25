@@ -14,7 +14,7 @@
 * [Cookbook](https://github.com/Discord4J/Discord4J/wiki/Cookbook)
 ## Advanced
 * [Sharding (v3.0)](https://github.com/Discord4J/Discord4J/wiki/Sharding)
-* [Sharding (v3.1)](https://github.com/Discord4J/Discord4J/wiki/Sharding-(3.1))
+* [Sharding (v3.1)](https://github.com/Discord4J/Discord4J/wiki/Sharding-(v3.1))
 * [Logging](https://github.com/Discord4J/Discord4J/wiki/Logging)
 * [Threading](https://github.com/Discord4J/Discord4J/wiki/Threading)
 * [Error Handling](https://github.com/Discord4J/Discord4J/wiki/Error-Handling)
