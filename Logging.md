@@ -1,7 +1,7 @@
 ## Implementation
 Discord4J utilizes logging throughout their modules that will be forwarded to your implementation of choice, according to Reactor [``Loggers``](https://projectreactor.io/docs/core/release/api/reactor/util/Loggers.html) class which picks up common logging frameworks at startup and configures logging appropriately.
 
-- If you have any [SLF4J 1.8+](https://www.slf4j.org/) implementation available, it will be picked up first.
+- If you have any [SLF4J](https://www.slf4j.org/) implementation available, it will be picked up first.
 - As a fallback, it will log to the console, using `System.err` for the `WARN` and `ERROR` log levels and `System.out` for the rest.
 - If you prefer to log to JDK `java.util.logging` you must set the `reactor.logging.fallback` system property to `JDK`, For example, if running from the command line:
 ```
@@ -17,7 +17,7 @@ You have the ability to log events in a reactive sequence, like those coming fro
 SLF4J Simple is a basic implementation that outputs INFO and higher logging directly to System.err. It's easy to use and requires no additional files. Check it out [here](https://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.8.0-beta2).
 
 ### Logback
-[Logback](https://logback.qos.ch/) is an SLF4J implementation you can use with Discord4J to further configure logging. The following is an example to use it. First add [this dependency](https://search.maven.org/artifact/ch.qos.logback/logback-classic/1.3.0-alpha4/jar) to your project. Then create a file under `src/main/resources` named `logback.xml` with the following content:
+[Logback](https://logback.qos.ch/) is an SLF4J implementation you can use with Discord4J to further configure logging. The following is an example to use it. First add [this dependency](https://search.maven.org/artifact/ch.qos.logback/logback-classic/1.2.3/jar) to your project. Then create a file under `src/main/resources` named `logback.xml` with the following content:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration scan="true">
