@@ -4,10 +4,10 @@
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)
 * [Reactor (Reactive) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial)
-* [Migrating from v2.x to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v2.x-to-v3.1)
-* [Migrating from v3.0 to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
 * [Music Bot Tutorial (v3.0+)](https://github.com/Discord4J/Discord4J/wiki/Music-Bot-Tutorial)
 * [Frequently Asked Questions](https://github.com/Discord4J/Discord4J/wiki/Frequently-Asked-Questions)
+* [Migrating from v2.x to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v2.x-to-v3.1)
+* [Migrating from v3.0 to v3.1](https://github.com/Discord4J/Discord4J/wiki/Migrating-from-v3.0-to-v3.1)
 ## Exploring the API
 * [What's new in v3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
