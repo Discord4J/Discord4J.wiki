@@ -12,8 +12,8 @@ The first thing you need to do to actually create the bot is to **construct the 
 > [DiscordClientBuilder Javadocs](https://www.javadoc.io/doc/com.discord4j/discord4j-core/latest/discord4j/core/DiscordClientBuilder.html)  
 
 ```java
-import discord4j.core.DiscordClient;
 import discord4j.core.DiscordClientBuilder;
+import discord4j.core.GatewayDiscordClient;
 
 public class Bot {
 
@@ -41,8 +41,8 @@ This is the very least that you need to be able to create a bot and login to sho
 Next let's listen to a couple of events. First let's listen to the ReadyEvent to figure out when we first originally connect to the gateway.
 
 ```java
-import discord4j.core.DiscordClient;
 import discord4j.core.DiscordClientBuilder;
+import discord4j.core.GatewayDiscordClient;
 import discord4j.core.event.domain.lifecycle.ReadyEvent;
 import discord4j.core.object.entity.User;
 
@@ -66,8 +66,8 @@ public class Bot {
 This will listen to when we connect to the gateway and when `ReadyEvent` fires. This'll then print out the name and discriminator of the bot that is signing in. Next we'll figure out how to listen for a `!ping` command from only users and respond with a pong!
 
 ```java
-import discord4j.core.DiscordClient;
 import discord4j.core.DiscordClientBuilder;
+import discord4j.core.GatewayDiscordClient;
 import discord4j.core.event.domain.lifecycle.ReadyEvent;
 import discord4j.core.event.domain.message.MessageCreateEvent;
 import discord4j.core.object.entity.Message;
