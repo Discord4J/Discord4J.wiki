@@ -1,5 +1,5 @@
 ## About this document
-This tutorial is up to date with **Discord4J v3.0.x**. Feel free to provide feedback on it in our [Discord Server](https://discord.gg/NxGAeCY) or through a [GitHub issue](https://github.com/Discord4J/Discord4J/issues/new/choose).
+This tutorial is up to date with **Discord4J v3.0.x and v3.1.x**. Feel free to provide feedback on it in our [Discord Server](https://discord.gg/NxGAeCY) or through a [GitHub issue](https://github.com/Discord4J/Discord4J/issues/new/choose).
 
 ## Introduction
 One of the most common, and almost necessary, features for any Discord bot is the ability to playback music. This tutorial will provide an in-depth guide on how to create a music bot from scratch using Discord4J (and [LavaPlayer](https://github.com/sedmelluq/lavaplayer)).
@@ -100,13 +100,28 @@ Now that IntelliJ is configured for Maven with Discord4J installed we can finall
 ***
 
 11. Create a main method and add the code below. Assume `args` refers to the String array that is standard on all main methods, i.e., `String[] args`.
+
+##### Using Discord4J v3.0.x
 ```java
 final DiscordClient client = new DiscordClientBuilder(args[0]).build();
 client.login().block();
 ```
+
 What is happening here? Well in order to make our bot appear online it has to *login*. The ability to *login* is only applicable to an instance of `DiscordClient` and the only way to obtain a `DiscordClient` instance is to build it using `DiscordClientBuilder`. We first build `DiscordClientBuilder` using `args[0]` which will take the first argument of our program which we will use to pass our bot token. Since we are not interested in any other options from `DiscordClientBuilder` we can just simply build a `DiscordClient` by calling `build`.
 
-Once we have our `DiscordClient` instance we now call `login`. However, `login` returns a type called a `Mono`, which is an *asynchronous* and *lazy* data type. It doesn't *do* anything until we *request* it to do so and the ability to *request* an action can be accomplished in numerous ways. For now, we will call `block` which essentially means "request this action and wait (*block*ing the current thread) for it to finish". `login` will not "finish" until the bot is completely disconnected, i.e., calling `logout` at some point in the future.
+Once we have our `DiscordClient` instance we now call `login`. However, `login` returns a type called a `Mono`, which is an *asynchronous* and *lazy* data type. It doesn't *do* anything until we *request* it to do so and the ability to *request* an action can be accomplished in numerous ways. For now, we will call `block` which essentially means "request this action and wait (*block*ing the current thread) for it to finish".
+
+**v3.0 behavior:** `login` will not "finish" until the bot is completely disconnected, i.e., calling `logout` at some point in the future.
+
+##### Using Discord4J v3.1.x
+```java
+final GatewayDiscordClient client = DiscordClientBuilder.create(args[0]).build()
+    .login()
+    .block();
+client.onDisconnect().block();
+```
+
+**v3.1 behavior:** `login` will not "finish" until the bot has **connected to the Gateway** and will return a `GatewayDiscordClient` object that can be used to operate on the Discord real-time websocket for bots.
 
 ***
 
@@ -199,8 +214,10 @@ All this code does is add a mapping to "ping" where the bot will create a new me
 
     After having an event, we need to do some basic filtering to make sure we are executing the right commands for the right messages. To do this, we will simply iterate through all our commands, check if the contents of the message starts with a prefix plus the command we are checking against and, if it does, execute the command.
 
-    **Add** the following code **after** building the `DiscordClient`, but **before** `login`:
-###### Imperative Approach
+*Discord4J v3.0.x**: **Add** the following code **after** building the `DiscordClient`, but **before** `login`:
+*Discord4J v3.1.x**: **Add** the following code **after** building the `GatewayDiscordClient`, but **before** `onDisconnect`:
+
+###### Discord4J 3.0.x - Imperative Approach
 ```java
 client.getEventDispatcher().on(MessageCreateEvent.class)
     // subscribe is like block, in that it will *request* for action
@@ -217,10 +234,38 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
         }
     });
 ```
-###### Reactive Approach
+###### Discord4J 3.0.x - Reactive Approach
 ```java
 client.getEventDispatcher().on(MessageCreateEvent.class)
     .flatMap(event -> Mono.justOrEmpty(event.getMessage().getContent())
+        .flatMap(content -> Flux.fromIterable(commands.entrySet())
+            // We will be using ! as our "prefix" to any command in the system.
+            .filter(entry -> content.startsWith('!' + entry.getKey()))
+            .flatMap(entry -> entry.getValue().execute(event))
+            .next()))
+    .subscribe();
+```
+###### Discord4J 3.1.x - Imperative Approach
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+    // subscribe is like block, in that it will *request* for action
+    // to be done, but instead of blocking the thread, waiting for it
+    // to finish, it will just execute the results asynchronously.
+    .subscribe(event -> {
+        final String content = event.getMessage().getContent(); // 3.1 Message.getContent() is a String
+        for (final Map.Entry<String, Command> entry : commands.entrySet()) {
+            // We will be using ! as our "prefix" to any command in the system.
+            if (content.startsWith('!' + entry.getKey())) {
+                entry.getValue().execute(event);
+                break;
+            }
+        }
+    });
+```
+###### Discord4J 3.1.x - Reactive Approach
+```java
+client.getEventDispatcher().on(MessageCreateEvent.class)
+    .map(event -> event.getMessage().getContent()) // 3.1 Message.getContent() is a String
         .flatMap(content -> Flux.fromIterable(commands.entrySet())
             // We will be using ! as our "prefix" to any command in the system.
             .filter(entry -> content.startsWith('!' + entry.getKey()))
