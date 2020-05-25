@@ -6,38 +6,24 @@ Making your first bot is very simple. This tutorial will walk you through how to
 
 ## Constructing the client
 
-The first thing you need to do to actually create the bot is to **construct the client**. This is done using the `DiscordClientBuilder`
+The first thing you need to do to actually create the bot is to **construct the client**. This is done using the `DiscordClientBuilder`. After that you can login.
 
-```java
-import discord4j.core.DiscordClientBuilder;
-
-public class Bot {
-
-  public static void main(String[] args) {
-    DiscordClientBuilder builder = DiscordClientBuilder.create("TOKEN HERE");
-  }
-
-}
-```
 ###### 🛈 Important Links 🛈
 > [DiscordClientBuilder Javadocs](https://www.javadoc.io/doc/com.discord4j/discord4j-core/latest/discord4j/core/DiscordClientBuilder.html)  
 
-
-
-After that you can login.
 ```java
 import discord4j.core.DiscordClient;
 import discord4j.core.DiscordClientBuilder;
 
 public class Bot {
 
-  public static void main(String[] args) {
-    DiscordClientBuilder builder = DiscordClientBuilder.create("TOKEN HERE");
-
-    GatewayDiscordClient client = builder.build().login().block();
-
-    client.onDisconnect().block();
-  }
+    public static void main(String[] args) {
+        GatewayDiscordClient client = DiscordClientBuilder.create("TOKEN HERE")
+                .build()
+                .login()
+                .block();
+        client.onDisconnect().block();
+    }
 
 }
 ```
@@ -63,8 +49,7 @@ import discord4j.core.object.entity.User;
 public class Bot {
 
   public static void main(String[] args) {
-    DiscordClientBuilder builder = DiscordClientBuilder.create("TOKEN HERE");
-    GatewayDiscordClient client = builder.build().login().block();
+    GatewayDiscordClient client = DiscordClientBuilder.create("TOKEN HERE").build().login().block();
 
     client.getEventDispatcher().on(ReadyEvent.class)
         .subscribe(event -> {
@@ -91,8 +76,7 @@ import discord4j.core.object.entity.User;
 public class Bot {
 
   public static void main(String[] args) {
-    DiscordClientBuilder builder = DiscordClientBuilder.create("TOKEN HERE");
-    GatewayDiscordClient client = builder.build().login().block();
+    GatewayDiscordClient client = DiscordClientBuilder.create("TOKEN HERE").build().login().block();
 
     client.getEventDispatcher().on(ReadyEvent.class)
         .subscribe(event -> {
