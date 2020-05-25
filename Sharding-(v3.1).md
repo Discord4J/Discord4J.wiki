@@ -29,7 +29,7 @@ You can also customize it entirely using `ShardingStrategy.builder()` for featur
 - Set the total number of shards: `count(int)`
 - Define the shard ID source (defaults from ID 0 to `shardCount - 1`): statically by `indices(int...)` or based on a `Publisher` using `indices(Function<Integer, Publisher<Integer>>)`
 - Include only a subset of shard IDs using `filter(Predicate<ShardInfo>)`
-- [If your bot supports it](https://discord.com/developers/docs/topics/gateway#sharding-for-very-large-bots), allow concurrent Gateway handshakes using `factor(int)`
+- [If your bot supports it](https://discord.com/developers/docs/topics/gateway#sharding-for-very-large-bots), allow concurrent Gateway handshakes using `maxConcurrency(int)`
 
 # Supported architectures
 
@@ -108,7 +108,7 @@ If you plan to run your bot infrastructure across multiple machines, your bot ru
 
 ### Introducing [Discord4J Connect](https://github.com/Discord4J/connect)
 
-Connect is a side-project attempting to provide distributed bot architectures over Discord4J. It goes beyond the JVM and *connect* your bot event flow across multiple middlewares to unlock your bot scaling potential.
+**Connect** is a project within the Discord4J organization attempting to provide distributed bot architectures over Discord4J. It goes beyond the JVM and *connects* your bot event flow across multiple middlewares to unlock your bot scaling potential.
 
 Connect uses the concept of **Leader** and **Worker** to express a Discord4J bot topology:
 
@@ -124,7 +124,7 @@ A typical Middleware is required to provide the following distributed functional
 - A broker or equivalent middleware to route Gateway payloads between Leaders and Workers
 - `StoreService` that can offer an entity cache to the whole topology
 
-Connect project is attempting to provide implementations for each of the previous elements. For this technologies such as RSocket, RabbitMQ and redis are used, and more are planned to offer a multitude of options to choose from.
+Connect project is attempting to provide implementations for each of the previous elements. Technologies such as RSocket, RabbitMQ and redis are used, and more are planned to offer a multitude of options to choose from.
 
 Please check the [examples folder](https://github.com/Discord4J/connect/tree/master/examples) for information about how to setup a distributed bot using connect.
 
@@ -146,5 +146,5 @@ Please check the [examples folder](https://github.com/Discord4J/connect/tree/mas
 
 ### Dedicated voice workers
 
-It is planned that Discord4J Connect supports distributed audio processing. The interfaces in the voice module exist but they lack a distributed-capable implementation. On the roadmap!
+It is planned that Discord4J Connect supports distributed audio processing. The interfaces in the voice module exist but they lack a distributed-capable implementation.
 
