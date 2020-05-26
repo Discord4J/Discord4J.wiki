@@ -11,7 +11,6 @@
 ## Exploring the API
 * [What's new in v3.1](https://github.com/Discord4J/Discord4J/wiki/What's-new-in-v3.1)
 * [Specs](https://github.com/Discord4J/Discord4J/wiki/Specs)
-* [Cookbook](https://github.com/Discord4J/Discord4J/wiki/Cookbook)
 ## Advanced
 * [Sharding (v3.0)](https://github.com/Discord4J/Discord4J/wiki/Sharding)
 * [Sharding (v3.1)](https://github.com/Discord4J/Discord4J/wiki/Sharding-(v3.1))
