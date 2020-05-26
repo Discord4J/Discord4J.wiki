@@ -30,6 +30,10 @@ In general, Discord4J uses the least specific type of channel it can. For exampl
 
 Discord4J uses a library called Reactor to facilitate reactive programming in Java. Both the concepts and the library itself can be intimidating at first. As this is a very broad topic, we have split off this documentation into other pages and defer to Reactor docs. Please see our [Reactive (Reactor) Tutorial](https://github.com/Discord4J/Discord4J/wiki/Reactive-(Reactor)-Tutorial) and the awesome [Reactor Reference Guide](https://projectreactor.io/docs/core/release/reference/).
 
+# Do I use map or flatMap?
+
+![Do I use map or flatMap](https://cdn.discordapp.com/attachments/582222617163989052/679491828671709225/hanvZpa.png)
+
 # I'm getting java.lang.NoSuchMethodError: io.netty...
 
 If you're trying to build a Minecraft plugin with Discord4J, you'll have a conflict with the netty version both provide. Discord4J uses newer netty methods that don't exist in Minecraft's version, therefore you must use a technique called "Shading" to make your plugin ship the latest netty.
