@@ -265,7 +265,8 @@ client.getEventDispatcher().on(MessageCreateEvent.class)
 ###### Discord4J 3.1.x - Reactive Approach
 ```java
 client.getEventDispatcher().on(MessageCreateEvent.class)
-    .map(event -> event.getMessage().getContent()) // 3.1 Message.getContent() is a String
+    // 3.1 Message.getContent() is a String
+    .flatMap(event -> Mono.just(event.getMessage().getContent())
         .flatMap(content -> Flux.fromIterable(commands.entrySet())
             // We will be using ! as our "prefix" to any command in the system.
             .filter(entry -> content.startsWith('!' + entry.getKey()))
