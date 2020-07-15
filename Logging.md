@@ -76,6 +76,8 @@ If you want to reduce the logging produced by websocket data you can use the fol
 
 The following table shows the levels you can set each logger to obtain your preferred details. They work on a hierarchy basis therefore setting a level to `discord4j.rest` affects every logger under it like `discord4j.rest.traces`.
 
+### v3.0 Loggers
+
 | Logger | Level | Description |
 | ------------- | ------------- | ------------- |
 | `discord4j.core` | DEBUG | Details about core internal processes |
@@ -96,6 +98,38 @@ The following table shows the levels you can set each logger to obtain your pref
 | `reactor` | DEBUG | Low level details for Reactor operations |
 | `reactor.retry` | DEBUG | Details about Websocket reconnections and API request retrying after errors |
 | `io.netty` | DEBUG | Low level details of underlying Netty implementation |
+
+### v3.1 Loggers
+
+| Logger | Level | Description |
+| ------------- | ------------- | ------------- |
+| `io.netty` | DEBUG | Low level details of underlying Netty implementation |
+| `reactor` | DEBUG | Low level details for Reactor operations |
+| `reactor.netty` | DEBUG | Details about Reactor Netty network operations |
+| `discord4j.core` | INFO | Version information about Discord4J |
+| `discord4j.core.events` | DEBUG | Event dispatcher subscription information |
+| `discord4j.core.events` | TRACE | Event dispatcher event instances being published |
+| `discord4j.core.events.dispatch` | DEBUG | Requests made by Discord4J while converting inbound payloads into events |
+| `discord4j.core.events.dispatch` | TRACE | Details about caching while converting inbound payloads into events |
+| `discord4j.core.state` | DEBUG | Details about entity cache configuration |
+| `discord4j.core.shard` | DEBUG | Details about shard group bootstrapping |
+| `discord4j.rest.request` | DEBUG | HTTP requests made by Discord4J, for example `GET /gateway/bot` |
+| `discord4j.rest.request` | TRACE | Extra details about the lifecycle of an HTTP request |
+| `discord4j.limiter` | TRACE | Lifecycle of the default rate limiter implementation |
+| `discord4j.rest.http.JacksonWriterStrategy` | TRACE | HTTP request JSON body contents |
+| `discord4j.rest.http.JacksonReaderStrategy` | TRACE | HTTP response JSON body contents |
+| `discord4j.rest.http.client.DiscordWebClient` | TRACE | Lifecycle of the REST API client |
+| `discord4j.gateway` | INFO | Main events of Discord Gateway connections (connected, reconnects, disconnects) |
+| `discord4j.gateway` | DEBUG | Details of Discord Gateway connections (heartbeats, reconnect reasons) |
+| `discord4j.gateway.protocol.sender` | TRACE | JSON payload sent to Discord Gateway |
+| `discord4j.gateway.protocol.receiver` | TRACE | JSON payload received from Discord Gateway |
+| `discord4j.voice` | INFO | Main events of Discord Voice Gateway connections (connecting, connected, reconnects, disconnects) |
+| `discord4j.voice` | DEBUG | Details of Discord Gateway connections (heartbeats, reconnect reasons) |
+| `reactor.netty.udp` | DEBUG | Details about Reactor Netty UDP connections (used by voice) |
+| `discord4j.voice.protocol.sender` | TRACE | JSON payload sent to Discord Voice Gateway |
+| `discord4j.voice.protocol.receiver` | TRACE | JSON payload received from Discord Voice Gateway |
+| `discord4j.voice.protocol.udp.sender` | TRACE | JSON payload sent to a Discord Voice Server |
+| `discord4j.voice.protocol.udp.receiver` | TRACE | JSON payload received from a Discord Voice Server |
 
 ### Advanced filtering using Logback
 If you're looking to filter out certain gateway event types, you could copy [this custom TurboFilter](https://github.com/Discord4J/Discord4J/blob/master/core/src/test/java/discord4j/core/logback/GatewayEventFilter.java) to your project or as a start point for your own.
