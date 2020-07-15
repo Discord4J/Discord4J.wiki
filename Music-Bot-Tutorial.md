@@ -288,6 +288,7 @@ Now that we know how to implement commands, let's add a few more with the added 
 
 21. In order to playback audio from a YouTube link we need to be able to extract audio from a YouTube link in a format Discord will recognize. One of the easiest solutions for this is by utilizing [LavaPlayer](https://github.com/sedmelluq/lavaplayer). So in your *pom.xml*, **add** the **Maven coordinates** that **LavaPlayer's README** specifies.
 <img src="https://i.imgur.com/xRKl2k9.png">
+Check the latest version of Lavaplayer here and keep your POM up to date: [![Bintray](https://api.bintray.com/packages/sedmelluq/com.sedmelluq/lavaplayer/images/download.svg)](https://bintray.com/sedmelluq/com.sedmelluq/lavaplayer)
 
 ***
 
