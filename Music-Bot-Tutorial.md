@@ -65,6 +65,11 @@ Before coding, we need to create and setup a project with Discord4J installed. T
 6. IntelliJ will automatically open the *pom.xml* after it has created the project. Maven uses the *pom.xml* to control the project's structure and it's how we will be telling Maven to install Discord4J. As you can see [here](https://github.com/Discord4J/Discord4J/wiki#maven), Discord4J provides a set of "coordinates" that tells Maven how to find Discord4J. You may have noticed these coordinates contain a *GroupId*, *ArtifactId*, and *Version*; just like the attributes we have provided earlier! The coordinates is how Maven uniquely identifies a project, picks out a specific version, finds it, and eventually installs it for us.
 
    **Add** the coordinates to the root of the *pom.xml*. If the text is red, that is OK! Give IntelliJ and Maven a few seconds or a minute to download and add Discord4J to our project. The text will eventually turn completely white.
+
+Important: Version numbers shown in these images might be outdated, always prefer using the latest version:
+
+[![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.1.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+
 <img src="https://i.imgur.com/MTqxE35.png">
 
 ***
@@ -287,8 +292,14 @@ Now that we know how to implement commands, let's add a few more with the added 
 ***
 
 21. In order to playback audio from a YouTube link we need to be able to extract audio from a YouTube link in a format Discord will recognize. One of the easiest solutions for this is by utilizing [LavaPlayer](https://github.com/sedmelluq/lavaplayer). So in your *pom.xml*, **add** the **Maven coordinates** that **LavaPlayer's README** specifies.
+
+Important: Version numbers shown in these images might be outdated, always prefer using the latest version:
+
+For `discord4j-core`: [![Maven Central](https://img.shields.io/maven-central/v/com.discord4j/discord4j-core/3.1.svg?style=flat-square)](https://search.maven.org/artifact/com.discord4j/discord4j-core)
+
+For `lavaplayer`: [![Bintray](https://api.bintray.com/packages/sedmelluq/com.sedmelluq/lavaplayer/images/download.svg)](https://bintray.com/sedmelluq/com.sedmelluq/lavaplayer)
+
 <img src="https://i.imgur.com/xRKl2k9.png">
-Check the latest version of Lavaplayer here and keep your POM up to date: [![Bintray](https://api.bintray.com/packages/sedmelluq/com.sedmelluq/lavaplayer/images/download.svg)](https://bintray.com/sedmelluq/com.sedmelluq/lavaplayer)
 
 ***
 
