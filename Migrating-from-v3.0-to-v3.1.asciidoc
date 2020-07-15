@@ -344,7 +344,8 @@ The following strategies are available:
 
 == Logging
 
-Logger structure has changed for v3.1, reducing the amount of loggers used and adding contextual information regarding gateway ID, shard ID, request bucket and request ID.
+Logger structure has changed for v3.1, adding contextual information regarding gateway ID, shard ID, request bucket and request ID. For more details about the available loggers in this version, check our Logging[Logging] page.
+
 
 == Advanced features
 
