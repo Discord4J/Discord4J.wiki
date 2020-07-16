@@ -57,6 +57,10 @@ Other types affected by module promotion: `Image`, `Permission`, `PermissionSet`
 
 An important change in this major update is the change of the `login()` method existing in `DiscordClient`. We feel that the method makes most sense if it returns a `Mono` that *completes as login succeeds*, instead of logout, and to return a `GatewayDiscordClient` handle for the underlying gateway connections.
 
+== Spec code is run on subscription time
+
+Previously in v3.0, `Spec` consumers were called on assembly time, meaning when a reactive pipeline was declared. This could lead to unexpected code execution so moving forward this was changed in alignment to the expectation of reactive programming where no significant work should happen until you subscribe.
+
 = New features
 
 == Gateway intents support
