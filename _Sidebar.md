@@ -18,8 +18,9 @@
 * [Threading (v3.0)](https://github.com/Discord4J/Discord4J/wiki/Threading)
 * [Threading (v3.1)](https://github.com/Discord4J/Discord4J/wiki/Threading-(v3.1))
 * [Error Handling](https://github.com/Discord4J/Discord4J/wiki/Error-Handling)
+* [Using Snapshots](https://github.com/Discord4J/Discord4J/wiki/Using-latest-snapshots)
 * [Using Jitpack](https://github.com/Discord4J/Discord4J/wiki/Using-Jitpack)
-* [Using the BOM](https://github.com/Discord4J/Discord4J/wiki/Using-the-BOM)
+* [Using our BOM](https://github.com/Discord4J/Discord4J/wiki/Using-the-BOM)
 ## Links
 * [Discord4J Discord Server](https://discord.gg/NxGAeCY)
 * [Discord4J Javadocs](https://javadoc.io/doc/com.discord4j/discord4j-core/)
