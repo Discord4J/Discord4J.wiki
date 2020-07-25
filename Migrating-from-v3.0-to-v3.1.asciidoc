@@ -210,13 +210,18 @@ Get a builder with `client.gateway()` and then call `setStoreService(service)`. 
 === Migrating from `setEventProcessor` and `setEventScheduler`
 A new interface `EventDispatcher` is added to more easily customize both options. There are a few built-in factories:
 
-* `EventDispatcher.buffering()` that stores all events **until the first subscription**, then events are published to all subscribers as they are received. This is the default option and identical to the one used in v3.0.
+* `EventDispatcher.buffering()` that stores all events **until the first subscription**, then events are published to all subscribers as they are received. This is identical to the one used in v3.0.
 * `EventDispatcher.withEarliestEvents(int)` keeps only the earliest events and the rest are dropped **until the first subscription**, then events are published to all subscribers as they are received.
 * `EventDispatcher.withLatestEvents(int)` keeps only the latest events **until the first subscription**, then events are published to all subscribers as they are received. Initial events like `ReadyEvent` might be dropped.
 * `EventDispatcher.replayingWithTimeout(Duration)` that buffers and replays all events up to `Duration` maximum age.
 * `EventDispatcher.replayingWithSize(int)` that buffers and replays the latest events.
 
-To customize this (see `DefaultEventDispatcher` for an example implementation), get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
+To customize the above options, get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
+
+The current default is a `ReplayingEventDispatcher`, created using `ReplayingEventDispatcher.create()`. It can be customized through `ReplayingEventDispatcher.builder()` and it works in the following way:
+* Buffers all events before a subscription exists, as long as they match a filter. By default, `GatewayLifecycleEvent` and `GuildCreateEvent` types. This can be customized through `replayEventFilter`.
+* Early subscribers get all previously buffered events, until a given timeout. By default, 5 seconds after the first subscriber arrives and can be changed in `stopReplayingTrigger`.
+* Late subscribers only get events as they are published, no replay capabilities until all subscribers are disposed.
 
 === Migrating from `setGatewayClientFactory`
 Use `login(Function)` overload after calling `client.gateway()`. Used to build distributed bot architectures.
@@ -254,7 +259,7 @@ GatewayDiscordClient gateway = client.gateway()
 <1> Set the initial presence depending on the shard.
 <2> Sharding policy used by this shard group builder.
 <3> Allows coordinating shard login across multiple instances.
-<4> Configures whether you want to obtain `GatewayDiscordClient` once the connection process begins or await until all shards have connected.
+<4> Configures how to obtain a `GatewayDiscordClient`: if `false`, once the connection process begins (at least 1 shard connects, this is the default) or  if `true`, await until all shards have connected.
 <5> Configure the backing store.
 <6> Configure the event dispatcher model.
 ====
