@@ -219,6 +219,7 @@ A new interface `EventDispatcher` is added to more easily customize both options
 To customize the above options, get a builder with `client.gateway()` and then call `setEventDispatcher(...)`.
 
 The current default is a `ReplayingEventDispatcher`, created using `ReplayingEventDispatcher.create()`. It can be customized through `ReplayingEventDispatcher.builder()` and it works in the following way:
+
 * Buffers all events before a subscription exists, as long as they match a filter. By default, `GatewayLifecycleEvent` and `GuildCreateEvent` types. This can be customized through `replayEventFilter`.
 * Early subscribers get all previously buffered events, until a given timeout. By default, 5 seconds after the first subscriber arrives and can be changed in `stopReplayingTrigger`.
 * Late subscribers only get events as they are published, no replay capabilities until all subscribers are disposed.
