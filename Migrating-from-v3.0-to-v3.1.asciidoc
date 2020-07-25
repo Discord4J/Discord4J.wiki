@@ -4,7 +4,7 @@
 
 = Before you start
 
-IMPORTANT: This document is a work in progress 🚧 
+NOTE: Feel free to suggest changes or to point out things missing while you migrate. Thanks!
 
 This document is meant to help you migrate your application to Discord4J v3.1 if you're already on v3.0. If not, please check our link:Migration-Guide[guide] first.
 
@@ -21,40 +21,29 @@ Discord4J v3.1 depends on Reactor Dysprosium release train (https://github.com/r
 
 One important change in Reactor is the addition of the `Schedulers.boundedElastic()` scheduler that caps the number of threads. It should help for cases when you do blocking operations whilst keeping a limit on the amount of threads created.
 
-=== Using latest snapshots in Gradle
+=== Gradle
 ====
 [source,groovy]
 ----
 repositories {
-  maven { url 'https://oss.sonatype.org/content/repositories/snapshots' }
   mavenCentral()
 }
 
 dependencies {
-  implementation 'com.discord4j:discord4j-core:3.1.0-SNAPSHOT'
+  implementation 'com.discord4j:discord4j-core:3.1.0'
 }
 ----
 ====
 
-=== Using latest snapshots in Maven
+=== Maven
 ====
 [source,xml]
 ----
-<repositories>
-    <repository>
-        <id>oss.sonatype.org-snapshot</id>
-        <url>http://oss.sonatype.org/content/repositories/snapshots</url>
-        <snapshots>
-            <enabled>true</enabled>
-        </snapshots>
-    </repository>
-</repositories>
-
 <dependencies>
     <dependency>
         <groupId>com.discord4j</groupId>
         <artifactId>discord4j-core</artifactId>
-        <version>3.1.0-SNAPSHOT</version>
+        <version>3.1.0</version>
     </dependency>
 </dependencies>
 ----
