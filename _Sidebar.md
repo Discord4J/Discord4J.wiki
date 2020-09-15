@@ -1,5 +1,5 @@
 # Wiki
-[Home](https://github.com/Discord4J/Discord4J/wiki)
+[Home](https://wiki.discord4j.com/en/latest/)
 ## Getting Started
 * [Getting Started](https://github.com/Discord4J/Discord4J/wiki/Getting-Started)
 * [Lambda Tutorial](https://github.com/Discord4J/Discord4J/wiki/Lambda-Tutorial)
