@@ -17,7 +17,11 @@ You have the ability to log events in a reactive sequence, like those coming fro
 SLF4J Simple is a basic implementation that outputs INFO and higher logging directly to System.err. It's easy to use and requires no additional files. Check it out [here](https://mvnrepository.com/artifact/org.slf4j/slf4j-simple/1.8.0-beta2).
 
 ### Logback
-[Logback](https://logback.qos.ch/) is an SLF4J implementation you can use with Discord4J to further configure logging. The following is an example to use it. First add [this dependency](https://search.maven.org/artifact/ch.qos.logback/logback-classic/1.2.3/jar) to your project. Then create a file under `src/main/resources` named `logback.xml` with the following content:
+[Logback](https://logback.qos.ch/) is an SLF4J implementation you can use with Discord4J to further configure logging. The following is an example to use it.
+
+First add [this dependency](https://search.maven.org/artifact/ch.qos.logback/logback-classic/1.2.3/jar) to your project. Latest stable version is: [![logback-classic](https://img.shields.io/maven-central/v/ch.qos.logback/logback-classic/1.2.svg?style=flat-square)](https://search.maven.org/artifact/ch.qos.logback/logback-classic)
+
+Then create a file under `src/main/resources` named `logback.xml` with the following content:
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration scan="true">
