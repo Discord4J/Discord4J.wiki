@@ -8,7 +8,7 @@ The following table describes our current available versions, their support stat
 | [v3.1.x](https://github.com/Discord4J/Discord4J/tree/3.1.x) | Current          | v6          | Optional, no intent default       | 3.3 (Dysprosium)  | 2.2 and above |
 | [v3.0.x](https://github.com/Discord4J/Discord4J/tree/3.0.x) | Maintenance only | v6          | No intents support                | 3.2 (Californium) | 2.1           |
 
-All supported versions have JDK 8 baseline. Spring Boot compatibility is shown a general guideline as other versions might work through shading techniques for transitive libraries like Reactor and Netty.
+All supported versions have JDK 8 baseline. Spring Boot compatibility is shown as general guideline as other versions might work through shading techniques for transitive libraries like Reactor and Netty.
 
 "Maintenance only" support means we'll try to address critical issues only but no new features will be added to that branch.
 
