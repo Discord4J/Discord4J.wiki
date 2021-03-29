@@ -1,4 +1,4 @@
-# **We're soon migrating to https://docs.discord4j.com** and this wiki will be archived. Please be sure to check that site for the latest documentation.
+# **We have migrated to https://docs.discord4j.com** and this wiki will soon be archived. Please be sure to check that site for the latest documentation.
 
 <img align="right" src="https://raw.githubusercontent.com/Discord4J/discord4j-web/master/public/logo.svg?sanitize=true" width=27%>
 
